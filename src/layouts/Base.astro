@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/nova.css';
 import site from '../data/site.json';
 import Motion from '../components/Motion.astro';
+import BackToTop from '../components/BackToTop.astro';
 import { getLang, SITE, OG_LOCALE, LOCALES, homePath } from '../i18n';
 interface Props { title?: string; description?: string }
 const lang = getLang(Astro);
@@ -68,6 +69,7 @@ const jsonLd = {
       <slot />
     </main>
     <slot name="footer" />
+    <BackToTop />
     <Motion />
   </body>
 </html>

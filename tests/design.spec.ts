@@ -33,3 +33,16 @@ for (const path of ['/', '/en/', '/fr/']) {
     });
   }
 }
+
+test('Nova: el mapa se acerca y el botón «volver arriba» funciona', async ({ page }) => {
+  await page.goto('/?design=nova');
+  const zoom = page.locator('[data-zoom]');
+  await zoom.scrollIntoViewIfNeeded();
+  await zoom.click();
+  await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.map')).toHaveClass(/is-zoomed/);
+  const top = page.locator('[data-to-top]');
+  await expect(top).toHaveClass(/is-shown/);
+  await top.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
+});

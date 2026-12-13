@@ -9,7 +9,10 @@ const t = ({
     "cities": "ciudades",
     "years": "años",
     "track": "de trayectoria",
-    "free": "talleres gratuitos"
+    "free": "talleres gratuitos",
+    "map": "Ver en el mapa",
+    "noCost": "Sin costo para los estudiantes, desde el primer taller.",
+    "growth": "Estudiantes acumulados por año"
   },
   "en": {
     "eyebrow": "Our impact",
@@ -18,7 +21,10 @@ const t = ({
     "cities": "cities",
     "years": "years",
     "track": "of experience",
-    "free": "free workshops"
+    "free": "free workshops",
+    "map": "See on the map",
+    "noCost": "No cost for students, since the very first workshop.",
+    "growth": "Cumulative students per year"
   },
   "fr": {
     "eyebrow": "Notre impact",
@@ -27,16 +33,29 @@ const t = ({
     "cities": "villes",
     "years": "ans",
     "track": "de parcours",
-    "free": "ateliers gratuits"
+    "free": "ateliers gratuits",
+    "map": "Voir sur la carte",
+    "noCost": "Aucun frais pour les élèves, depuis le tout premier atelier.",
+    "growth": "Élèves cumulés par année"
   }
 })[lang];
 import Wave from './Wave.astro';
 import Mascot from './Mascot.astro';
 import BoliviaMap from './BoliviaMap.astro';
 import stats from '../data/stats.json';
+import cities from '../data/cities.json';
 const total = Object.values(stats.studentsByYear).reduce((a, b) => a + b, 0);
 const totalLabel = fmtNumber(Math.floor(total / 100) * 100, lang) + '+';
 const years = new Date().getFullYear() - 2019;
+// Datos para las mini gráficas del diseño Nova (ocultas en el diseño clásico)
+const yearsList = Object.keys(stats.studentsByYear);
+let acc = 0;
+const cumul = Object.values(stats.studentsByYear).map((v) => (acc += v));
+const W = 300, H = 120, max = cumul[cumul.length - 1];
+const pts = cumul.map((v, i) => [(i / (cumul.length - 1)) * W, H - 8 - (v / max) * (H - 24)]);
+const line = 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L');
+const area = `${line} L${W} ${H} L0 ${H}Z`;
+const cityColors = cities.map((c) => c.color);
 const figures = [
   { n: totalLabel, label: t.students, count: Math.floor(total / 100) * 100, suffix: '+' },
   { n: '5', count: 5, suffix: '', label: t.cities },
@@ -55,7 +74,35 @@ const figures = [
     <div class="scene" data-reveal="zoom"><Mascot variant="code" size={190} /></div>
     </div>
     <ul class="figures">
-      {figures.map((f, i) => <li data-reveal class="lift" style={`--i:${i}`}><span class="n" {...(f.count ? { 'data-count': f.count, 'data-suffix': f.suffix } : {})}>{f.n}</span><span class="l">{f.label}</span></li>)}
+      {figures.map((f, i) => (
+        <li data-reveal class:list={['lift', `kpi-${i}`]} style={`--i:${i}`}>
+          <span class="n" {...(f.count ? { 'data-count': f.count, 'data-suffix': f.suffix } : {})}>{f.n}</span><span class="l">{f.label}</span>
+          {i === 0 && (
+            <figure class="viz">
+              <svg viewBox={`0 0 ${W} ${H}`} class="spark" role="img" aria-label={`${t.growth}: ${yearsList.map((y, j) => `${y} ${fmtNumber(cumul[j], lang)}`).join(', ')}`}>
+                <defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BDDB0" stop-opacity=".55" /><stop offset="1" stop-color="#9BDDB0" stop-opacity="0" /></linearGradient></defs>
+                <path d={area} fill="url(#spark-fill)" />
+                <path d={line} class="spark-line" pathLength="1" fill="none" stroke="#9BDDB0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                {pts.map(([x, y], j) => <circle cx={x} cy={y} r={j === pts.length - 1 ? 5 : 3} fill={j === pts.length - 1 ? '#F2C14E' : '#9BDDB0'} />)}
+              </svg>
+              <figcaption><span>{yearsList[0]}</span><span>{yearsList[yearsList.length - 1]}</span></figcaption>
+            </figure>
+          )}
+          {i === 1 && (
+            <div class="viz">
+              <span class="city-dots" aria-hidden="true">{cityColors.map((c) => <span style={`background:${c}`}></span>)}</span>
+              <a href="#mapa" class="to-map">{t.map} ↓</a>
+            </div>
+          )}
+          {i === 2 && (
+            <div class="viz" aria-hidden="true">
+              <span class="ticks">{yearsList.map((_, j) => <span style={`--j:${j}`}></span>)}</span>
+              <span class="range"><span>{yearsList[0]}</span><span>{yearsList[yearsList.length - 1]}</span></span>
+            </div>
+          )}
+          {i === 3 && <p class="viz no-cost">{t.noCost}</p>}
+        </li>
+      ))}
     </ul>
     <p class="cities" data-reveal>Santa Cruz · Cochabamba · La Paz · Sucre · Tarija</p>
     <BoliviaMap />
@@ -76,5 +123,6 @@ const figures = [
   .figures li { background: var(--white); border-radius: var(--radius); padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; }
   .n { font-weight: 800; font-size: clamp(2rem, 3.6vw, 3rem); color: var(--teal); line-height: 1; }
   .l { font-size: .95rem; line-height: 1.45; }
+  .viz { display: none; }
   @media (max-width: 900px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
