@@ -12,15 +12,12 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
 };
 ---
 <section id="proyectos" class="projects" aria-labelledby="proyectos-t">
-  <Wave variant={2} fill="var(--sand)" />
+  <Wave variant={2} fill="var(--cream)" />
   <div class="container inner">
     <div class="head">
     <div>
     <p class="eyebrow" data-reveal>Nuestros proyectos</p>
-    <h2 id="proyectos-t" class="section-title" data-reveal>La ciencia se descubre haciendo.</h2>
-    <p class="lead intro" data-reveal>Cada proyecto de Nos gusta la Ciencia nace de una misma intención: crear oportunidades para que los jóvenes aprendan, experimenten y descubran nuevas posibilidades a través de la ciencia y la tecnología.</p>
-    <p class="intro" data-reveal>Desde la biología hasta la programación, desarrollamos experiencias educativas adaptadas a diferentes intereses y disciplinas.</p>
-    <p class="free" data-reveal><strong>Los estudiantes no pagan nada.</strong> Materiales, talleres y refrigerios corren por nuestra cuenta, gracias a aliados que creen en la ciencia. Solo tienen que venir.</p>
+    <h2 id="proyectos-t" class="section-title" data-reveal>Cinco proyectos, diferentes formas de descubrir la ciencia.</h2>
     </div>
     <div class="scene" data-reveal="zoom"><Mascot variant="robot" size={180} /></div>
     </div>
@@ -44,10 +41,10 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
         );
       })}
     </ul>
-    <p class="closing" data-reveal>Cada proyecto representa una oportunidad para <strong>despertar la curiosidad, compartir conocimientos</strong> y demostrar que la ciencia puede ser una experiencia cercana, creativa y emocionante.</p>
   </div>
 </section>
 <style>
+  .projects { background: var(--sand); }
   .inner { padding-top: 32px; padding-bottom: 88px; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .scene { flex: none; }

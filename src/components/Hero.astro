@@ -37,11 +37,10 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
     <h1>Nos gusta<br />la Ciencia</h1>
     <p class="tagline">STEM para todos</p>
     <svg class="swoosh" width="150" height="16" viewBox="0 0 150 16" aria-hidden="true" focusable="false"><path d="M4 11C40 3 100 3 146 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg>
-    <p class="sub">La ciencia despierta ideas. Las oportunidades transforman futuros.</p>
-    <p class="intro">Desde 2019, acercamos la ciencia y la tecnología a jóvenes de Bolivia a través de <strong>talleres gratuitos</strong>, experiencias prácticas y actividades educativas.</p>
-    <p class="intro">Creemos en el poder de la curiosidad y en el talento de las nuevas generaciones. Por eso, creamos espacios donde los estudiantes pueden experimentar, descubrir nuevas disciplinas y explorar su potencial en el mundo científico y tecnológico.</p>
+    <p class="sub">Una aventura científica</p>
+    <p class="intro">Desde 2019, acercamos la ciencia y la tecnología a jóvenes de Bolivia mediante <strong>talleres gratuitos</strong> y experiencias prácticas.</p>
     <div class="actions">
-      <a class="btn btn--primary" href="#nosotras">Conoce nuestra historia <Icon name="arrow" size={16} /></a>
+      <a class="btn btn--primary" href="#nosotras">Conócenos <Icon name="arrow" size={16} /></a>
       <a class="btn btn--ghost" href="#proyectos">Descubre nuestros proyectos</a>
     </div>
   </div>
@@ -75,12 +74,6 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
         <circle class="led" cx="30" cy="30" r="5" fill="#F2C14E" />
       </g>
 
-      <!-- Biología de campo: huellas de jaguar -->
-      <g fill="#C98A2B" opacity=".85">
-        {[[34, 168, -18], [70, 212, 8], [32, 262, -14]].map(([x, y, r]) => (
-          <g transform={`translate(${x} ${y}) rotate(${r})`}><ellipse cx="0" cy="6" rx="9" ry="7.5" /><circle cx="-10" cy="-6" r="3.6" /><circle cx="-3.5" cy="-11" r="3.6" /><circle cx="3.5" cy="-11" r="3.6" /><circle cx="10" cy="-6" r="3.6" /></g>
-        ))}
-      </g>
 
       <g class="flask" transform="translate(110 380)" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 76h68l12 24a10 10 0 0 1-9 14H9a10 10 0 0 1-9-14Z" fill="#5FC2A8" />
@@ -96,18 +89,21 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
         {dna.front.map((s) => <path d={s.d} fill="none" stroke="#0E6670" stroke-width="8" />)}
       </g></g>
 
-      <!-- Biología de campo: jaguar -->
-      <g transform="translate(432 404)"><g class="jaguar">
-        <path d="M14 44C8 24 16 10 30 12c8 1 14 8 16 16Z" fill="#E3A23B" stroke="#0F2C3A" stroke-width="4" stroke-linejoin="round" /><path d="M21 36c-2-10 2-16 9-15" fill="none" stroke="#6B3E12" stroke-width="5" stroke-linecap="round" />
-        <path d="M106 44c6-20-2-34-16-32-8 1-14 8-16 16Z" fill="#E3A23B" stroke="#0F2C3A" stroke-width="4" stroke-linejoin="round" /><path d="M99 36c2-10-2-16-9-15" fill="none" stroke="#6B3E12" stroke-width="5" stroke-linecap="round" />
-        <path d="M60 22c30 0 52 22 52 52 0 32-24 52-52 52S8 106 8 74c0-30 22-52 52-52Z" fill="#F2B84B" stroke="#0F2C3A" stroke-width="4" />
-        <g fill="none" stroke="#6B3E12" stroke-width="3.5"><circle cx="44" cy="40" r="5" /><circle cx="76" cy="40" r="5" /><circle cx="60" cy="33" r="3.5" /><circle cx="24" cy="66" r="5" /><circle cx="96" cy="66" r="5" /><circle cx="26" cy="88" r="3.5" /><circle cx="94" cy="88" r="3.5" /><circle cx="32" cy="48" r="4" /><circle cx="88" cy="48" r="4" /><circle cx="18" cy="80" r="3" /><circle cx="102" cy="80" r="3" /></g>
-        <g fill="#6B3E12"><circle cx="44" cy="40" r="1.6" /><circle cx="76" cy="40" r="1.6" /><circle cx="24" cy="66" r="1.6" /><circle cx="96" cy="66" r="1.6" /></g>
-        <ellipse cx="60" cy="98" rx="26" ry="20" fill="#FFF3D6" />
-        <g class="jag-eyes"><ellipse cx="42" cy="64" rx="6.5" ry="7.5" fill="#0F2C3A" /><ellipse cx="78" cy="64" rx="6.5" ry="7.5" fill="#0F2C3A" /><circle cx="44" cy="61" r="2.2" fill="#fff" /><circle cx="80" cy="61" r="2.2" fill="#fff" /></g>
-        <path d="M51 86h18l-9 10Z" fill="#0F2C3A" stroke="#0F2C3A" stroke-width="3" stroke-linejoin="round" />
-        <path d="M60 96v6m0 0c-3 6-10 7-14 3m14-3c3 6 10 7 14 3" fill="none" stroke="#0F2C3A" stroke-width="3.5" stroke-linecap="round" />
-        <g fill="#6B3E12"><circle cx="44" cy="100" r="1.8" /><circle cx="39" cy="94" r="1.8" /><circle cx="76" cy="100" r="1.8" /><circle cx="81" cy="94" r="1.8" /></g>
+      <!-- Biología de campo: tucán sobre una rama -->
+      <g transform="translate(424 398)"><g class="toucan">
+        <path d="M0 128c40-10 96-12 150-4" fill="none" stroke="#2A5F6E" stroke-width="6" stroke-linecap="round" />
+        <path d="M118 124c6-14 18-20 30-18-4 12-16 20-30 18Z" fill="#3FAE7C" /><path d="M20 126c-4-12-14-18-24-16 2 10 12 17 24 16Z" fill="#7DCB98" />
+        <path d="M100 96l18 36h-14l-14-30Z" fill="#0F2C3A" />
+        <path d="M84 40c26 0 40 24 34 52-4 20-20 30-36 28-16-2-24-20-22-42 2-22 10-38 24-38Z" fill="#0F2C3A" />
+        <path d="M66 56c-6 16-4 36 8 50 6-14 6-34 0-50Z" fill="#FBF6EC" />
+        <path d="M88 58c18 4 26 22 20 46-10-6-18-24-20-46Z" fill="#0E6670" />
+        <circle cx="82" cy="40" r="18" fill="#0F2C3A" />
+        <path d="M70 32C50 22 22 22 4 36c-3 3-2 6 2 7 20 4 44 6 64 4Z" fill="#F2C14E" />
+        <path d="M20 26C12 28 7 31 4 36c-3 3-2 6 2 7 6 1 12 2 18 2Z" fill="#EF7D57" />
+        <path d="M70 32C52 26 30 25 12 30" fill="none" stroke="#0E6670" stroke-width="3" stroke-linecap="round" />
+        <path d="M70 32C50 22 22 22 4 36c-3 3-2 6 2 7 20 4 44 6 64 4Z" fill="none" stroke="#0F2C3A" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="84" cy="36" r="7.5" fill="#9BDDB0" /><circle cx="85" cy="36" r="3.5" fill="#0F2C3A" />
+        <path d="M80 118v10M90 118v10" stroke="#F2C14E" stroke-width="4" stroke-linecap="round" />
       </g></g>
     </svg>
     <Picture src={globe} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 70vw, 440px"
@@ -132,7 +128,7 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
   /* Animaciones ligeras (solo transform/opacity, sin JavaScript) */
   @media (prefers-reduced-motion: no-preference) {
     .art :global(.globe) { animation: float 6s ease-in-out infinite; }
-    .blob, .sparks path, .dot, .atom, .dna, .bubble, .gear, .code-bubble, .jaguar, .jag-eyes, .led { transform-box: fill-box; transform-origin: center; }
+    .blob, .sparks path, .dot, .atom, .dna, .bubble, .gear, .code-bubble, .toucan, .led { transform-box: fill-box; transform-origin: center; }
     .blob-1 { animation: breathe 9s ease-in-out infinite; }
     .blob-2 { animation: breathe 7s ease-in-out infinite reverse; }
     .sparks path { animation: twinkle 2.4s ease-in-out infinite; }
@@ -146,8 +142,7 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
     .gear-a { animation: spin 10s linear infinite; }
     .gear-b { animation: spin 5s linear infinite reverse; }
     .code-bubble { animation: bob 4.5s ease-in-out infinite; }
-    .jaguar { animation: tilt 6s ease-in-out infinite; }
-    .jag-eyes { animation: blink 5s infinite; }
+    .toucan { animation: tilt 6s ease-in-out infinite; transform-origin: 50% 100%; }
     .led { animation: twinkle 1.6s ease-in-out infinite; }
     .bubble { animation: rise 2.8s ease-in infinite; opacity: 0; }
     .b2 { animation-delay: .9s; }
@@ -166,8 +161,7 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes sway { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(4deg); } }
-  @keyframes tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg) translateY(-4px); } }
-  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
   @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-46px); } }
   @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes draw { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }

@@ -3,16 +3,19 @@ import Mascot from './Mascot.astro';
 import SocialLinks from './SocialLinks.astro';
 import news from '../data/news.json';
 import Icon from './Icon.astro';
+import Wave from './Wave.astro';
 import site from '../data/site.json';
 const instagram = site.socials.find((x) => x.name === 'Instagram')!.url;
 type Item = { date: string; title: string; summary: string; url?: string };
 const items = news as Item[];
 const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 ---
-<section id="noticias" class="container news" aria-labelledby="noticias-t">
+<section id="noticias" class="news" aria-labelledby="noticias-t">
+  <Wave variant={2} fill="var(--sand)" />
+  <div class="container news-in">
   <p class="eyebrow" data-reveal>Noticias y próximos talleres</p>
-  <h2 id="noticias-t" class="section-title" data-reveal>La próxima experiencia científica puede ser la tuya.</h2>
-  <p class="intro" data-reveal>Estamos preparando nuevas actividades y oportunidades para seguir acercando la ciencia y la tecnología a los jóvenes de Bolivia.</p>
+  <h2 id="noticias-t" class="section-title" data-reveal>La ciencia sigue en movimiento.</h2>
+  <p class="intro" data-reveal>Descubre nuestras actividades, próximos talleres y novedades de la comunidad NGC.</p>
   {items.length > 0 ? (
     <ul class="list">
       {items.map((n) => (
@@ -26,7 +29,7 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
     <div class="empty" data-reveal>
       <span class="cal"><Mascot variant="bio" size={110} /></span>
       <div>
-        <p class="empty-title">Síguenos en nuestras redes sociales para conocer los próximos talleres, fechas de inscripción y novedades de nuestra comunidad.</p>
+        <p class="empty-title">Las novedades las publicamos primero en nuestras redes.</p>
         <div class="follow">
           <a class="btn btn--primary" href={instagram} target="_blank" rel="noopener">Síguenos en redes <Icon name="arrow" size={16} /></a>
           <SocialLinks size="md" />
@@ -34,9 +37,10 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
       </div>
     </div>
   )}
+  </div>
 </section>
 <style>
-  .news { padding-bottom: 88px; }
+  .news-in { padding-top: 32px; padding-bottom: 88px; }
   .list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .list li { display: flex; gap: 16px; align-items: center; background: var(--white); border-radius: 20px; padding: 16px; }
   .date { flex: none; width: 64px; height: 64px; border-radius: 16px; background: var(--teal); color: var(--white); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: .85rem; line-height: 1.1; }

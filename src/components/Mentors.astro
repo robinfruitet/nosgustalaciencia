@@ -1,10 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
-import Icon from './Icon.astro';
 import team from '../assets/team.webp';
-import site from '../data/site.json';
+import Wave from './Wave.astro';
 ---
-<section id="mentores" class="container mentors" aria-labelledby="mentores-t">
+<section id="mentores" aria-labelledby="mentores-t">
+  <Wave variant={1} fill="var(--sand)" />
+  <div class="container mentors">
   <div class="visual" data-reveal="left">
     <div class="b1 morph" aria-hidden="true"></div>
     <div class="b2 morph" aria-hidden="true"></div>
@@ -13,21 +14,14 @@ import site from '../data/site.json';
   </div>
   <div class="text" data-reveal="right">
     <p class="eyebrow">Nuestros mentores</p>
-    <h2 id="mentores-t" class="section-title">La ciencia se comparte. El conocimiento se multiplica.</h2>
+    <h2 id="mentores-t" class="section-title">Compartir lo que sabemos también transforma.</h2>
     <span class="underline-bar" aria-hidden="true"></span>
-    <p class="lead">Detrás de Nos gusta la Ciencia existe una comunidad de personas que creen en el valor de compartir lo que saben.</p>
-    <p>Nuestros mentores son estudiantes universitarios, científicos y profesionales de distintas disciplinas que dedican parte de su tiempo a acompañar a las nuevas generaciones.</p>
-    <p>Muchos de ellos conocen NGC <strong>desde el otro lado del aula</strong>: participaron en nuestros talleres y, con el tiempo, decidieron regresar para compartir sus conocimientos y experiencias.</p>
-    <p>Hoy contribuyen a construir nuevas oportunidades para otros jóvenes en Bolivia.</p>
-    <div class="join">
-      <p class="join-title">¿Quieres formar parte de nuestra comunidad?</p>
-      <p>Si eres estudiante universitario, científico o profesional y te gustaría compartir tus conocimientos, tu experiencia puede inspirar a alguien más.</p>
-      <a class="btn btn--primary" href={site.contactUrl} target="_blank" rel="noopener">Quiero ser mentor <Icon name="arrow" size={16} /></a>
-    </div>
+    <p class="lead">Nuestra comunidad está formada por estudiantes, científicos y profesionales que comparten sus conocimientos y experiencias con las nuevas generaciones.</p>
+  </div>
   </div>
 </section>
 <style>
-  .mentors { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-bottom: 96px; }
+  .mentors { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; padding-bottom: 96px; }
   .visual { flex: 1 1 520px; min-width: 0; position: relative; }
   .b1 { position: absolute; left: -18px; bottom: -22px; width: 180px; height: 140px; border-radius: 55% 45% 60% 40%; background: var(--amber); opacity: .55; }
   .b2 { position: absolute; right: -16px; top: -20px; width: 130px; height: 130px; border-radius: 45% 55% 40% 60%; background: var(--mint); opacity: .8; }

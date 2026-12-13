@@ -12,28 +12,9 @@
         "pos": "50% 62%"
       }
     ],
-    "hook": "Tres meses para descubrir el mundo de la tecnología y pasar de ser usuarias a creadoras.",
+    "hook": "De usuarias a creadoras de tecnología.",
     "text": [
-      "A través de talleres prácticos, las participantes aprenden a desarrollar páginas web, videojuegos y programas utilizando herramientas como Python e inteligencia artificial.",
-      "El programa culmina con la presentación de soluciones tecnológicas a problemas identificados en sus propias comunidades."
-    ]
-  },
-  {
-    "id": "bioweek",
-    "title": "BIOweek",
-    "tag": "Fin de semana · biología",
-    "color": "green",
-    "icon": "flask",
-    "hook": "Una experiencia de inmersión en el mundo de la biología.",
-    "text": [
-      "Durante un fin de semana, los estudiantes se acercan al trabajo científico mediante experimentos, prácticas de laboratorio, observación microscópica y actividades que les permiten descubrir la biología desde una perspectiva diferente."
-    ],
-    "images": [
-      {
-        "src": "bioweek.jpg",
-        "alt": "Estudiantes de BIOweek con batas de laboratorio alrededor de una mesa de laboratorio",
-        "pos": "50% 52%"
-      }
+      "Un espacio para que las chicas exploren la programación desde cero y, al final, creen proyectos que ayuden a su entorno o comunidad. Así se convierten en creadoras de tecnología."
     ]
   },
   {
@@ -55,6 +36,42 @@
     ]
   },
   {
+    "id": "bioweek",
+    "title": "BIOweek",
+    "tag": "Fin de semana · biología",
+    "color": "green",
+    "icon": "flask",
+    "hook": "Una experiencia de inmersión en el mundo de la biología.",
+    "text": [
+      "Durante un fin de semana, los estudiantes se acercan al trabajo científico mediante experimentos, prácticas de laboratorio, observación microscópica y actividades que les permiten descubrir la biología desde una perspectiva diferente."
+    ],
+    "images": [
+      {
+        "src": "bioweek.jpg",
+        "alt": "Estudiantes de BIOweek con batas de laboratorio alrededor de una mesa de laboratorio",
+        "pos": "50% 52%"
+      }
+    ]
+  },
+  {
+    "id": "ciencia-en-ciudadela",
+    "title": "Ciencia en Ciudadela",
+    "tag": "3 días intensivos",
+    "color": "coral",
+    "icon": "flask",
+    "images": [
+      {
+        "src": "ensenando.jpg",
+        "alt": "Un mentor de Nos gusta la Ciencia explica una guía de biología a un grupo de estudiantes en Ciencia en Ciudadela",
+        "pos": "40% 40%"
+      }
+    ],
+    "hook": "Tres días para experimentar y descubrir diferentes áreas del conocimiento científico.",
+    "text": [
+      "Los participantes exploran la biología, la robótica y la programación mediante actividades prácticas y tienen la oportunidad de conocer la trayectoria de científicos invitados, sus experiencias académicas y sus caminos profesionales."
+    ]
+  },
+  {
     "id": "ciencia-en-casa",
     "title": "Ciencia en Casa",
     "tag": "Virtual · 2022",
@@ -70,24 +87,6 @@
     "hook": "La ciencia también puede llegar a casa.",
     "text": [
       "En 2022, durante la pandemia, desarrollamos esta iniciativa para mantener el acceso a la educación científica mediante kits de materiales y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia."
-    ]
-  },
-  {
-    "id": "ciencia-en-ciudadela",
-    "title": "Ciencia en Ciudadela",
-    "tag": "3 días intensivos",
-    "color": "coral",
-    "icon": "flask",
-    "images": [
-      {
-        "src": "ciudadela.jpg",
-        "alt": "Grupo de estudiantes de Ciencia en Ciudadela mostrando sus certificados junto a los mentores",
-        "pos": "50% 55%"
-      }
-    ],
-    "hook": "Tres días para experimentar y descubrir diferentes áreas del conocimiento científico.",
-    "text": [
-      "Los participantes exploran la biología, la robótica y la programación mediante actividades prácticas y tienen la oportunidad de conocer la trayectoria de científicos invitados, sus experiencias académicas y sus caminos profesionales."
     ]
   }
 ]

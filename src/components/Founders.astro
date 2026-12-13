@@ -6,11 +6,13 @@ type F = { name: string; role: string; title: string; bio: string; photo: string
 const list = founders as F[];
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
-<section id="fundadoras" class="founders" aria-labelledby="fundadoras-t">
-  <Wave variant={2} fill="var(--sand)" />
+<section id="nosotras" class="founders" aria-labelledby="fundadoras-t">
+  <Wave variant={2} fill="var(--cream)" />
   <div class="container inner">
-    <p class="eyebrow" data-reveal>Quiénes somos</p>
-    <h2 id="fundadoras-t" class="section-title" data-reveal>Las fundadoras</h2>
+    <p class="eyebrow" data-reveal>Nosotras</p>
+    <h2 id="fundadoras-t" class="section-title" data-reveal>Dos biólogas. Una idea que comenzó en Bolivia.</h2>
+    <p class="lead sub" data-reveal>En 2019, Solimar Colque y Daniela Ramírez iniciaron Nos gusta la Ciencia con una idea: acercar el conocimiento científico a los jóvenes y crear oportunidades para descubrir nuevas vocaciones.</p>
+    <p class="sub" data-reveal>Lo que comenzó como una iniciativa voluntaria se convirtió en una comunidad de estudiantes, mentores y colaboradores.</p>
     <ul class="cards">
       {list.map((f, i) => (
         <li data-reveal style={`--i:${i}`}>
@@ -33,6 +35,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
   </div>
 </section>
 <style>
+  .founders { background: var(--sand); }
   .inner { padding-top: 32px; padding-bottom: 88px; }
   .sub { margin-top: 12px; max-width: 680px; }
   .cards { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }

@@ -8,13 +8,7 @@ const groups = [
 ].map((g) => ({ ...g, items: partners.filter((p) => p.type === g.type) })).filter((g) => g.items.length > 0);
 ---
 <section id="aliados" class="container partners" aria-labelledby="aliados-t">
-  <p class="eyebrow" data-reveal>Nuestros aliados</p>
-  <h2 id="aliados-t" class="section-title" data-reveal>Las grandes oportunidades se construyen en equipo.</h2>
-  <div class="texts" data-reveal>
-    <p class="lead">Cada proyecto necesita personas e instituciones que crean en el valor de la educación científica.</p>
-    <p>A lo largo de nuestra trayectoria hemos contado con el apoyo y la colaboración de diferentes organizaciones, universidades e instituciones que han contribuido al desarrollo de nuestras actividades.</p>
-    <p>Gracias a estas alianzas podemos generar espacios de aprendizaje, acercar recursos educativos a los estudiantes y ampliar el alcance de nuestras iniciativas.</p>
-  </div>
+  <h2 id="aliados-t" class="section-title" data-reveal>Con el apoyo de</h2>
   {groups.map((g) => (
     <div class="group">
       <h3>{g.title}</h3>

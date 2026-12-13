@@ -5,9 +5,9 @@ import SocialLinks from './SocialLinks.astro';
 import site from '../data/site.json';
 import Icon from './Icon.astro';
 const profiles = [
-  { icon: 'flask', title: 'Soy una empresa', text: 'Contribuye al desarrollo de la educación científica en Bolivia. Podemos construir alianzas para apoyar talleres, financiar materiales y desarrollar proyectos educativos con impacto social.', cta: 'Quiero apoyar a NGC' },
-  { icon: 'microscope', title: 'Soy científico/a', text: 'Comparte tus conocimientos, tu experiencia y tu pasión por la ciencia. Conviértete en mentor y ayuda a despertar nuevas vocaciones.', cta: 'Quiero ser mentor' },
-  { icon: 'heart', title: 'Quiero colaborar', text: '¿Tienes una idea, una propuesta o simplemente quieres formar parte de nuestra comunidad? Nos encantará conocerte.', cta: 'Contactar con NGC' },
+  { icon: 'flask', title: 'Empresas e instituciones', text: 'Apoya nuestros proyectos y contribuye al desarrollo de la educación científica en Bolivia.', cta: 'Conviértete en aliado', href: site.contactUrl },
+  { icon: 'microscope', title: 'Científicos y profesionales', text: 'Comparte tus conocimientos e inspira a las nuevas generaciones.', cta: 'Sé mentor', href: site.contactUrl },
+  { icon: 'heart', title: 'Estudiantes', text: '¿Te interesa la ciencia, la tecnología o simplemente descubrir algo nuevo? ¡Únete a nuestra comunidad!', cta: 'Conoce nuestras actividades', href: '#noticias' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -17,11 +17,8 @@ const year = new Date().getFullYear();
     <div class="top">
       <div class="text" data-reveal>
         <p class="eyebrow">Apóyanos</p>
-        <h2 id="apoyar-t" class="section-title">Ayúdanos a acercar la ciencia a más jóvenes en Bolivia.</h2>
-        <p class="lead">Detrás de cada taller hay materiales, conocimientos, tiempo y personas comprometidas con la educación.</p>
-        <p>Desde 2019, Nos gusta la Ciencia trabaja para ofrecer experiencias educativas gratuitas que permitan a los jóvenes descubrir la biología, la robótica y la programación.</p>
-        <p>Pero para llegar a más estudiantes necesitamos seguir construyendo alianzas con empresas, universidades, científicos y personas que compartan esta visión.</p>
-        <p>Tu participación puede ayudarnos a desarrollar nuevos talleres, adquirir materiales científicos, fortalecer nuestros proyectos y abrir más oportunidades para las nuevas generaciones.</p>
+        <h2 id="apoyar-t" class="section-title">La ciencia necesita aliados.</h2>
+        <p class="lead">Queremos llegar a más jóvenes y desarrollar nuevas experiencias educativas. ¿Te gustaría formar parte?</p>
       </div>
       <div class="hello" data-reveal="zoom"><Mascot variant="wave" size={220} /></div>
     </div>
@@ -31,13 +28,13 @@ const year = new Date().getFullYear();
           <span class="ico" aria-hidden="true"><Icon name={p.icon} size={26} /></span>
           <h3>{p.title}</h3>
           <p>{p.text}</p>
-          <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">{p.cta}</a>
+          <a class="btn btn--mint" href={p.href} {...(p.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}>{p.cta}</a>
         </li>
       ))}
     </ul>
     <div class="final" data-reveal>
-      <p class="final-big">La ciencia necesita curiosidad. El futuro necesita oportunidades.</p>
-      <p class="final-sign"><strong>Nos gusta la Ciencia</strong> · Desde Bolivia, construyendo nuevas oportunidades para las generaciones que vienen.</p>
+      <p class="final-big">La curiosidad nos une. La ciencia nos mueve.</p>
+      <p class="final-sign"><strong>Nos gusta la Ciencia</strong> | Bolivia</p>
     </div>
   </section>
   <footer class="footer">

@@ -3,36 +3,32 @@ import Icon from './Icon.astro';
 import Wave from './Wave.astro';
 import Photo from './Photo.astro';
 const steps = [
-  { t: 'Descubre', icon: 'microscope', d: 'Todo comienza con una pregunta, un experimento o una idea. En nuestros talleres, los estudiantes exploran la ciencia y la tecnología de manera práctica y participativa.' },
-  { t: 'Elige', icon: 'flask', d: 'Conocen nuevas disciplinas, intercambian experiencias con científicos y descubren oportunidades académicas y profesionales que quizás nunca habían imaginado.' },
-  { t: 'Vuela', icon: 'rocket', d: 'La curiosidad se convierte en motivación para continuar aprendiendo, acceder a estudios superiores y construir su propio camino en el mundo científico y tecnológico.' },
-  { t: 'Comparte', icon: 'heart', d: 'Quienes un día participaron como estudiantes pueden regresar como mentores, compartir sus experiencias e inspirar a quienes comienzan.' },
+  { t: 'Descubre', icon: 'microscope', d: 'Todo comienza con una pregunta, un experimento o una idea.' },
+  { t: 'Elige', icon: 'flask', d: 'Conocen disciplinas y oportunidades que quizás nunca habían imaginado.' },
+  { t: 'Vuela', icon: 'rocket', d: 'La curiosidad se convierte en motivación para seguir estudiando.' },
+  { t: 'Comparte', icon: 'heart', d: 'Quienes fueron estudiantes regresan como mentores.' },
 ];
 ---
-<section id="nosotras" class="mission" aria-labelledby="mision-t">
-  <Wave variant={1} fill="var(--cream)" />
+<section id="mision" class="mission" aria-labelledby="mision-t">
+  <Wave variant={1} fill="var(--sand)" />
   <div class="container">
     <div class="top">
       <div class="text" data-reveal="left">
         <p class="eyebrow">Nuestra misión</p>
-        <h2 id="mision-t" class="section-title">La curiosidad puede ser el comienzo de un gran camino.</h2>
+        <h2 id="mision-t" class="section-title">La curiosidad y generar preguntas puede ser el comienzo de un gran camino.</h2>
         <span class="underline-bar" aria-hidden="true"></span>
-        <p class="lead">Queremos que más jóvenes en Bolivia tengan la oportunidad de descubrir la ciencia, acercarse a la tecnología y explorar posibilidades para su futuro.</p>
-        <p class="body">A través de talleres gratuitos y experiencias de aprendizaje práctico, buscamos despertar vocaciones, compartir conocimientos y acercar a los estudiantes a personas que han convertido su pasión por la ciencia en una profesión.</p>
-        <p class="quote">Porque descubrir algo nuevo puede cambiar la manera en que un joven imagina su futuro.</p>
-        <a class="btn btn--outline" href="#fundadoras">Conoce a nuestras fundadoras <Icon name="arrow" size={16} /></a>
+        <p class="lead">A través de talleres gratuitos y experiencias de aprendizaje práctico, buscamos despertar vocaciones, compartir conocimientos y acercar a los estudiantes a personas que han convertido su pasión por la ciencia en una profesión.</p>
       </div>
       <div class="visual" data-reveal="zoom">
         <div class="blob-accent morph" aria-hidden="true"></div>
         <div class="photo morph">
-          <Photo src="ensenando.jpg" alt="Un mentor de Nos gusta la Ciencia explica una guía de biología a un grupo de estudiantes" pos="40% 40%" sizes="(max-width: 860px) 92vw, 520px" />
+          <Photo src="ciudadela.jpg" alt="Grupo de estudiantes de Ciencia en Ciudadela mostrando sus certificados junto a los mentores" pos="50% 55%" sizes="(max-width: 860px) 92vw, 520px" />
         </div>
         <svg class="bulb" width="70" height="90" viewBox="0 0 24 30" fill="none" stroke="#0F2C3A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 20a7 7 0 1 1 8 0v3H8z" fill="#FBEFB8" /><path d="M9 26h6M10 29h4M12 1v2M3 5l1.5 1.5M21 5l-1.5 1.5" /></svg>
       </div>
     </div>
 
     <h3 class="path-title" data-reveal>El camino Nos gusta la Ciencia</h3>
-    <p class="path-intro" data-reveal>No se trata solamente de aprender ciencia durante un taller. Se trata de descubrir nuevas posibilidades, encontrar inspiración y compartir lo aprendido con los demás.</p>
     <ol class="path">
       <svg class="road" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M20 60 C 150 0, 250 120, 375 60 S 600 0, 625 60 S 850 120, 980 60" fill="none" stroke="#3FAE7C" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" /></svg>
       {steps.map((s, i) => (
@@ -46,10 +42,10 @@ const steps = [
   </div>
 </section>
 <style>
-  .mission { background: var(--sand); padding-bottom: 88px; }
+  .mission { background: var(--cream); padding-bottom: 88px; }
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; }
   .text { flex: 1 1 380px; min-width: 0; }
-  .text .lead { margin-top: 18px; max-width: 520px; font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 500; color: var(--navy); }
+  .text .lead { margin-top: 18px; max-width: 520px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 500; color: var(--navy); }
   .text .body { margin-top: 14px; max-width: 520px; }
   .text .quote { margin-top: 14px; max-width: 520px; font-weight: 600; color: var(--green-ink); }
   .text .btn { margin-top: 28px; }
@@ -63,7 +59,7 @@ const steps = [
   .path { position: relative; list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .road { position: absolute; left: 6%; right: 6%; top: 0; width: 88%; height: 76px; }
   .path li { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .node { position: relative; width: 76px; height: 76px; border-radius: 999px; background: var(--navy); color: var(--mint); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--sand); }
+  .node { position: relative; width: 76px; height: 76px; border-radius: 999px; background: var(--navy); color: var(--mint); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--cream); }
   .path li:last-child .node { background: var(--teal); color: var(--amber); }
   .num { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 999px; background: var(--amber); color: var(--navy); font-weight: 800; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
   h4 { margin: 18px 0 0; font-size: 1.35rem; }
