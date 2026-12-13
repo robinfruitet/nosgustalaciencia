@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import team from '../assets/team.webp';
+---
+<section id="mentores" class="container mentors" aria-labelledby="mentores-t">
+  <div class="visual">
+    <div class="b1" aria-hidden="true"></div>
+    <div class="b2" aria-hidden="true"></div>
+    <Picture src={team} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 1024]} sizes="(max-width: 960px) 92vw, 620px"
+      alt="Ilustración del equipo de mentores de Nos gusta la Ciencia con la polera del programa, en una terraza de la ciudad" class="team" />
+  </div>
+  <div class="text">
+    <h2 id="mentores-t" class="section-title">Nuestros mentores</h2>
+    <span class="underline-bar" aria-hidden="true"></span>
+    <p class="lead">Un día estuvieron sentados del otro lado del aula. Hoy son biólogos, ingenieros y programadores, algunos becados en el extranjero, y dedican sus sábados a que otros descubran lo mismo que ellos.</p>
+    <ul class="points">
+      <li><span class="tick"><Icon name="check" size={16} /></span><span>Fundado por <strong>Solimar Colque</strong> y <strong>Daniela Ramírez</strong></span></li>
+      <li><span class="tick"><Icon name="check" size={16} /></span><span><strong>Ayer alumnos, hoy mentores:</strong> la ciencia se multiplica</span></li>
+    </ul>
+  </div>
+</section>
+<style>
+  .mentors { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-bottom: 96px; }
+  .visual { flex: 1 1 520px; min-width: 0; position: relative; }
+  .b1 { position: absolute; left: -18px; bottom: -22px; width: 180px; height: 140px; border-radius: 55% 45% 60% 40%; background: var(--amber); opacity: .55; }
+  .b2 { position: absolute; right: -16px; top: -20px; width: 130px; height: 130px; border-radius: 45% 55% 40% 60%; background: var(--mint); opacity: .8; }
+  .visual :global(.team) { position: relative; width: 100%; height: auto; border-radius: 48px 140px 64px 160px / 48px 100px 64px 120px; box-shadow: 0 0 0 10px var(--cream); }
+  .text { flex: 1 1 340px; min-width: 0; }
+  .lead { margin-top: 22px; }
+  .points { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .points li { display: flex; gap: 12px; align-items: center; }
+  .tick { flex: none; width: 32px; height: 32px; border-radius: 999px; background: #cdefd9; color: #0f5d4a; display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 600px) { .b1, .b2 { display: none; } }
+</style>

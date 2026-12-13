@@ -1,0 +1,34 @@
+[
+  {
+    "id": "club-chicas-programadoras",
+    "title": "Club de Chicas Programadoras",
+    "tag": "3 meses · solo chicas",
+    "color": "violet",
+    "icon": "code",
+    "description": "Tres meses de sábados para pasar de cero a crear tecnología: páginas web, videojuegos, Python e inteligencia artificial. Se gradúan presentando una solución real para un problema de su comunidad."
+  },
+  {
+    "id": "ciencia-en-ciudadela",
+    "title": "Ciencia en Ciudadela",
+    "tag": "3 días intensivos",
+    "color": "green",
+    "icon": "flask",
+    "description": "Tres días con las manos en la ciencia: biología, robótica y programación. Cierra con un científico invitado que cuenta su camino, sus becas y lo que hace hoy."
+  },
+  {
+    "id": "bio-week-robo-week",
+    "title": "Bio Week y Robo Week",
+    "tag": "Fin de semana",
+    "color": "teal",
+    "icon": "robot",
+    "description": "Un fin de semana de inmersión total en biología o en robótica. El nombre lo eligieron los propios estudiantes de Santa Cruz."
+  },
+  {
+    "id": "ciencia-en-casa",
+    "title": "Ciencia en Casa",
+    "tag": "Virtual · 2022",
+    "color": "amber",
+    "icon": "home",
+    "description": "Cuando la pandemia cerró las aulas, la ciencia llegó a casa: kits de materiales para cada estudiante y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia."
+  }
+]

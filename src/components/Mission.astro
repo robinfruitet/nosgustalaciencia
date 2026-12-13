@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import Wave from './Wave.astro';
+---
+<section id="nosotras" class="mission" aria-labelledby="mision-t">
+  <Wave variant={1} fill="var(--cream)" />
+  <div class="container inner">
+    <div class="text">
+      <h2 id="mision-t" class="section-title">Nuestra misión</h2>
+      <span class="underline-bar" aria-hidden="true"></span>
+      <p class="lead">Mostrar a las y los jóvenes de Bolivia que las carreras científicas, como biotecnología o ingeniería biomédica, también son para ellos. Lo hacemos con talleres prácticos y con mentores que ya recorrieron ese camino.</p>
+      <p class="lead">Fundado en 2019 por las biólogas <strong>Solimar Colque</strong> y <strong>Daniela Ramírez</strong>.</p>
+      <a class="btn btn--outline" href="#mentores">Más sobre nosotras <Icon name="arrow" size={16} /></a>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="blob-accent"></div>
+      <div class="blob"><Icon name="microscope" size={120} /></div>
+      <svg class="bulb" width="70" height="90" viewBox="0 0 24 30" fill="none" stroke="#0F2C3A" stroke-width="1.6" stroke-linecap="round"><path d="M8 20a7 7 0 1 1 8 0v3H8z" fill="#FBEFB8" /><path d="M9 26h6M10 29h4M12 1v2M3 5l1.5 1.5M21 5l-1.5 1.5" /></svg>
+    </div>
+  </div>
+</section>
+<style>
+  .mission { background: var(--sand); }
+  .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; padding-bottom: 80px; }
+  .text { flex: 1 1 380px; min-width: 0; }
+  .text .lead { margin-top: 18px; max-width: 540px; }
+  .text .btn { margin-top: 28px; }
+  .visual { flex: 1 1 380px; min-width: 0; position: relative; max-width: 520px; margin: 0 auto; }
+  .blob { aspect-ratio: 4 / 3; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; background: #d8e9df; color: var(--green-ink); display: flex; align-items: center; justify-content: center; }
+  .blob-accent { position: absolute; right: -16px; top: -20px; width: 150px; height: 150px; border-radius: 60% 40% 55% 45%; background: var(--mint); opacity: .7; }
+  .bulb { position: absolute; right: -6px; top: -6px; }
+</style>

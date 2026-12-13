@@ -1,0 +1,49 @@
+---
+import stats from '../data/stats.json';
+const total = Object.values(stats.studentsByYear).reduce((a, b) => a + b, 0);
+const totalLabel = `${Math.floor(total / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '+';
+const years = new Date().getFullYear() - 2019;
+const figures = [
+  { n: totalLabel, label: 'estudiantes formados' },
+  { n: '5', label: 'ciudades: Santa Cruz, Cochabamba, La Paz, Sucre y Tarija' },
+  { n: `${years} años`, label: 'sin parar, desde julio de 2019' },
+  { n: '100%', label: 'gratuito para los estudiantes' },
+];
+const cycle = [
+  { t: 'Descubre', d: 'A los 15 años mira por un microscopio o programa su primer robot. Gratis.' },
+  { t: 'Elige', d: 'Se atreve con una carrera científica que antes ni conocía.' },
+  { t: 'Vuela', d: 'Estudia en Bolivia o gana una beca para formarse en el extranjero.' },
+  { t: 'Vuelve', d: 'Regresa como mentor y enciende la chispa en la siguiente generación.' },
+];
+---
+<section id="impacto" class="impact" aria-labelledby="impacto-t">
+  <div class="container">
+    <h2 id="impacto-t" class="section-title">Nuestro impacto</h2>
+    <p class="lead intro">Cada taller enciende una vocación. Quienes ayer descubrieron la ciencia con nosotras hoy son biotecnólogos, ingenieros y becarios en el extranjero… <strong>y los profes de la nueva generación.</strong></p>
+    <ul class="figures">
+      {figures.map((f) => <li><span class="n">{f.n}</span><span class="l">{f.label}</span></li>)}
+    </ul>
+    <h3 class="cycle-title">El ciclo Nos gusta la Ciencia</h3>
+    <ol class="cycle">
+      {cycle.map((c, i) => <li><span class="step" aria-hidden="true">{i + 1}</span><h4>{c.t}</h4><p>{c.d}</p></li>)}
+    </ol>
+  </div>
+</section>
+<style>
+  .impact { background: var(--sand); padding-bottom: 96px; }
+  .intro { margin-top: 12px; max-width: 780px; }
+  .intro strong { color: var(--teal); }
+  .figures, .cycle { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .figures li { background: var(--white); border-radius: var(--radius); padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .n { font-weight: 800; font-size: clamp(2rem, 3.6vw, 3rem); color: var(--teal); line-height: 1; }
+  .l { font-size: .95rem; line-height: 1.45; }
+  .cycle-title { margin-top: 56px; font-size: 1.4rem; font-weight: 700; }
+  .cycle { margin-top: 20px; }
+  .cycle li { background: var(--navy); color: #e8f1ee; border-radius: var(--radius); padding: 24px 22px; }
+  .cycle li:last-child { background: var(--teal); }
+  .step { display: inline-flex; width: 40px; height: 40px; border-radius: 999px; background: var(--mint); color: var(--navy); font-weight: 800; align-items: center; justify-content: center; }
+  .cycle li:last-child .step { background: var(--amber); }
+  h4 { margin: 14px 0 0; font-size: 1.25rem; color: var(--white); }
+  .cycle p { margin-top: 6px; font-size: .95rem; line-height: 1.5; }
+  @media (max-width: 900px) { .figures, .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

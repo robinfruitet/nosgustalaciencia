@@ -1,0 +1,19 @@
+---
+import partners from '../data/partners.json';
+---
+<section class="container partners" aria-labelledby="aliados-t">
+  <h2 id="aliados-t" class="section-title">Con el apoyo de</h2>
+  <p class="sub">Fondos, universidades e instituciones que financian nuestros talleres o nos abren sus puertas.</p>
+  <ul>
+    {partners.map((p) => <li><span class="name">{p.name}</span><span class="detail">{p.detail}</span></li>)}
+  </ul>
+</section>
+<style>
+  .partners { text-align: center; padding-bottom: 80px; }
+  .section-title { font-size: clamp(1.75rem, 3vw, 2.4rem); }
+  .sub { margin: 10px auto 0; max-width: 620px; }
+  ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  li { min-height: 104px; background: var(--white); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .name { font-weight: 600; color: var(--navy); }
+  .detail { font-size: .85rem; color: var(--muted); }
+</style>

@@ -1,0 +1,10 @@
+---
+interface Props { variant?: 1 | 2 | 3; fill: string; class?: string }
+const { variant = 1, fill, class: cls } = Astro.props;
+const d = {
+  1: 'M0 0H1440V30C1200 80 960 70 720 40C480 10 240 10 0 50Z',
+  2: 'M0 0H1440V40C1180 0 940 10 700 45C460 80 220 75 0 30Z',
+  3: 'M0 0H1440V20C1240 90 1000 80 760 40C520 0 260 10 0 60Z',
+}[variant];
+---
+<svg class:list={['wave', cls]} viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={d} fill={fill} /></svg>

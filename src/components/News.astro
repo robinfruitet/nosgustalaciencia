@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import news from '../data/news.json';
+type Item = { date: string; title: string; summary: string; url?: string };
+const items = news as Item[];
+const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+---
+<section id="noticias" class="container news" aria-labelledby="noticias-t">
+  <h2 id="noticias-t" class="section-title">Noticias y próximos talleres</h2>
+  {items.length > 0 ? (
+    <ul class="list">
+      {items.map((n) => (
+        <li>
+          <time datetime={n.date} class="date">{fmt.format(new Date(n.date))}</time>
+          <div><h3>{n.url ? <a href={n.url}>{n.title}</a> : n.title}</h3><p>{n.summary}</p></div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div class="empty">
+      <span class="cal" aria-hidden="true"><Icon name="calendar" size={32} /></span>
+      <div>
+        <p class="empty-title">Muy pronto anunciaremos los próximos talleres.</p>
+        <p>Síguenos en redes para enterarte primero de las fechas e inscripciones.</p>
+      </div>
+      <SocialLinks size="md" />
+    </div>
+  )}
+</section>
+<style>
+  .news { padding-bottom: 88px; }
+  .list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .list li { display: flex; gap: 16px; align-items: center; background: var(--white); border-radius: 20px; padding: 16px; }
+  .date { flex: none; width: 64px; height: 64px; border-radius: 16px; background: var(--teal); color: var(--white); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: .85rem; line-height: 1.1; }
+  h3 { font-size: 1rem; font-weight: 600; }
+  .empty { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; background: var(--white); border-radius: var(--radius); padding: 24px; }
+  .empty > div { flex: 1 1 300px; }
+  .empty-title { font-weight: 600; color: var(--navy); font-size: 1.1rem; }
+  .cal { width: 64px; height: 64px; border-radius: 16px; background: #e3f6ea; color: #0f5d4a; display: flex; align-items: center; justify-content: center; }
+</style>

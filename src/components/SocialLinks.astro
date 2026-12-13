@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+interface Props { size?: 'md' | 'lg' }
+const { size = 'lg' } = Astro.props;
+---
+<ul class:list={['socials', size]}>
+  {site.socials.map((s) => (
+    <li>
+      <a href={s.url} target="_blank" rel="noopener" aria-label={`${s.name} de Nos gusta la Ciencia (se abre en una pestaña nueva)`}>
+        <Icon name={s.name.toLowerCase()} size={size === 'lg' ? 24 : 20} />
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .socials { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; }
+  a { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: var(--mint); color: var(--navy); transition: transform .15s; }
+  .md a { width: 44px; height: 44px; background: var(--navy); color: var(--cream); }
+  a:hover { transform: translateY(-2px); color: var(--navy); }
+  .md a:hover { color: var(--cream); }
+</style>

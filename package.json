@@ -1,0 +1,24 @@
+{
+  "name": "nosgustalaciencia",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sitio web de Nos gusta la Ciencia: talleres gratuitos de ciencia y tecnología para jóvenes en Bolivia.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "playwright test --trace off",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/lexend": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}

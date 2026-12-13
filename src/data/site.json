@@ -1,0 +1,14 @@
+{
+  "name": "Nos gusta la Ciencia",
+  "tagline": "STEM para todos",
+  "description": "Talleres gratuitos de biología, robótica y programación para estudiantes de colegio de 15 a 18 años en Bolivia. Programa voluntario de divulgación científica desde 2019.",
+  "foundingDate": "2019-07",
+  "founders": ["Solimar Colque", "Daniela Ramírez"],
+  "cities": ["Santa Cruz", "Cochabamba", "La Paz", "Sucre", "Tarija"],
+  "socials": [
+    { "name": "Facebook", "url": "https://www.facebook.com/nosgustalacienciabo/" },
+    { "name": "Instagram", "url": "https://www.instagram.com/nosgustalaciencia/" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@nosgustalaciencia" }
+  ],
+  "contactUrl": "https://ig.me/m/nosgustalaciencia"
+}

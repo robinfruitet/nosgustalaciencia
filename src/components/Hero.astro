@@ -1,0 +1,46 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import globe from '../assets/globe.png';
+---
+<section id="inicio" class="hero container">
+  <div class="copy">
+    <h1>Nos gusta<br />la Ciencia</h1>
+    <p class="tagline">STEM para todos</p>
+    <svg class="swoosh" width="150" height="16" viewBox="0 0 150 16" aria-hidden="true" focusable="false"><path d="M4 11C40 3 100 3 146 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg>
+    <p class="intro">
+      Talleres <strong>gratuitos</strong> de biología, robótica y programación para estudiantes de colegio de 15 a 18 años en Bolivia. Desde 2019, impulsados por científicos voluntarios.
+    </p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#nosotras">Conócenos <Icon name="arrow" size={16} /></a>
+      <a class="btn btn--ghost" href="#proyectos">Ver proyectos</a>
+    </div>
+  </div>
+  <div class="art">
+    <svg class="decor" viewBox="0 0 600 552" aria-hidden="true" focusable="false">
+      <path d="M340 36C470 26 578 120 580 260C582 400 500 520 360 534C230 546 96 474 74 336C52 196 200 46 340 36Z" fill="#9BDDB0" opacity=".45" />
+      <path d="M572 320C600 420 540 530 420 544C330 554 250 530 228 492C330 480 470 440 572 320Z" fill="#9BDDB0" opacity=".9" />
+      <g stroke-linecap="round" stroke-width="10"><path d="M270 30l12 30" stroke="#F2C14E" /><path d="M360 22l-6 30" stroke="#F2C14E" /><path d="M480 70l-14 20" stroke="#7DCB98" /><path d="M180 120l18 14" stroke="#F2C14E" /></g>
+      <ellipse cx="120" cy="250" rx="16" ry="10" fill="#7DBF94" /><circle cx="565" cy="160" r="7" fill="#F2C14E" />
+      <g transform="translate(110 380)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 76h68l12 24a10 10 0 0 1-9 14H9a10 10 0 0 1-9-14Z" fill="#5FC2A8" /><path d="M28 0v42L0 100a10 10 0 0 0 9 14h74a10 10 0 0 0 9-14L64 42V0M20 0h52" fill="none" stroke="#0F2C3A" stroke-width="5" /></g>
+      <g fill="none" stroke="#2A5F6E" stroke-width="5" transform="translate(330 400)"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
+      <g fill="none" stroke="#2A5F6E" stroke-width="4" stroke-linecap="round" transform="translate(490 380) rotate(-30)"><path d="M0 0C20 15 20 35 0 50C-20 65-20 85 0 100M30 0C10 15 10 35 30 50C50 65 50 85 30 100M6 12h22M6 38h22M4 62h24M6 88h22" /></g>
+    </svg>
+    <Picture src={globe} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 70vw, 440px"
+      alt="Mascota de Nos gusta la Ciencia: un planeta sonriente con lentes y órbitas de átomo" class="globe" loading="eager" fetchpriority="high" />
+  </div>
+</section>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-top: 24px; padding-bottom: 40px; }
+  .copy { flex: 1 1 400px; min-width: 0; }
+  h1 { font-weight: 800; font-size: clamp(2.75rem, 6.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.03em; }
+  .tagline { margin-top: 14px; font-family: var(--font-hand); font-weight: 700; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.1; color: var(--green-ink); }
+  .swoosh { display: block; margin: 6px 0 0 120px; color: var(--green-ink); }
+  .intro { margin-top: 24px; max-width: 470px; font-size: 1.125rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .art { flex: 1 1 420px; min-width: 0; position: relative; aspect-ratio: 1 / .92; max-width: 600px; margin: 0 auto; width: 100%; }
+  .decor { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .art :global(.globe) { position: absolute; left: 14%; top: 8%; width: 74%; height: auto; }
+  @media (max-width: 520px) { .swoosh { margin-left: 90px; } }
+</style>

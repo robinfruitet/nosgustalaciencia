@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import Wave from './Wave.astro';
+import projects from '../data/projects.json';
+const palette: Record<string, { bg: string; soft: string; fg: string }> = {
+  violet: { bg: '#D9D3F3', soft: '#EEEAFB', fg: '#4B3C99' },
+  green: { bg: '#CDEFD9', soft: '#E3F6EA', fg: '#1E5A44' },
+  teal: { bg: '#BFE6EA', soft: '#E0F3F5', fg: '#0E4F57' },
+  amber: { bg: '#F8DFA6', soft: '#FCF0D2', fg: '#6B4500' },
+};
+---
+<section id="proyectos" class="projects" aria-labelledby="proyectos-t">
+  <Wave variant={2} fill="var(--sand)" />
+  <div class="container inner">
+    <h2 id="proyectos-t" class="section-title">Nuestros proyectos</h2>
+    <p class="free"><strong>Los estudiantes no pagan nada.</strong> Materiales, talleres y refrigerios corren por nuestra cuenta, gracias a aliados que creen en la ciencia. Solo tienen que venir.</p>
+    <ul class="grid">
+      {projects.map((p) => {
+        const c = palette[p.color];
+        return (
+          <li>
+            <article>
+              <div class="cover" style={`background:${c.bg};color:${c.fg}`} aria-hidden="true"><Icon name={p.icon} size={64} /></div>
+              <div class="body">
+                <span class="tag" style={`background:${c.soft};color:${c.fg}`}>{p.tag}</span>
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<style>
+  .inner { padding-top: 32px; padding-bottom: 88px; }
+  .free { margin-top: 16px; display: inline-block; background: #e3f6ea; border-radius: 18px; padding: 12px 18px; max-width: 860px; }
+  .free strong { color: #0f5d4a; }
+  .grid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  article { height: 100%; background: var(--white); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+  .cover { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+  .body { padding: 22px 22px 26px; }
+  .tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  h3 { margin-top: 12px; font-size: 1.3rem; }
+  .body p { margin-top: 8px; font-size: .95rem; line-height: 1.55; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>
