@@ -1,11 +1,8 @@
 ---
 import Mascot from './Mascot.astro';
+import Wave from './Wave.astro';
 import SocialLinks from './SocialLinks.astro';
 import news from '../data/news.json';
-import Icon from './Icon.astro';
-import Wave from './Wave.astro';
-import site from '../data/site.json';
-const instagram = site.socials.find((x) => x.name === 'Instagram')!.url;
 type Item = { date: string; title: string; summary: string; url?: string };
 const items = news as Item[];
 const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -13,9 +10,7 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
 <section id="noticias" class="news" aria-labelledby="noticias-t">
   <Wave variant={2} fill="var(--sand)" />
   <div class="container news-in">
-  <p class="eyebrow" data-reveal>Noticias y próximos talleres</p>
-  <h2 id="noticias-t" class="section-title" data-reveal>La ciencia sigue en movimiento.</h2>
-  <p class="intro" data-reveal>Descubre nuestras actividades, próximos talleres y novedades de la comunidad NGC.</p>
+  <h2 id="noticias-t" class="section-title" data-reveal>Noticias y próximos talleres</h2>
   {items.length > 0 ? (
     <ul class="list">
       {items.map((n) => (
@@ -29,12 +24,10 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
     <div class="empty" data-reveal>
       <span class="cal"><Mascot variant="bio" size={110} /></span>
       <div>
-        <p class="empty-title">Las novedades las publicamos primero en nuestras redes.</p>
-        <div class="follow">
-          <a class="btn btn--primary" href={instagram} target="_blank" rel="noopener">Síguenos en redes <Icon name="arrow" size={16} /></a>
-          <SocialLinks size="md" />
-        </div>
+        <p class="empty-title">Muy pronto anunciaremos los próximos talleres.</p>
+        <p>Síguenos en redes para enterarte primero de las fechas e inscripciones.</p>
       </div>
+      <SocialLinks size="md" />
     </div>
   )}
   </div>
@@ -49,6 +42,4 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
   .empty > div { flex: 1 1 300px; }
   .empty-title { font-weight: 600; color: var(--navy); font-size: 1.1rem; }
   .cal { flex: none; }
-  .intro { margin-top: 12px; max-width: 720px; }
-  .follow { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 </style>

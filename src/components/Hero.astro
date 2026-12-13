@@ -52,45 +52,45 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
       <ellipse class="dot dot-1" cx="120" cy="250" rx="16" ry="10" fill="#7DBF94" /><circle class="dot dot-2" cx="300" cy="540" r="7" fill="#F2C14E" />
 
       <!-- Robótica: engranajes -->
-      <g transform="translate(66 78)"><g class="gear gear-a">
+      <g transform="translate(52 66) scale(.78)"><g class="gear gear-a">
         {gearTeeth.map((r) => <rect x="-7" y="-36" width="14" height="16" rx="3" fill="#2A5F6E" transform={`rotate(${r})`} />)}
         <circle r="26" fill="#2A5F6E" /><circle r="10" fill="#FBF6EC" />
       </g></g>
-      <g transform="translate(112 34)"><g class="gear gear-b">
+      <g transform="translate(90 30) scale(.78)"><g class="gear gear-b">
         {gearTeeth.map((r) => <rect x="-4" y="-21" width="8" height="10" rx="2" fill="#3FAE7C" transform={`rotate(${r})`} />)}
         <circle r="14" fill="#3FAE7C" /><circle r="5" fill="#FBF6EC" />
       </g></g>
 
       <!-- Tecnología: burbuja de código -->
-      <g transform="translate(486 8)"><g class="code-bubble">
+      <g transform="translate(508 4) scale(.8)"><g class="code-bubble">
         <path d="M14 0h70a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H40l-16 14 2-14H14A14 14 0 0 1 0 48V14A14 14 0 0 1 14 0Z" fill="#0F2C3A" />
         <path d="M32 19 20 31l12 12M66 19l12 12-12 12M55 15 43 47" fill="none" stroke="#9BDDB0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
       </g></g>
 
       <!-- Tecnología: chip -->
-      <g transform="translate(14 318)">
+      <g transform="translate(10 330) scale(.78)">
         <g stroke="#2A5F6E" stroke-width="4" stroke-linecap="round"><path d="M16 0v10M30 0v10M44 0v10M16 50v10M30 50v10M44 50v10M0 16h10M0 30h10M0 44h10M50 16h10M50 30h10M50 44h10" /></g>
         <rect x="8" y="8" width="44" height="44" rx="8" fill="#0E6670" /><rect x="19" y="19" width="22" height="22" rx="4" fill="#9BDDB0" />
         <circle class="led" cx="30" cy="30" r="5" fill="#F2C14E" />
       </g>
 
 
-      <g class="flask" transform="translate(110 380)" stroke-linecap="round" stroke-linejoin="round">
+      <g class="flask" transform="translate(96 428) scale(.78)" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 76h68l12 24a10 10 0 0 1-9 14H9a10 10 0 0 1-9-14Z" fill="#5FC2A8" />
         <circle class="bubble b1" cx="34" cy="100" r="5" fill="#E8FFF6" /><circle class="bubble b2" cx="52" cy="104" r="4" fill="#E8FFF6" /><circle class="bubble b3" cx="62" cy="96" r="3" fill="#E8FFF6" />
         <path d="M28 0v42L0 100a10 10 0 0 0 9 14h74a10 10 0 0 0 9-14L64 42V0M20 0h52" fill="none" stroke="#0F2C3A" stroke-width="5" />
       </g>
-      <g transform="translate(270 410)"><g class="atom" fill="none" stroke="#2A5F6E" stroke-width="5"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="100" cy="50" r="6" fill="#F2C14E" stroke="none" /><circle cx="75" cy="6.7" r="5" fill="#3FAE7C" stroke="none" /></g><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
+      <g transform="translate(292 462) scale(.72)"><g class="atom" fill="none" stroke="#2A5F6E" stroke-width="5"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="100" cy="50" r="6" fill="#F2C14E" stroke="none" /><circle cx="75" cy="6.7" r="5" fill="#3FAE7C" stroke="none" /></g><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
 
       <!-- Biología: doble hélice de ADN -->
-      <g transform="translate(556 112) rotate(10)"><g class="dna" stroke-linecap="round">
+      <g transform="translate(566 120) rotate(10) scale(.78)"><g class="dna" stroke-linecap="round">
         {dna.back.map((s) => <path d={s.d} fill="none" stroke="#7FB8BE" stroke-width="7" />)}
         {dna.rungs.map((r) => <g stroke-width="4.5"><line x1={r.x} y1={r.y} x2="0" y2={r.y} stroke={r.c1} /><line x1="0" y1={r.y} x2={`${-+r.x}`} y2={r.y} stroke={r.c2} /></g>)}
         {dna.front.map((s) => <path d={s.d} fill="none" stroke="#0E6670" stroke-width="8" />)}
       </g></g>
 
       <!-- Biología de campo: tucán sobre una rama -->
-      <g transform="translate(424 398)"><g class="toucan">
+      <g transform="translate(468 446) scale(.72)"><g class="toucan">
         <path d="M0 128c40-10 96-12 150-4" fill="none" stroke="#2A5F6E" stroke-width="6" stroke-linecap="round" />
         <path d="M118 124c6-14 18-20 30-18-4 12-16 20-30 18Z" fill="#3FAE7C" /><path d="M20 126c-4-12-14-18-24-16 2 10 12 17 24 16Z" fill="#7DCB98" />
         <path d="M100 96l18 36h-14l-14-30Z" fill="#0F2C3A" />
@@ -122,7 +122,7 @@ const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .art { flex: 1 1 420px; min-width: 0; position: relative; aspect-ratio: 1 / .92; max-width: 600px; margin: 0 auto; width: 100%; }
   .decor { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .art :global(.globe) { position: absolute; left: 14%; top: 8%; width: 74%; height: auto; }
+  .art :global(.globe) { position: absolute; left: 8%; top: 4%; width: 84%; height: auto; }
   @media (max-width: 520px) { .swoosh { margin-left: 90px; } }
 
   /* Animaciones ligeras (solo transform/opacity, sin JavaScript) */
