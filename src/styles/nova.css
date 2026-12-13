@@ -125,15 +125,8 @@
 :root[data-theme='nova'] .founders .card { border-radius: var(--radius); }
 :root[data-theme='nova'] .founders .avatar { border-radius: 24px; }
 
-/* Fotos: un mismo tratamiento para que todas dialoguen (contraste suave, tono cálido) */
-:root[data-theme='nova'] :is(.cover, .founders .avatar, .play, .city-photo, .inset) img {
-  filter: saturate(.9) contrast(1.06) brightness(1.03) sepia(.06);
-}
+/* Fotos: retocadas en origen (más cálidas y nítidas), sin filtros ni velos encima */
 :root[data-theme='nova'] :is(.cover, .city-photo) { position: relative; }
-:root[data-theme='nova'] .cover::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(15, 44, 58, 0) 55%, rgba(15, 44, 58, .28)), linear-gradient(135deg, rgba(155, 221, 176, .12), rgba(14, 102, 112, .1));
-}
 
 /* ---------- Misión ---------- */
 :root[data-theme='nova'] .mission .blob-accent,
@@ -235,24 +228,69 @@
   :root[data-theme='nova'] .impact .figures { grid-template-columns: 1fr; grid-template-areas: 's' 'c' 'y' 'f'; }
 }
 
-/* Mapa: tarjeta blanca que se superpone a la banda de cifras */
+/* Mapa «viaje»: escenario fijo; al bajar se pasa de ciudad en ciudad y la foto de la ciudad llena el fondo */
+:root[data-theme='nova'] .map-track { position: relative; z-index: 1; margin-top: -80px; height: calc(100vh - 110px + 5 * 55vh); }
 :root[data-theme='nova'] .map-wrap {
-  position: relative; z-index: 1; margin: -80px clamp(0px, 2vw, 24px) 0; padding: clamp(20px, 3vw, 40px);
-  background: #fff; border: 1px solid var(--line); border-radius: 32px; box-shadow: 0 30px 70px -30px rgba(15, 44, 58, .35);
-  align-items: flex-start;
+  position: sticky; top: 96px; height: calc(100vh - 120px); max-height: 760px; min-height: 520px; margin: 0;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: clamp(16px, 4vw, 56px); padding: clamp(20px, 3vw, 44px);
+  overflow: hidden; border-radius: 32px; background: var(--navy); isolation: isolate;
+  box-shadow: 0 30px 70px -30px rgba(15, 44, 58, .5);
 }
-:root[data-theme='nova'] .map { flex: 1 1 420px; max-width: 560px; overflow: hidden; border-radius: 24px; background: var(--sand); }
+:root[data-theme='nova'] .map-wrap::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(15, 44, 58, .55) 0%, rgba(15, 44, 58, .15) 45%, rgba(15, 44, 58, .6) 100%);
+}
+:root[data-theme='nova'] .city-photo { display: none; }
+:root[data-theme='nova'] .city:not([hidden]) { animation: none; }
+:root[data-theme='nova'] .bg-photos { display: block; position: absolute; inset: 0; z-index: 0; }
+:root[data-theme='nova'] .bg-photo {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease;
+  background: radial-gradient(600px 400px at 70% 30%, color-mix(in srgb, var(--c) 70%, transparent), transparent 70%), var(--navy);
+}
+:root[data-theme='nova'] .bg-photo.is-on { opacity: 1; }
+:root[data-theme='nova'] .bg-credit { position: absolute; z-index: 2; right: 16px; bottom: 12px; font-size: .72rem; color: #fff; background: rgba(15, 44, 58, .75); padding: 2px 8px; border-radius: 999px; }
+:root[data-theme='nova'] .bg-photo :is(picture, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme='nova'] .bg-photo img { transform: scale(1.08); transition: transform 8s ease-out; }
+  :root[data-theme='nova'] .bg-photo.is-on img { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { :root[data-theme='nova'] .bg-photo { transition: none; } }
+:root[data-theme='nova'] .map { position: relative; z-index: 2; flex: 0 1 auto; height: 100%; max-height: 640px; width: auto; max-width: 52%; margin: 0; aspect-ratio: 600 / 679; overflow: hidden; border-radius: 24px; }
+:root[data-theme='nova'] .shape path:nth-of-type(2) { fill: rgba(255, 255, 255, .8); stroke: var(--mint); stroke-width: 4; }
+:root[data-theme='nova'] .shape path:nth-of-type(1) { fill: #000; opacity: .25; }
 :root[data-theme='nova'] .zoom { transition: transform .9s cubic-bezier(.5, 0, .3, 1); }
+:root[data-theme='nova'] .map:not(.is-zoomed) { overflow: visible; }
 :root[data-theme='nova'] .map.is-zoomed .zoom { transform: scale(1.9) translate(calc(50% - var(--ox)), calc(50% - var(--oy))); }
 :root[data-theme='nova'] .zoom-btn {
-  position: absolute; z-index: 3; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
-  border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--navy); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
+  position: absolute; z-index: 3; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 999px; background: rgba(255, 255, 255, .95); color: var(--navy); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
 }
-:root[data-theme='nova'] .zoom-btn[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
-:root[data-theme='nova'] .panel { padding-top: 8px; }
-:root[data-theme='nova'] .city { border-left-width: 4px; border-radius: var(--radius); }
-:root[data-theme='nova'] .landmark { border-radius: 16px; }
+:root[data-theme='nova'] .zoom-btn[aria-pressed='true'] { background: var(--mint); }
+:root[data-theme='nova'] .panel {
+  position: relative; z-index: 2; flex: 1 1 0; min-width: 0; max-width: 460px; margin-left: auto; padding: clamp(20px, 2.6vw, 32px);
+  border-radius: 24px; color: #fff; background: rgba(15, 44, 58, .78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .14);
+}
+:root[data-theme='nova'] .map-title { color: #fff; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+:root[data-theme='nova'] .map-hint { color: #d5e6df; font-size: .92rem; }
+:root[data-theme='nova'] .hint-scroll { display: inline; }
+:root[data-theme='nova'] .card { margin-top: 18px; min-height: 0; }
+:root[data-theme='nova'] .city { background: none; border: 0; border-top: 1px solid rgba(255, 255, 255, .18); border-radius: 0; padding: 18px 0 0; gap: 14px; }
+:root[data-theme='nova'] .city-name { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+:root[data-theme='nova'] .panel .card .city p { color: #e8f1ee; }
+:root[data-theme='nova'] .landmark { border-radius: 16px; width: 56px; height: 56px; }
 @media (prefers-reduced-motion: reduce) { :root[data-theme='nova'] .zoom { transition: none; } }
+@media (max-width: 760px) {
+  :root[data-theme='nova'] .map-track { margin-top: -64px; height: calc(100svh - 96px + 5 * 50svh); }
+  :root[data-theme='nova'] .map-wrap { top: 80px; height: calc(100svh - 96px); min-height: 0; max-height: none; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px; border-radius: 24px; }
+  :root[data-theme='nova'] .map { height: auto; width: min(100%, 38svh * 600 / 679); max-width: none; flex: none; }
+  :root[data-theme='nova'] .panel { flex: none; margin: 0; max-width: none; width: 100%; padding: 16px 18px; }
+  :root[data-theme='nova'] .map-hint { display: none; }
+  :root[data-theme='nova'] .card { margin-top: 10px; }
+  :root[data-theme='nova'] .city { padding-top: 12px; }
+  :root[data-theme='nova'] .landmark { width: 44px; height: 44px; }
+  :root[data-theme='nova'] .city p:last-child { font-size: .9rem; line-height: 1.45; }
+}
 
 /* ---------- Noticias, aliados ---------- */
 :root[data-theme='nova'] .news { border-top: 1px solid var(--line); background: var(--sand); }

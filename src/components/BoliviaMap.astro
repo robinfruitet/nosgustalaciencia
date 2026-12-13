@@ -7,21 +7,24 @@ const t = ({
     "hint": "Toca una ciudad para viajar con nuestra mascota.",
     "students": "estudiantes",
     "credit": "Foto:",
-    "zoom": "Acercar"
+    "zoom": "Acercar",
+    "scroll": "También puedes bajar para recorrer Bolivia."
   },
   "en": {
     "title": "Present in <span class=\"hl hl--mint\">5 cities</span> across <span class=\"bo\">Bolivia</span>",
     "hint": "Tap a city to travel with our mascot.",
     "students": "students",
     "credit": "Photo:",
-    "zoom": "Zoom in"
+    "zoom": "Zoom in",
+    "scroll": "You can also scroll down to travel across Bolivia."
   },
   "fr": {
     "title": "Présents dans <span class=\"hl hl--mint\">5 villes</span> de <span class=\"bo\">Bolivie</span>",
     "hint": "Touchez une ville pour voyager avec notre mascotte.",
     "students": "élèves",
     "credit": "Photo :",
-    "zoom": "Zoomer"
+    "zoom": "Zoomer",
+    "scroll": "Vous pouvez aussi faire défiler pour parcourir la Bolivie."
   }
 })[lang];
 import Mascot from './Mascot.astro';
@@ -46,7 +49,17 @@ const LANDMARKS: Record<string, string> = {
   grapes: '<path d="M24 12c0-4 3-7 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M26 10c6-3 11 0 12 4-5 1-9 0-12-4Z" fill="currentColor" opacity=".6"/><g fill="currentColor"><circle cx="17" cy="18" r="5"/><circle cx="27" cy="18" r="5"/><circle cx="22" cy="26" r="5"/><circle cx="32" cy="26" r="5" opacity=".8"/><circle cx="12" cy="26" r="5" opacity=".8"/><circle cx="17" cy="34" r="5"/><circle cx="27" cy="34" r="5"/><circle cx="22" cy="42" r="4.5"/></g>',
 };
 ---
+<div class="map-track" data-map-track>
 <div class="map-wrap" id="mapa" data-map data-start={start}>
+  <div class="bg-photos">
+    {list.map((c, i) => (
+      <div class:list={['bg-photo', { 'is-on': i === start }]} data-bg={i} style={`--c:${c.color}`}>
+        {c.photo && <Picture src={cityPhotos[`../assets/cities/${c.photo}`].default} alt="" formats={['avif', 'webp']} fallbackFormat="jpg"
+          widths={[640, 960, 1200]} sizes="(max-width: 760px) 100vw, 1200px" loading="lazy" decoding="async" />}
+        {c.photoCredit && <span class="bg-credit">{t.credit} {c.photoCredit}</span>}
+      </div>
+    ))}
+  </div>
   <div class="map" data-reveal="zoom" style={`--ox:${list[start].x}%;--oy:${list[start].y}%`}>
     <div class="zoom" data-zoom-layer>
     <svg viewBox={`0 0 ${shape.w} ${shape.h}`} class="shape" aria-hidden="true" focusable="false">
@@ -74,7 +87,7 @@ const LANDMARKS: Record<string, string> = {
   </div>
   <div class="panel">
     <h3 class="map-title" set:html={t.title} />
-    <p class="map-hint">{t.hint}</p>
+    <p class="map-hint">{t.hint}<span class="hint-scroll"> {t.scroll}</span></p>
     <div id="map-card" class="card" aria-live="polite">
       {list.map((c, i) => (
         <div class="city" data-card={i} hidden={i !== start} style={`--c:${c.color};--soft:${c.soft}`}>
@@ -95,6 +108,7 @@ const LANDMARKS: Record<string, string> = {
       ))}
     </div>
   </div>
+</div>
 </div>
 
 <script>
@@ -119,9 +133,11 @@ const LANDMARKS: Record<string, string> = {
     });
     // Con el zoom activo, el mapa se desplaza hacia la ciudad que recibe el foco del teclado.
     pins.forEach((p) => p.addEventListener('focus', () => focusOn(p)));
+    const bgs = [...root.querySelectorAll<HTMLElement>('[data-bg]')];
     const go = (i: number) => {
       if (i === current) return;
       current = i;
+      bgs.forEach((b, j) => b.classList.toggle('is-on', j === i));
       const pin = pins[i];
       focusOn(pin);
       traveler.style.left = pin.style.left;
@@ -137,7 +153,19 @@ const LANDMARKS: Record<string, string> = {
     };
     pins.forEach((p, i) => p.addEventListener('click', () => { userTook = true; stop(); go(i); }));
     // La visita automática solo corre cuando el mapa está en pantalla.
-    new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.4 }).observe(root);
+    // Diseño Nova: el mapa queda fijo y el scroll hace viajar de ciudad en ciudad (sin visita automática).
+    const track = root.closest<HTMLElement>('[data-map-track]');
+    const nova = () => document.documentElement.dataset.theme === 'nova';
+    const onScroll = () => {
+      if (!nova() || !track) return;
+      const r = track.getBoundingClientRect();
+      const run = r.height - root.offsetHeight;
+      if (run <= 0) return;
+      const p = Math.min(0.999, Math.max(0, -r.top / run));
+      go(Math.floor(p * pins.length));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    new IntersectionObserver(([e]) => (e.isIntersecting && !nova() ? play() : stop()), { threshold: 0.4 }).observe(root);
   });
 </script>
 
@@ -162,6 +190,8 @@ const LANDMARKS: Record<string, string> = {
   .panel { flex: 1 1 300px; min-width: 0; }
   .map-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
   .map-hint { margin-top: 8px; color: var(--muted); }
+  .hint-scroll { display: none; }
+  .bg-photos { display: none; }
   .card { margin-top: 20px; min-height: 170px; }
   .city { display: flex; gap: 18px; align-items: flex-start; background: var(--soft); border-radius: 24px; padding: 22px 24px; border-left: 8px solid var(--c); }
   .city { flex-wrap: wrap; }
