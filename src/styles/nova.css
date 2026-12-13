@@ -120,23 +120,23 @@
 :root[data-theme='nova'] .pillars li::before { left: 26px; right: auto; }
 :root[data-theme='nova'] .pillars .pillar-text p { max-width: none; margin-top: 8px; }
 :root[data-theme='nova'] .pillars .badge--mascot {
-  position: absolute; z-index: -1; right: -16px; bottom: -20px; width: 54%; height: auto; aspect-ratio: 1;
+  position: absolute; z-index: -1; right: -8px; bottom: 50%; translate: 0 50%; width: 52%; height: auto; aspect-ratio: 1;
   border-radius: 0; background: radial-gradient(closest-side, var(--bg) 0%, var(--bg) 62%, transparent 100%);
 }
 :root[data-theme='nova'] .pillars .badge--mascot svg { width: 100%; height: auto; }
 @media (max-width: 1100px) and (min-width: 701px) {
   :root[data-theme='nova'] .pillars { grid-template-columns: 1fr; }
   :root[data-theme='nova'] .pillars li { padding-right: 230px; min-height: 180px; }
-  :root[data-theme='nova'] .pillars .badge--mascot { width: 196px; bottom: -14px; }
+  :root[data-theme='nova'] .pillars .badge--mascot { width: 176px; right: 8px; }
 }
 @media (max-width: 700px) {
   :root[data-theme='nova'] .pillars li { padding: 50px 42% 24px 22px; min-height: 190px; }
   :root[data-theme='nova'] .pillars li::before { left: 22px; }
-  :root[data-theme='nova'] .pillars .badge--mascot { width: 50%; right: -14px; bottom: -14px; }
+  :root[data-theme='nova'] .pillars .badge--mascot { width: 46%; right: -4px; }
 }
 
 /* ---------- Tarjetas con borde fino ---------- */
-:root[data-theme='nova'] :is(.founders .card, .news .list li, .news .empty) {
+:root[data-theme='nova'] .founders .card {
   border: 1px solid var(--line); box-shadow: var(--shadow);
 }
 :root[data-theme='nova'] .founders { border-block: 1px solid var(--line); }
@@ -144,23 +144,20 @@
 :root[data-theme='nova'] .mission > .container { padding-top: clamp(64px, 8vw, 112px); }
 :root[data-theme='nova'] .founders .card { border-radius: var(--radius); }
 :root[data-theme='nova'] .founders .avatar { border-radius: 24px; }
-/* Fundadoras: el retrato ocupa el lado derecho de la tarjeta y se funde con el blanco; el texto queda a la izquierda */
-:root[data-theme='nova'] .founders .card { position: relative; overflow: hidden; display: block; padding: 32px 43% 32px 30px; min-height: 300px; isolation: isolate; }
+/* Fundadoras: retrato en una burbuja a la derecha; el texto la rodea (shape-outside) */
+:root[data-theme='nova'] .founders .card { display: flow-root; padding: 30px; }
 :root[data-theme='nova'] .founders .avatar {
-  position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 46%; height: auto; border-radius: 0;
-  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%); mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+  float: right; width: 150px; height: 150px; margin: 0 0 14px 22px; border-radius: 50%;
+  shape-outside: circle(50%); shape-margin: 10px; box-shadow: 0 0 0 8px var(--bubble, #DDF0F1), 0 16px 30px -12px rgba(15, 44, 58, .35);
 }
+:root[data-theme='nova'] .founders .avatar.a0 { --bubble: #E0F4E8; }
+:root[data-theme='nova'] .founders .avatar.a1 { --bubble: #DDF0F1; }
 @media (max-width: 1100px) and (min-width: 641px) {
   :root[data-theme='nova'] .founders .cards { grid-template-columns: 1fr; }
-  :root[data-theme='nova'] .founders .card { padding-right: 42%; }
-  :root[data-theme='nova'] .founders .avatar { width: 44%; }
 }
-@media (max-width: 640px) {
-  :root[data-theme='nova'] .founders .card { padding: 262px 22px 26px; min-height: 0; }
-  :root[data-theme='nova'] .founders .avatar {
-    left: 0; bottom: auto; width: 100%; height: 270px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-  }
+@media (max-width: 520px) {
+  :root[data-theme='nova'] .founders .card { padding: 24px 22px; }
+  :root[data-theme='nova'] .founders .avatar { width: 104px; height: 104px; margin: 4px 0 10px 16px; box-shadow: 0 0 0 6px var(--bubble, #DDF0F1); }
 }
 
 /* Fotos: retocadas en origen (más cálidas y nítidas), sin filtros ni velos encima */
@@ -331,10 +328,6 @@
 }
 
 /* ---------- Noticias, aliados ---------- */
-:root[data-theme='nova'] .news { border-top: 1px solid var(--line); background: var(--sand); }
-:root[data-theme='nova'] .news .news-in { padding-top: clamp(64px, 8vw, 104px); }
-:root[data-theme='nova'] .news .list li, :root[data-theme='nova'] .news .empty { background: #fff; border-radius: var(--radius); }
-:root[data-theme='nova'] .news .date { font-family: var(--font-head); border-radius: 14px; }
 
 /* ---------- Apóyanos: la mascota se superpone al borde de la sección ---------- */
 :root[data-theme='nova'] .dark.on-dark {
@@ -348,3 +341,6 @@
 :root[data-theme='nova'] .support .hello { margin-top: -150px; align-self: flex-start; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); background: #fff; border: 10px solid var(--mint); }
 @media (max-width: 700px) { :root[data-theme='nova'] .support .hello { margin-top: 0; } }
 :root[data-theme='nova'] .footer { border-top-color: rgba(255, 255, 255, .1); }
+
+/* Con el apoyo de: fondo distinto del bloque Impacto/mapa (blanco) */
+:root[data-theme='nova'] .partners { background: var(--sand); }
