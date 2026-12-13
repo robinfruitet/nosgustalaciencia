@@ -9,8 +9,9 @@ const year = new Date().getFullYear();
   <Wave variant={3} fill="var(--cream)" />
   <section id="apoyar" class="container support" aria-labelledby="apoyar-t">
     <div class="text" data-reveal>
-      <h2 id="apoyar-t" class="section-title">Ayúdanos a encender a la próxima generación de científicos</h2>
-      <p class="lead">Cada aporte se convierte en microscopios, kits de robótica y talleres gratuitos para jóvenes de toda Bolivia. Empresa, científico o curioso: aquí hay un lugar para ti.</p>
+      <h2 id="apoyar-t" class="section-title">Súmate a llevar la ciencia más lejos.</h2>
+      <p class="lead">Tu apoyo nos permite llegar a más jóvenes en Bolivia con talleres gratuitos, experiencias de laboratorio y actividades de ciencia y tecnología.</p>
+      <p class="lead strong">Juntos podemos abrir nuevas oportunidades para que descubran, experimenten y se conviertan en protagonistas de la ciencia.</p>
       <div class="actions">
         <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">Soy una empresa</a>
         <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">Soy científico/a</a>
@@ -37,6 +38,7 @@ const year = new Date().getFullYear();
   .text { flex: 1 1 520px; min-width: 0; }
   .section-title { color: var(--white); max-width: 760px; font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
   .lead { margin-top: 14px; max-width: 600px; }
+  .lead.strong { margin-top: 10px; font-weight: 600; color: var(--mint); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .hello { flex: none; margin: 0 auto; }
   .hello { width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, #FBF6EC 0 58%, rgba(251,246,236,0) 59%); display: flex; align-items: center; justify-content: center; }
