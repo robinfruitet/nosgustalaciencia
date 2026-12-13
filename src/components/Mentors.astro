@@ -4,13 +4,13 @@ import Icon from './Icon.astro';
 import team from '../assets/team.webp';
 ---
 <section id="mentores" class="container mentors" aria-labelledby="mentores-t">
-  <div class="visual">
-    <div class="b1" aria-hidden="true"></div>
-    <div class="b2" aria-hidden="true"></div>
+  <div class="visual" data-reveal="left">
+    <div class="b1 morph" aria-hidden="true"></div>
+    <div class="b2 morph" aria-hidden="true"></div>
     <Picture src={team} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 1024]} sizes="(max-width: 960px) 92vw, 620px"
       alt="Ilustración del equipo de mentores de Nos gusta la Ciencia con la polera del programa, en una terraza de la ciudad" class="team" />
   </div>
-  <div class="text">
+  <div class="text" data-reveal="right">
     <h2 id="mentores-t" class="section-title">Nuestros mentores</h2>
     <span class="underline-bar" aria-hidden="true"></span>
     <p class="lead">Un día estuvieron sentados del otro lado del aula. Hoy son biólogos, ingenieros y programadores, algunos becados en el extranjero, y dedican sus sábados a que otros descubran lo mismo que ellos.</p>

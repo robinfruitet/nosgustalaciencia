@@ -2,6 +2,17 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import globe from '../assets/globe.png';
+
+// Doble hélice de ADN: dos hebras sinusoidales desfasadas y pares de bases entre ellas.
+const H = 150, AMP = 20, TURNS = 1.6, STEPS = 60;
+const pt = (t: number, sign: number) => [(sign * AMP * Math.sin(t * TURNS * 2 * Math.PI)).toFixed(1), (t * H).toFixed(1)].join(' ');
+const strand = (sign: number) => 'M' + Array.from({ length: STEPS + 1 }, (_, i) => pt(i / STEPS, sign)).join(' L');
+const rungs = Array.from({ length: 11 }, (_, i) => {
+  const t = (i + 0.5) / 11;
+  const x = AMP * Math.sin(t * TURNS * 2 * Math.PI);
+  return { x1: (x * 0.82).toFixed(1), x2: (-x * 0.82).toFixed(1), y: (t * H).toFixed(1), c: i % 2 ? '#F2C14E' : '#9BDDB0' };
+}).filter((r) => Math.abs(+r.x1) > 4);
+const dna = { a: strand(1), b: strand(-1), rungs };
 ---
 <section id="inicio" class="hero container">
   <div class="copy">
@@ -18,13 +29,21 @@ import globe from '../assets/globe.png';
   </div>
   <div class="art">
     <svg class="decor" viewBox="0 0 600 552" aria-hidden="true" focusable="false">
-      <path d="M340 36C470 26 578 120 580 260C582 400 500 520 360 534C230 546 96 474 74 336C52 196 200 46 340 36Z" fill="#9BDDB0" opacity=".45" />
-      <path d="M572 320C600 420 540 530 420 544C330 554 250 530 228 492C330 480 470 440 572 320Z" fill="#9BDDB0" opacity=".9" />
-      <g stroke-linecap="round" stroke-width="10"><path d="M270 30l12 30" stroke="#F2C14E" /><path d="M360 22l-6 30" stroke="#F2C14E" /><path d="M480 70l-14 20" stroke="#7DCB98" /><path d="M180 120l18 14" stroke="#F2C14E" /></g>
-      <ellipse cx="120" cy="250" rx="16" ry="10" fill="#7DBF94" /><circle cx="565" cy="160" r="7" fill="#F2C14E" />
-      <g transform="translate(110 380)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 76h68l12 24a10 10 0 0 1-9 14H9a10 10 0 0 1-9-14Z" fill="#5FC2A8" /><path d="M28 0v42L0 100a10 10 0 0 0 9 14h74a10 10 0 0 0 9-14L64 42V0M20 0h52" fill="none" stroke="#0F2C3A" stroke-width="5" /></g>
-      <g fill="none" stroke="#2A5F6E" stroke-width="5" transform="translate(330 400)"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
-      <g fill="none" stroke="#2A5F6E" stroke-width="4" stroke-linecap="round" transform="translate(490 380) rotate(-30)"><path d="M0 0C20 15 20 35 0 50C-20 65-20 85 0 100M30 0C10 15 10 35 30 50C50 65 50 85 30 100M6 12h22M6 38h22M4 62h24M6 88h22" /></g>
+      <path class="blob blob-1" d="M340 36C470 26 578 120 580 260C582 400 500 520 360 534C230 546 96 474 74 336C52 196 200 46 340 36Z" fill="#9BDDB0" opacity=".45" />
+      <path class="blob blob-2" d="M572 320C600 420 540 530 420 544C330 554 250 530 228 492C330 480 470 440 572 320Z" fill="#9BDDB0" opacity=".9" />
+      <g class="sparks" stroke-linecap="round" stroke-width="10"><path d="M270 30l12 30" stroke="#F2C14E" /><path d="M360 22l-6 30" stroke="#F2C14E" /><path d="M480 70l-14 20" stroke="#7DCB98" /><path d="M180 120l18 14" stroke="#F2C14E" /></g>
+      <ellipse class="dot dot-1" cx="120" cy="250" rx="16" ry="10" fill="#7DBF94" /><circle class="dot dot-2" cx="565" cy="160" r="7" fill="#F2C14E" />
+      <g class="flask" transform="translate(110 380)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 76h68l12 24a10 10 0 0 1-9 14H9a10 10 0 0 1-9-14Z" fill="#5FC2A8" />
+        <circle class="bubble b1" cx="34" cy="100" r="5" fill="#E8FFF6" /><circle class="bubble b2" cx="52" cy="104" r="4" fill="#E8FFF6" /><circle class="bubble b3" cx="62" cy="96" r="3" fill="#E8FFF6" />
+        <path d="M28 0v42L0 100a10 10 0 0 0 9 14h74a10 10 0 0 0 9-14L64 42V0M20 0h52" fill="none" stroke="#0F2C3A" stroke-width="5" />
+      </g>
+      <g transform="translate(300 410)"><g class="atom" fill="none" stroke="#2A5F6E" stroke-width="5"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="100" cy="50" r="6" fill="#F2C14E" stroke="none" /><circle cx="75" cy="6.7" r="5" fill="#3FAE7C" stroke="none" /></g><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
+      <g transform="translate(500 340) rotate(-20)"><g class="dna">
+        {dna.rungs.map((r) => <line x1={r.x1} y1={r.y} x2={r.x2} y2={r.y} stroke={r.c} stroke-width="4" stroke-linecap="round" />)}
+        <path d={dna.a} fill="none" stroke="#0E6670" stroke-width="5" stroke-linecap="round" />
+        <path d={dna.b} fill="none" stroke="#3FAE7C" stroke-width="5" stroke-linecap="round" />
+      </g></g>
     </svg>
     <Picture src={globe} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 70vw, 440px"
       alt="Mascota de Nos gusta la Ciencia: un planeta sonriente con lentes y órbitas de átomo" class="globe" loading="eager" fetchpriority="high" />
@@ -43,4 +62,38 @@ import globe from '../assets/globe.png';
   .decor { position: absolute; inset: 0; width: 100%; height: 100%; }
   .art :global(.globe) { position: absolute; left: 14%; top: 8%; width: 74%; height: auto; }
   @media (max-width: 520px) { .swoosh { margin-left: 90px; } }
+
+  /* Animaciones ligeras (solo transform/opacity, sin JavaScript) */
+  @media (prefers-reduced-motion: no-preference) {
+    .art :global(.globe) { animation: float 6s ease-in-out infinite; }
+    .blob, .sparks path, .dot, .atom, .dna, .bubble { transform-box: fill-box; transform-origin: center; }
+    .blob-1 { animation: breathe 9s ease-in-out infinite; }
+    .blob-2 { animation: breathe 7s ease-in-out infinite reverse; }
+    .sparks path { animation: twinkle 2.4s ease-in-out infinite; }
+    .sparks path:nth-child(2) { animation-delay: .4s; }
+    .sparks path:nth-child(3) { animation-delay: .8s; }
+    .sparks path:nth-child(4) { animation-delay: 1.2s; }
+    .dot-1 { animation: bob 5s ease-in-out infinite; }
+    .dot-2 { animation: bob 4s ease-in-out infinite reverse; }
+    .atom { animation: spin 18s linear infinite; }
+    .dna { animation: sway 7s ease-in-out infinite; }
+    .bubble { animation: rise 2.8s ease-in infinite; opacity: 0; }
+    .b2 { animation-delay: .9s; }
+    .b3 { animation-delay: 1.7s; }
+    .copy > :not(h1) { animation: rise-in .8s cubic-bezier(.2, .7, .2, 1) both; }
+    .copy > :nth-child(2) { animation-delay: .1s; }
+    .copy > :nth-child(3) { animation-delay: .25s; }
+    .copy > :nth-child(4) { animation-delay: .2s; }
+    .copy > :nth-child(5) { animation-delay: .3s; }
+    .swoosh path { stroke-dasharray: 150; animation: draw 1.2s .5s ease-out both; }
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04) rotate(2deg); } }
+  @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes sway { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(4deg); } }
+  @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-46px); } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes draw { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }
 </style>

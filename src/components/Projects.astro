@@ -12,14 +12,14 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
 <section id="proyectos" class="projects" aria-labelledby="proyectos-t">
   <Wave variant={2} fill="var(--sand)" />
   <div class="container inner">
-    <h2 id="proyectos-t" class="section-title">Nuestros proyectos</h2>
-    <p class="free"><strong>Los estudiantes no pagan nada.</strong> Materiales, talleres y refrigerios corren por nuestra cuenta, gracias a aliados que creen en la ciencia. Solo tienen que venir.</p>
+    <h2 id="proyectos-t" class="section-title" data-reveal>Nuestros proyectos</h2>
+    <p class="free" data-reveal><strong>Los estudiantes no pagan nada.</strong> Materiales, talleres y refrigerios corren por nuestra cuenta, gracias a aliados que creen en la ciencia. Solo tienen que venir.</p>
     <ul class="grid">
-      {projects.map((p) => {
+      {projects.map((p, i) => {
         const c = palette[p.color];
         return (
-          <li>
-            <article>
+          <li data-reveal style={`--i:${i}`}>
+            <article class="lift">
               <div class="cover" style={`background:${c.bg};color:${c.fg}`} aria-hidden="true"><Icon name={p.icon} size={64} /></div>
               <div class="body">
                 <span class="tag" style={`background:${c.soft};color:${c.fg}`}>{p.tag}</span>

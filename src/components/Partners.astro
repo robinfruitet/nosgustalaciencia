@@ -2,10 +2,10 @@
 import partners from '../data/partners.json';
 ---
 <section class="container partners" aria-labelledby="aliados-t">
-  <h2 id="aliados-t" class="section-title">Con el apoyo de</h2>
+  <h2 id="aliados-t" class="section-title" data-reveal>Con el apoyo de</h2>
   <p class="sub">Fondos, universidades e instituciones que financian nuestros talleres o nos abren sus puertas.</p>
   <ul>
-    {partners.map((p) => <li><span class="name">{p.name}</span><span class="detail">{p.detail}</span></li>)}
+    {partners.map((p, i) => <li data-reveal class="lift" style={`--i:${i}`}><span class="name">{p.name}</span><span class="detail">{p.detail}</span></li>)}
   </ul>
 </section>
 <style>

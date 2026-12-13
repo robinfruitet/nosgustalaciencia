@@ -13,6 +13,9 @@ test('tiene título, descripción y un único h1', async ({ page }) => {
 });
 
 test('no tiene errores de accesibilidad (axe, WCAG 2.2 AA)', async ({ page }) => {
+  // Se analiza el estado final (sin animaciones a medio camino).
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .analyze();
@@ -54,4 +57,25 @@ test('menú móvil accesible', async ({ page }, info) => {
   await expect(page.getByRole('link', { name: 'Proyectos', exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('link', { name: 'Proyectos', exact: true })).toBeHidden();
+});
+
+test('las animaciones al hacer scroll terminan mostrando todo el contenido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  const total = await page.locator('[data-reveal]').count();
+  expect(total).toBeGreaterThan(10);
+  for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 400) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(60);
+  }
+  await expect(page.locator('[data-reveal]:not(.is-visible)')).toHaveCount(0);
+  await expect(page.locator('[data-count="3300"]')).toHaveText('3.300+', { timeout: 4000 });
+});
+
+test('con "reducir movimiento" todo es visible sin animación', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  const hidden = await page.$$eval('[data-reveal]', (els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
+  expect(hidden).toBe(0);
+  await expect(page.locator('[data-count="3300"]')).toHaveText('3.300+');
 });

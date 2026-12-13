@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
 <div class="dark on-dark">
   <Wave variant={3} fill="var(--cream)" />
   <section id="apoyar" class="container support" aria-labelledby="apoyar-t">
-    <div class="text">
+    <div class="text" data-reveal>
       <h2 id="apoyar-t" class="section-title">Ayúdanos a encender a la próxima generación de científicos</h2>
       <p class="lead">Cada aporte se convierte en microscopios, kits de robótica y talleres gratuitos para jóvenes de toda Bolivia. Empresa, científico o curioso: aquí hay un lugar para ti.</p>
       <div class="actions">
@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
         <a class="btn btn--outline-mint" href={site.contactUrl} target="_blank" rel="noopener">Otro motivo</a>
       </div>
     </div>
-    <svg class="atom" width="200" height="200" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#C9E8B5" stroke-width="3"><ellipse cx="50" cy="50" rx="44" ry="17" /><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(-60 50 50)" /></g><circle cx="50" cy="50" r="9" fill="#9BDDB0" /><circle cx="86" cy="12" r="3" fill="#F2C14E" /></svg>
+    <svg class="atom spin-slow" width="200" height="200" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#C9E8B5" stroke-width="3"><ellipse cx="50" cy="50" rx="44" ry="17" /><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(-60 50 50)" /></g><circle cx="50" cy="50" r="9" fill="#9BDDB0" /><circle cx="86" cy="12" r="3" fill="#F2C14E" /></svg>
   </section>
   <footer class="footer">
     <div class="container row">
@@ -47,4 +47,6 @@ const year = new Date().getFullYear();
   .langs a, .langs span { display: inline-block; padding: 10px; color: #b9ccc6; }
   .langs a[aria-current] { color: var(--white); font-weight: 700; }
   @media (max-width: 700px) { .atom { display: none; } }
+  @media (prefers-reduced-motion: no-preference) { .spin-slow { animation: spin 24s linear infinite; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
 </style>

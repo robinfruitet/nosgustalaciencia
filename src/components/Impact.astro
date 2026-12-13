@@ -4,10 +4,10 @@ const total = Object.values(stats.studentsByYear).reduce((a, b) => a + b, 0);
 const totalLabel = `${Math.floor(total / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '+';
 const years = new Date().getFullYear() - 2019;
 const figures = [
-  { n: totalLabel, label: 'estudiantes formados' },
-  { n: '5', label: 'ciudades: Santa Cruz, Cochabamba, La Paz, Sucre y Tarija' },
-  { n: `${years} años`, label: 'sin parar, desde julio de 2019' },
-  { n: '100%', label: 'gratuito para los estudiantes' },
+  { n: totalLabel, label: 'estudiantes formados', count: Math.floor(total / 100) * 100, suffix: '+' },
+  { n: '5', count: 5, suffix: '', label: 'ciudades: Santa Cruz, Cochabamba, La Paz, Sucre y Tarija' },
+  { n: `${years} años`, count: years, suffix: ' años', label: 'sin parar, desde julio de 2019' },
+  { n: '100%', count: 100, suffix: '%', label: 'gratuito para los estudiantes' },
 ];
 const cycle = [
   { t: 'Descubre', d: 'A los 15 años mira por un microscopio o programa su primer robot. Gratis.' },
@@ -18,14 +18,14 @@ const cycle = [
 ---
 <section id="impacto" class="impact" aria-labelledby="impacto-t">
   <div class="container">
-    <h2 id="impacto-t" class="section-title">Nuestro impacto</h2>
-    <p class="lead intro">Cada taller enciende una vocación. Quienes ayer descubrieron la ciencia con nosotras hoy son biotecnólogos, ingenieros y becarios en el extranjero… <strong>y los profes de la nueva generación.</strong></p>
+    <h2 id="impacto-t" class="section-title" data-reveal>Nuestro impacto</h2>
+    <p class="lead intro" data-reveal>Cada taller enciende una vocación. Quienes ayer descubrieron la ciencia con nosotras hoy son biotecnólogos, ingenieros y becarios en el extranjero… <strong>y los profes de la nueva generación.</strong></p>
     <ul class="figures">
-      {figures.map((f) => <li><span class="n">{f.n}</span><span class="l">{f.label}</span></li>)}
+      {figures.map((f, i) => <li data-reveal class="lift" style={`--i:${i}`}><span class="n" {...(f.count ? { 'data-count': f.count, 'data-suffix': f.suffix } : {})}>{f.n}</span><span class="l">{f.label}</span></li>)}
     </ul>
     <h3 class="cycle-title">El ciclo Nos gusta la Ciencia</h3>
     <ol class="cycle">
-      {cycle.map((c, i) => <li><span class="step" aria-hidden="true">{i + 1}</span><h4>{c.t}</h4><p>{c.d}</p></li>)}
+      {cycle.map((c, i) => <li data-reveal class="lift" style={`--i:${i}`}><span class="step" aria-hidden="true">{i + 1}</span><h4>{c.t}</h4><p>{c.d}</p></li>)}
     </ol>
   </div>
 </section>

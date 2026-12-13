@@ -10,8 +10,8 @@ const pillars = [
 <section aria-labelledby="pilares-t" class="container pillars-wrap">
   <h2 id="pilares-t" class="visually-hidden">Lo que enseñamos</h2>
   <ul class="pillars">
-    {pillars.map((p) => (
-      <li>
+    {pillars.map((p, i) => (
+      <li data-reveal style={`--i:${i}`}>
         <span class="badge" style={`background:${p.bg};color:${p.fg}`}><Icon name={p.icon} size={36} /></span>
         <h3>{p.title}</h3>
         <p>{p.text}</p>

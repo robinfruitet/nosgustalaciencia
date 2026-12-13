@@ -7,7 +7,7 @@ const items = news as Item[];
 const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 ---
 <section id="noticias" class="container news" aria-labelledby="noticias-t">
-  <h2 id="noticias-t" class="section-title">Noticias y próximos talleres</h2>
+  <h2 id="noticias-t" class="section-title" data-reveal>Noticias y próximos talleres</h2>
   {items.length > 0 ? (
     <ul class="list">
       {items.map((n) => (
@@ -18,7 +18,7 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
       ))}
     </ul>
   ) : (
-    <div class="empty">
+    <div class="empty" data-reveal>
       <span class="cal" aria-hidden="true"><Icon name="calendar" size={32} /></span>
       <div>
         <p class="empty-title">Muy pronto anunciaremos los próximos talleres.</p>

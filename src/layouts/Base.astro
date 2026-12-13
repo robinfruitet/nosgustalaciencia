@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
+import Motion from '../components/Motion.astro';
 interface Props { title?: string; description?: string }
 const { title = `${site.name} · ${site.tagline}`, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -23,6 +24,7 @@ const jsonLd = {
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -50,5 +52,6 @@ const jsonLd = {
       <slot />
     </main>
     <slot name="footer" />
+    <Motion />
   </body>
 </html>
