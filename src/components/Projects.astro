@@ -89,7 +89,7 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
             <span class="sheet-handle" aria-hidden="true"></span>
             <div class="sheet-titles">
               <span class="tag">{tr(p.tag, lang)}</span>
-              <h2 id={`ficha-${p.id}-t`}>{p.title}</h2>
+              <h2 tabindex="-1" autofocus id={`ficha-${p.id}-t`}>{p.title}</h2>
             </div>
             <button type="button" class="sheet-close" data-sheet-close aria-label={t.close}><Icon name="close" size={22} /></button>
           </header>
@@ -100,17 +100,9 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
               </figure>
             )}
             <p class="ps-hook">{tr(p.hook, lang)}</p>
-            <div class="ps-cols">
-              <div class="ps-text">{d.text.map((x) => <p>{tr(x, lang)}</p>)}</div>
-              <section class="ps-figs" aria-labelledby={`ficha-${p.id}-f`}>
-                <h3 id={`ficha-${p.id}-f`}>{t.figures}</h3>
-                <ul>{d.figures.map((f) => <li><span class="ps-n">{f.value}</span><span>{tr(f.label, lang)}</span></li>)}</ul>
-              </section>
-            </div>
-            <section class="ps-gallery" aria-labelledby={`ficha-${p.id}-g`}>
-              <h3 id={`ficha-${p.id}-g`}>{t.gallery}</h3>
-              <ul>{d.gallery.map(() => <li class="ph" aria-hidden="true"><Icon name="image" size={30} /></li>)}</ul>
-            </section>
+            {d.text.map((x) => <p class="ps-text">{tr(x, lang)}</p>)}
+            <ul class="ps-figs" aria-label={t.figures}>{d.figures.map((f) => <li><span class="ps-n">{f.value}</span><span>{tr(f.label, lang)}</span></li>)}</ul>
+            <ul class="ps-gallery" aria-label={t.gallery}>{d.gallery.map(() => <li class="ph"><Icon name="image" size={22} /></li>)}</ul>
           </div>
         </div>
       </dialog>

@@ -405,6 +405,7 @@ html.has-sheet { overflow: hidden; }
   background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
 }
 :root[data-theme='nova'] .sheet-titles { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+:root[data-theme='nova'] .sheet-head h2:focus { outline: none; }
 :root[data-theme='nova'] .sheet-head h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 650; }
 :root[data-theme='nova'] .sheet-head .tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--c-soft); color: var(--c-fg); }
 :root[data-theme='nova'] .sheet-close {
@@ -433,26 +434,25 @@ html.has-sheet { overflow: hidden; }
   :root[data-theme='nova'] .sheet[open] { animation: sheet-up .4s cubic-bezier(.2, .8, .2, 1); }
   :root[data-theme='nova'] .sheet.is-closing { animation: sheet-down .25s ease forwards; }
 }
-/* Ficha de proyecto */
-:root[data-theme='nova'] .sheet-body { padding: clamp(20px, 3vw, 36px); padding-bottom: 48px; }
-:root[data-theme='nova'] .ps-banner { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 21 / 8; }
+/* Ficha de proyecto: compacta (foto, frase, un párrafo, cifras y miniaturas) */
+:root[data-theme='nova'] .project-sheet { width: min(760px, 100vw - 48px); height: fit-content; max-height: calc(100dvh - 48px); }
+:root[data-theme='nova'] .project-sheet .sheet-scroll { height: auto; max-height: calc(100dvh - 48px); }
+:root[data-theme='nova'] .sheet-body { padding: 22px clamp(20px, 3vw, 32px) 28px; }
+:root[data-theme='nova'] .ps-banner { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 6; }
 :root[data-theme='nova'] .ps-banner :is(picture, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-:root[data-theme='nova'] .ps-hook { margin-top: 24px; font-family: var(--font-head); font-weight: 600; font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--navy); }
-:root[data-theme='nova'] .ps-cols { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
-:root[data-theme='nova'] .ps-text p + p { margin-top: 12px; }
-:root[data-theme='nova'] .ps-text p { line-height: 1.65; color: var(--muted); }
-:root[data-theme='nova'] .sheet-body h3 { font-size: 1.05rem; font-weight: 650; }
-:root[data-theme='nova'] .ps-figs { background: var(--sand); border-radius: 22px; padding: 20px 22px; }
-:root[data-theme='nova'] .ps-figs ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
-:root[data-theme='nova'] .ps-figs li { display: flex; align-items: baseline; gap: 12px; }
-:root[data-theme='nova'] .ps-n { font-family: var(--font-head); font-weight: 700; font-size: 1.9rem; color: var(--navy); background: linear-gradient(transparent 58%, var(--amber) 58% 88%, transparent 88%); padding: 0 2px; }
-:root[data-theme='nova'] .ps-gallery { margin-top: 32px; }
-:root[data-theme='nova'] .ps-gallery ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-:root[data-theme='nova'] .ps-gallery .ph { aspect-ratio: 4 / 3; border-radius: 14px; background: #e4ebe8; color: #9aaba4; display: flex; align-items: center; justify-content: center; }
+:root[data-theme='nova'] .ps-hook { margin-top: 18px; font-family: var(--font-head); font-weight: 600; font-size: 1.2rem; color: var(--navy); }
+:root[data-theme='nova'] .ps-text { margin-top: 8px; line-height: 1.6; color: var(--muted); }
+:root[data-theme='nova'] .ps-figs { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 28px; }
+:root[data-theme='nova'] .ps-figs li { display: flex; align-items: baseline; gap: 8px; font-size: .92rem; }
+:root[data-theme='nova'] .ps-n { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; color: var(--navy); background: linear-gradient(transparent 58%, var(--amber) 58% 88%, transparent 88%); padding: 0 2px; }
+:root[data-theme='nova'] .ps-gallery { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+:root[data-theme='nova'] .ps-gallery .ph { aspect-ratio: 16 / 8; border-radius: 14px; background: #e4ebe8; color: #9aaba4; display: flex; align-items: center; justify-content: center; }
+:root[data-theme='nova'] .team-sheet .sheet-head { border-top: 6px solid var(--c); }
 @media (max-width: 760px) {
-  :root[data-theme='nova'] .ps-banner { aspect-ratio: 16 / 9; }
-  :root[data-theme='nova'] .ps-cols { grid-template-columns: 1fr; }
-  :root[data-theme='nova'] .ps-gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-theme='nova'] .project-sheet { width: 100%; max-height: 90dvh; }
+  :root[data-theme='nova'] .project-sheet .sheet-scroll { max-height: 90dvh; }
+  :root[data-theme='nova'] .ps-banner { aspect-ratio: 16 / 8; }
+  :root[data-theme='nova'] .sheet-body { padding: 16px 18px 24px; }
 }
 /* Botón «+» en la unión entre la foto y el texto de cada proyecto */
 :root[data-theme='nova'] .projects .plus {
@@ -469,17 +469,21 @@ html.has-sheet { overflow: hidden; }
 
 /* ---------- Mapa: la postal (foto + nombre) encabeza el panel; reverso con el equipo de la ciudad ---------- */
 :root[data-theme='nova'] .panel .card { margin-top: 0; }
-:root[data-theme='nova'] .panel .card .city { border-top: 0; padding-top: 0; perspective: 1600px; }
-:root[data-theme='nova'] .flipper { display: grid; width: 100%; transform-style: preserve-3d; }
-:root[data-theme='nova'] .face { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-:root[data-theme='nova'] .face.back { transform: rotateY(180deg); }
-:root[data-theme='nova'] .city[data-flipped='true'] .flipper { transform: rotateY(180deg); }
-@media (prefers-reduced-motion: no-preference) { :root[data-theme='nova'] .flipper { transition: transform .7s cubic-bezier(.3, .7, .2, 1); } }
-:root[data-theme='nova'] .postcard { height: 190px; }
+:root[data-theme='nova'] .panel .card .city { border-top: 0; padding-top: 0; }
+:root[data-theme='nova'] .city-inner { width: 100%; }
+:root[data-theme='nova'] .face { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+:root[data-theme='nova'] .postcard { height: 220px; }
 :root[data-theme='nova'] .postcard::after { background: linear-gradient(to top, rgba(10, 30, 40, .78), color-mix(in srgb, var(--c) 40%, transparent) 45%, transparent 75%); }
+:root[data-theme='nova'] .city-cap {
+  position: absolute; left: 20px; right: 20px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; gap: 6px; color: #fff;
+}
+:root[data-theme='nova'] .city-num {
+  display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 600; font-size: .78rem; letter-spacing: .16em; color: rgba(255, 255, 255, .9);
+}
+:root[data-theme='nova'] .city-num::before { content: ''; width: 22px; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--c) 45%, #fff); }
 :root[data-theme='nova'] .postcard .city-name {
-  position: absolute; left: 18px; right: 18px; bottom: 12px; z-index: 1; margin: 0; color: #fff; line-height: 1;
-  font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 700; text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+  margin: 0; color: #fff; line-height: .92; font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 700; letter-spacing: -0.045em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
 }
 :root[data-theme='nova'] .city-text p + p { margin-top: 6px; }
 :root[data-theme='nova'] .panel .card .city p.city-lead { margin-top: 0; }
@@ -489,28 +493,21 @@ html.has-sheet { overflow: hidden; }
 }
 :root[data-theme='nova'] .team-btn:hover { background: rgba(255, 255, 255, .14); border-color: var(--mint); }
 :root[data-theme='nova'] .team-plus { width: 32px; height: 32px; border-radius: 999px; background: var(--mint); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; }
-:root[data-theme='nova'] .face.back { --role: var(--mint); justify-content: flex-start; gap: 18px; }
-:root[data-theme='nova'] .back-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .18); }
-:root[data-theme='nova'] .panel .card .city p.back-title { margin: 0; font-family: var(--font-head); font-size: 1.25rem; color: #fff; outline-offset: 4px; }
-:root[data-theme='nova'] .back-title strong { color: color-mix(in srgb, var(--c) 35%, #fff); }
-:root[data-theme='nova'] .back-btn { flex: none; width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .12); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-:root[data-theme='nova'] .back-btn:hover { background: var(--mint); color: var(--navy); }
-:root[data-theme='nova'] .face.back .team { color: #fff; padding-left: 6px; }
-:root[data-theme='nova'] .face.back .team .line { color: #e8f1ee; }
 :root[data-theme='nova'] .panel .map-hint { margin-top: 14px; font-size: .85rem; }
-:root[data-theme='nova'] .team-sheet { --role: var(--teal); height: auto; max-height: calc(100dvh - 48px); width: min(560px, 100vw - 48px); }
+:root[data-theme='nova'] .team-sheet { --role: var(--teal); height: fit-content; max-height: calc(100dvh - 48px); width: min(560px, 100vw - 48px); }
 :root[data-theme='nova'] .team-sheet .sheet-scroll { height: auto; max-height: calc(100dvh - 48px); }
 :root[data-theme='nova'] .team-sheet .team { padding: 8px 0 8px 6px; gap: 20px; }
 @media (min-width: 761px) {
-  :root[data-theme='nova'] .postcard { height: clamp(90px, 28vh - 30px, 200px); }
+  :root[data-theme='nova'] .postcard { height: clamp(110px, 30vh - 20px, 230px); }
 }
 @media (max-width: 760px) {
-  :root[data-theme='nova'] .postcard { height: 110px; }
-  :root[data-theme='nova'] .postcard .city-name { font-size: 1.5rem; left: 14px; bottom: 10px; }
+  :root[data-theme='nova'] .postcard { height: 120px; }
+  :root[data-theme='nova'] .postcard .city-name { font-size: 1.9rem; }
+  :root[data-theme='nova'] .city-cap { left: 14px; bottom: 10px; gap: 4px; }
+  :root[data-theme='nova'] .city-num { font-size: .68rem; }
   :root[data-theme='nova'] .face { gap: 8px; }
   :root[data-theme='nova'] .team-btn { min-height: 40px; font-size: .85rem; padding-left: 14px; margin-top: 0; }
   :root[data-theme='nova'] .team-plus { width: 28px; height: 28px; }
   :root[data-theme='nova'] .team-sheet { width: 100%; max-height: 85dvh; }
   :root[data-theme='nova'] .team-sheet .sheet-scroll { max-height: 85dvh; }
 }
-@media (max-width: 760px) { :root[data-theme='nova'] .face.back { display: none; } }

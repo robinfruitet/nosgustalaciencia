@@ -31,29 +31,26 @@ test('URL directa de un proyecto: abre su ficha, con metadatos propios', async (
   await expect(page).toHaveURL(/\/en\/projects\/$/);
 });
 
-// Equipo por ciudad: en PC la postal se da vuelta; en móvil sube un panel
-test('equipo de la ciudad: botón «Equipo en …» muestra a los directores', async ({ page }, info) => {
+// Equipo por ciudad: el botón abre un panel (ventana en PC, panel que sube en móvil) que se cierra con ✕ y Escape
+test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y se cierra', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/impacto/');
   await page.locator('#mapa').scrollIntoViewIfNeeded();
-  const card = page.locator('#map-card [data-card]:not([hidden])');
-  const btn = card.locator('[data-team-open]');
+  const btn = page.locator('#map-card [data-card]:not([hidden]) [data-team-open]');
   await expect(btn).toHaveText(/Equipo en/);
   await btn.click();
-  if (info.project.name === 'mobile') {
-    const sheet = page.locator('dialog.team-sheet[open]');
-    await expect(sheet).toBeVisible();
-    await expect(sheet.locator('.team li')).toHaveCount(2);
-    await page.keyboard.press('Escape');
-    await expect(sheet).toHaveCount(0);
-  } else {
-    await expect(card).toHaveAttribute('data-flipped', 'true');
-    await expect(btn).toHaveAttribute('aria-expanded', 'true');
-    await expect(card.locator('[data-back] .team li').first()).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(card).toHaveAttribute('data-flipped', 'false');
-    await expect(btn).toBeFocused();
-  }
+  const sheet = page.locator('dialog.team-sheet[open]');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('.team li')).toHaveCount(2);
+  const results = await axe(page);
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  await sheet.locator('[data-sheet-close]').click();
+  await expect(sheet).toHaveCount(0);
+  await expect(btn).toBeFocused();
+  await btn.click();
+  await expect(page.locator('dialog.team-sheet[open]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog.team-sheet[open]')).toHaveCount(0);
 });
 
 // Testimonios: carrusel con filtros
