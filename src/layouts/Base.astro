@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/nova.css';
 import site from '../data/site.json';
 import Motion from '../components/Motion.astro';
 import { getLang, SITE, OG_LOCALE, LOCALES, homePath } from '../i18n';
@@ -27,7 +28,16 @@ const jsonLd = {
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement; d.classList.add('js');
+        try {
+          var q = new URLSearchParams(location.search).get('design');
+          if (q === 'nova' || q === 'classic') localStorage.setItem('ngc-design', q);
+          if (localStorage.getItem('ngc-design') === 'nova') d.dataset.theme = 'nova';
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
