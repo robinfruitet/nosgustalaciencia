@@ -4,6 +4,8 @@ import '../styles/nova.css';
 import site from '../data/site.json';
 import Motion from '../components/Motion.astro';
 import BackToTop from '../components/BackToTop.astro';
+// Estadísticas de visitas de Vercel (sin cookies); solo envía datos cuando el sitio corre en Vercel
+import Analytics from '@vercel/analytics/astro';
 import { getLang, SITE, OG_LOCALE, LOCALES } from '../i18n';
 import { sectionPath } from '../i18n/sections';
 interface Props { title?: string; description?: string; section?: string }
@@ -76,5 +78,6 @@ const jsonLd = {
       })();
     </script>
     <Motion />
+    <Analytics />
   </body>
 </html>
