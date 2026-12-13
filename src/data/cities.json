@@ -23,7 +23,39 @@
       "es": "La Paz entre montañas",
       "en": "La Paz among the mountains",
       "fr": "La Paz au milieu des montagnes"
-    }
+    },
+    "team": [
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      }
+    ]
   },
   {
     "name": "Cochabamba",
@@ -49,7 +81,39 @@
       "es": "El Cristo de la Concordia frente a Cochabamba",
       "en": "Cristo de la Concordia overlooking Cochabamba",
       "fr": "Le Cristo de la Concordia face à Cochabamba"
-    }
+    },
+    "team": [
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      }
+    ]
   },
   {
     "name": "Santa Cruz",
@@ -75,7 +139,39 @@
       "es": "La Catedral de Santa Cruz y sus palmeras",
       "en": "Santa Cruz Cathedral and its palm trees",
       "fr": "La cathédrale de Santa Cruz et ses palmiers"
-    }
+    },
+    "team": [
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      }
+    ]
   },
   {
     "name": "Sucre",
@@ -101,7 +197,39 @@
       "es": "La Catedral de Sucre y los techos de la ciudad blanca",
       "en": "Sucre Cathedral and the rooftops of the white city",
       "fr": "La cathédrale de Sucre et les toits de la ville blanche"
-    }
+    },
+    "team": [
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      }
+    ]
   },
   {
     "name": "Tarija",
@@ -127,6 +255,38 @@
       "es": "La Casa Dorada de Tarija bajo el cielo azul",
       "en": "Casa Dorada in Tarija under a blue sky",
       "fr": "La Casa Dorada de Tarija sous un ciel bleu"
-    }
+    },
+    "team": [
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": "Lorem Ipsum",
+        "role": {
+          "es": "Dolor sit amet",
+          "en": "Dolor sit amet",
+          "fr": "Dolor sit amet"
+        },
+        "text": {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        "photo": null,
+        "linkedin": null
+      }
+    ]
   }
 ]

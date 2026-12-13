@@ -31,7 +31,53 @@
         "en": "A space where girls explore programming from scratch and, by the end, create projects that help their surroundings or community. That's how they become creators of technology.",
         "fr": "Un espace où les filles explorent la programmation en partant de zéro et, à la fin, créent des projets qui aident leur entourage ou leur communauté. C'est ainsi qu'elles deviennent créatrices de technologie."
       }
-    ]
+    ],
+    "details": {
+      "text": [
+        {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "figures": [
+        {
+          "value": "00",
+          "label": {
+            "es": "Lorem ipsum",
+            "en": "Lorem ipsum",
+            "fr": "Lorem ipsum"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Dolor sit amet",
+            "en": "Dolor sit amet",
+            "fr": "Dolor sit amet"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Consectetur",
+            "en": "Consectetur",
+            "fr": "Consectetur"
+          }
+        }
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
   },
   {
     "id": "roboweek",
@@ -65,7 +111,53 @@
         },
         "pos": "45% 55%"
       }
-    ]
+    ],
+    "details": {
+      "text": [
+        {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "figures": [
+        {
+          "value": "00",
+          "label": {
+            "es": "Lorem ipsum",
+            "en": "Lorem ipsum",
+            "fr": "Lorem ipsum"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Dolor sit amet",
+            "en": "Dolor sit amet",
+            "fr": "Dolor sit amet"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Consectetur",
+            "en": "Consectetur",
+            "fr": "Consectetur"
+          }
+        }
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
   },
   {
     "id": "bioweek",
@@ -99,7 +191,53 @@
         },
         "pos": "50% 52%"
       }
-    ]
+    ],
+    "details": {
+      "text": [
+        {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "figures": [
+        {
+          "value": "00",
+          "label": {
+            "es": "Lorem ipsum",
+            "en": "Lorem ipsum",
+            "fr": "Lorem ipsum"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Dolor sit amet",
+            "en": "Dolor sit amet",
+            "fr": "Dolor sit amet"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Consectetur",
+            "en": "Consectetur",
+            "fr": "Consectetur"
+          }
+        }
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
   },
   {
     "id": "ciencia-en-ciudadela",
@@ -133,7 +271,53 @@
         "en": "Participants explore biology, robotics and programming through hands-on activities and get to know the journeys of guest scientists, their academic experiences and career paths.",
         "fr": "Les participants explorent la biologie, la robotique et la programmation grâce à des activités pratiques et découvrent le parcours de scientifiques invités, leurs expériences universitaires et leurs chemins professionnels."
       }
-    ]
+    ],
+    "details": {
+      "text": [
+        {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "figures": [
+        {
+          "value": "00",
+          "label": {
+            "es": "Lorem ipsum",
+            "en": "Lorem ipsum",
+            "fr": "Lorem ipsum"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Dolor sit amet",
+            "en": "Dolor sit amet",
+            "fr": "Dolor sit amet"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Consectetur",
+            "en": "Consectetur",
+            "fr": "Consectetur"
+          }
+        }
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
   },
   {
     "id": "ciencia-en-casa",
@@ -167,6 +351,52 @@
         "en": "In 2022, during the pandemic, we created this initiative to keep science education accessible through material kits and online workshops in biology, technology and astronomy, with support from WWF Bolivia.",
         "fr": "En 2022, pendant la pandémie, nous avons lancé cette initiative pour maintenir l'accès à l'éducation scientifique grâce à des kits de matériel et des ateliers en ligne de biologie, de technologie et d'astronomie, avec le soutien du WWF Bolivie."
       }
-    ]
+    ],
+    "details": {
+      "text": [
+        {
+          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "figures": [
+        {
+          "value": "00",
+          "label": {
+            "es": "Lorem ipsum",
+            "en": "Lorem ipsum",
+            "fr": "Lorem ipsum"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Dolor sit amet",
+            "en": "Dolor sit amet",
+            "fr": "Dolor sit amet"
+          }
+        },
+        {
+          "value": "00",
+          "label": {
+            "es": "Consectetur",
+            "en": "Consectetur",
+            "fr": "Consectetur"
+          }
+        }
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
   }
 ]

@@ -44,7 +44,7 @@ test('un clic en una ciudad sincroniza el scroll: al seguir bajando no salta a o
   await page.goto('/');
   const top = await page.locator('[data-map-track]').evaluate((t) => t.getBoundingClientRect().top + scrollY);
   await page.evaluate((y) => window.scrollTo(0, y), top + 40);
-  const sucre = page.getByRole('button', { name: 'Sucre' });
+  const sucre = page.getByRole('button', { name: 'Sucre', exact: true });
   await sucre.click();
   await expect(sucre).toHaveAttribute('aria-pressed', 'true');
   await page.waitForTimeout(1600);

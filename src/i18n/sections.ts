@@ -66,6 +66,16 @@ export const SECTIONS: Section[] = [
     },
   },
   {
+    id: 'testimonios',
+    slug: { es: 'testimonios', en: 'testimonials', fr: 'temoignages' },
+    title: { es: 'Testimonios', en: 'Testimonials', fr: 'Témoignages' },
+    description: {
+      es: 'Historias de exalumnos de Nos gusta la Ciencia: mentores, becas y carreras científicas.',
+      en: 'Stories from Nos gusta la Ciencia alumni: mentors, scholarships and science careers.',
+      fr: 'Des histoires d’anciens élèves de Nos gusta la Ciencia : mentors, bourses et carrières scientifiques.',
+    },
+  },
+  {
     id: 'aliados',
     slug: { es: 'aliados', en: 'partners', fr: 'partenaires' },
     title: { es: 'Aliados', en: 'Partners', fr: 'Partenaires' },
@@ -92,4 +102,9 @@ const prefix = (lang: Lang) => (lang === 'es' ? '/' : `/${lang}/`);
 export function sectionPath(id: string, lang: Lang): string {
   const s = SECTIONS.find((x) => x.id === id);
   return s ? `${prefix(lang)}${s.slug[lang]}/` : prefix(lang);
+}
+
+/** URL de la ficha de un proyecto: /proyectos/<id>/, /en/projects/<id>/, /fr/projets/<id>/ */
+export function projectPath(id: string, lang: Lang): string {
+  return `${sectionPath('proyectos', lang)}${id}/`;
 }

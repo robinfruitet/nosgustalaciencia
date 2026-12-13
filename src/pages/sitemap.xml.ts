@@ -1,21 +1,26 @@
-// sitemap.xml con todas las URLs (portada + secciones) en los tres idiomas, con sus equivalentes hreflang.
+// sitemap.xml con todas las URLs (portada + secciones + fichas de proyecto) en los tres idiomas, con sus equivalentes hreflang.
 import type { APIRoute } from 'astro';
-import { LOCALES } from '../i18n';
-import { SECTIONS, sectionPath } from '../i18n/sections';
+import { LOCALES, type Lang } from '../i18n';
+import { SECTIONS, sectionPath, projectPath } from '../i18n/sections';
+import projects from '../data/projects.json';
 
 export const GET: APIRoute = ({ site }) => {
   const abs = (p: string) => new URL(p, site).toString();
-  const ids = ['inicio', ...SECTIONS.map((s) => s.id)];
+  const pages: { path: (l: Lang) => string; priority: string }[] = [
+    { path: (l) => sectionPath('inicio', l), priority: '1.0' },
+    ...SECTIONS.map((s) => ({ path: (l: Lang) => sectionPath(s.id, l), priority: '0.8' })),
+    ...projects.map((p) => ({ path: (l: Lang) => projectPath(p.id, l), priority: '0.7' })),
+  ];
   const lastmod = new Date().toISOString().slice(0, 10);
-  const urls = ids.flatMap((id) =>
+  const urls = pages.flatMap((pg) =>
     LOCALES.map((lang) => {
-      const alts = LOCALES.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(sectionPath(id, l))}"/>`).join('\n');
+      const alts = LOCALES.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(pg.path(l))}"/>`).join('\n');
       return `  <url>
-    <loc>${abs(sectionPath(id, lang))}</loc>
+    <loc>${abs(pg.path(lang))}</loc>
     <lastmod>${lastmod}</lastmod>
-    <priority>${id === 'inicio' ? '1.0' : '0.8'}</priority>
+    <priority>${pg.priority}</priority>
 ${alts}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(sectionPath(id, 'es'))}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pg.path('es'))}"/>
   </url>`;
     }),
   );

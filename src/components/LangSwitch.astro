@@ -10,7 +10,7 @@ const label = { es: 'Idioma', en: 'Language', fr: 'Langue' }[lang];
 <ul class:list={['lang-switch', cls, { dark }]} aria-label={label}>
   {LOCALES.map((l) => (
     <li>
-      <a href={sectionPath((Astro.locals as { section?: string }).section ?? 'inicio', l)} data-lang-link hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_NAMES[l]}>{l.toUpperCase()}</a>
+      <a href={(Astro.locals as { langPaths?: Record<string, string> }).langPaths?.[l] ?? sectionPath((Astro.locals as { section?: string }).section ?? 'inicio', l)} data-lang-link hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_NAMES[l]}>{l.toUpperCase()}</a>
     </li>
   ))}
 </ul>

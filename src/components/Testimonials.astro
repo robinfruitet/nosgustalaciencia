@@ -1,0 +1,140 @@
+---
+// Testimonios de exalumnos (carrusel horizontal con filtros). Contenido provisional en lorem ipsum:
+// se reemplaza en src/data/testimonials.json cuando lleguen los testimonios reales.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { getLang, tr, type Tr } from '../i18n';
+import testimonials from '../data/testimonials.json';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "eyebrow": "Testimonios",
+    "title": "Sus <span class=\"hl hl--mint\">historias</span>",
+    "filters": "Filtrar testimonios",
+    "all": "Todos",
+    "cats": { "mentor": "Mentores", "beca": "Becas", "carrera": "Carreras" },
+    "badge": { "mentor": "Mentoría", "beca": "Beca", "carrera": "Carrera" },
+    "prev": "Anteriores",
+    "next": "Siguientes",
+    "list": "Testimonios"
+  },
+  "en": {
+    "eyebrow": "Testimonials",
+    "title": "Their <span class=\"hl hl--mint\">stories</span>",
+    "filters": "Filter testimonials",
+    "all": "All",
+    "cats": { "mentor": "Mentors", "beca": "Scholarships", "carrera": "Careers" },
+    "badge": { "mentor": "Mentoring", "beca": "Scholarship", "carrera": "Career" },
+    "prev": "Previous",
+    "next": "Next",
+    "list": "Testimonials"
+  },
+  "fr": {
+    "eyebrow": "Témoignages",
+    "title": "Leurs <span class=\"hl hl--mint\">histoires</span>",
+    "filters": "Filtrer les témoignages",
+    "all": "Tous",
+    "cats": { "mentor": "Mentors", "beca": "Bourses", "carrera": "Carrières" },
+    "badge": { "mentor": "Mentorat", "beca": "Bourse", "carrera": "Carrière" },
+    "prev": "Précédents",
+    "next": "Suivants",
+    "list": "Témoignages"
+  }
+})[lang];
+type Item = { name: string; city: string; year: string; category: 'mentor' | 'beca' | 'carrera'; quote: Tr; photo: string | null };
+const items = testimonials as Item[];
+const cats = ['mentor', 'beca', 'carrera'] as const;
+---
+<section id="testimonios" class="testimonials" aria-labelledby="testimonios-t">
+  <div class="container inner">
+    <div class="head">
+      <div>
+        <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+        <h2 id="testimonios-t" class="section-title" data-reveal set:html={t.title} />
+      </div>
+      <div class="arrows" data-reveal>
+        <button type="button" class="arrow" data-dir="-1" aria-label={t.prev} aria-controls="testimonios-lista"><Icon name="chevronLeft" size={22} /></button>
+        <button type="button" class="arrow" data-dir="1" aria-label={t.next} aria-controls="testimonios-lista"><Icon name="chevronRight" size={22} /></button>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label={t.filters} data-reveal>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">{t.all}</button>
+      {cats.map((c) => <button type="button" class="chip" data-filter={c} aria-pressed="false">{t.cats[c]}</button>)}
+    </div>
+    <ul class="track" id="testimonios-lista" aria-label={t.list} tabindex="0" data-track>
+      {items.map((it) => (
+        <li data-cat={it.category}>
+          <figure class="card">
+            <span class:list={['badge', `b-${it.category}`]}>{t.badge[it.category]}</span>
+            <Icon name="quote" size={30} class="q" />
+            <blockquote><p>{tr(it.quote, lang)}</p></blockquote>
+            <figcaption>
+              <span class="bubble">{it.photo ? <Photo src={it.photo} alt="" sizes="56px" widths={[112]} /> : <Icon name="user" size={24} />}</span>
+              <span class="who"><strong>{it.name}</strong><span>{it.city} · {it.year}</span></span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.testimonials').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const items = [...track.querySelectorAll<HTMLElement>('li')];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      items.forEach((li) => (li.hidden = f !== 'all' && li.dataset.cat !== f));
+      track.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    root.querySelectorAll<HTMLButtonElement>('.arrow').forEach((b) => b.addEventListener('click', () => {
+      const card = items.find((li) => !li.hidden);
+      const step = card ? card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;
+      track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+  });
+</script>
+
+<style>
+  .testimonials { background: #fff; border-top: 1px solid var(--line); }
+  .inner { padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 104px); }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .arrows { display: flex; gap: 10px; flex: none; }
+  .arrow { width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .arrow:hover { border-color: var(--teal); color: var(--teal); }
+  .filters { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; }
+  .chip:hover { border-color: var(--teal); }
+  .chip[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .track {
+    --gap: 20px; list-style: none; margin: 24px 0 0; padding: 6px 2px 18px; display: flex; gap: var(--gap); column-gap: var(--gap);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; scrollbar-width: thin; scrollbar-color: var(--mint) transparent;
+  }
+  .track:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 22px; }
+  .track > li { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; }
+  .track > li[hidden] { display: none; }
+  .card { position: relative; height: 100%; margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 24px; border-radius: 22px; background: var(--sand); border: 1px solid var(--line); }
+  .badge { align-self: flex-start; width: fit-content; font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .b-mentor { background: #DDF0F1; color: #0E4F57; }
+  .b-beca { background: #FCF0D2; color: #6B4500; }
+  .b-carrera { background: #E3F6EA; color: #1E5A44; }
+  .card :global(.q) { color: var(--mint); }
+  blockquote { margin: 0; flex: 1; }
+  blockquote p { font-size: 1rem; line-height: 1.6; color: var(--navy); }
+  figcaption { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .bubble { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #d9e1de; color: #8a9b95; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #fff; }
+  .bubble :global(picture), .bubble :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .who { display: flex; flex-direction: column; line-height: 1.3; }
+  .who strong { font-family: var(--font-head); }
+  .who span { font-size: .88rem; color: var(--muted); }
+  @media (max-width: 1100px) { .track > li { flex-basis: calc((100% - var(--gap)) / 2); } }
+  @media (max-width: 760px) {
+    .track { --gap: 14px; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; }
+    .track > li { flex-basis: 66%; }
+    .arrows { display: none; }
+  }
+</style>

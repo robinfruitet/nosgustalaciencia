@@ -6,13 +6,17 @@ import Motion from '../components/Motion.astro';
 import BackToTop from '../components/BackToTop.astro';
 // Estadísticas de visitas de Vercel (sin cookies); solo envía datos cuando el sitio corre en Vercel
 import Analytics from '@vercel/analytics/astro';
-import { getLang, SITE, OG_LOCALE, LOCALES } from '../i18n';
+// Fuentes principales precargadas (los títulos y textos pintan antes: mejor LCP)
+import groteskUrl from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import lexendUrl from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
+import { getLang, SITE, OG_LOCALE, LOCALES, type Lang } from '../i18n';
 import { sectionPath } from '../i18n/sections';
-interface Props { title?: string; description?: string; section?: string }
+interface Props { title?: string; description?: string; section?: string; project?: string; paths?: Record<Lang, string> }
 const lang = getLang(Astro);
 const { title = `${site.name} · ${SITE[lang].tagline}`, description = SITE[lang].description } = Astro.props;
-const { section } = Astro.props;
-const canonical = new URL(sectionPath(section ?? '', lang), Astro.site);
+const { section, project, paths } = Astro.props;
+const pathOf = (l: Lang) => paths?.[l] ?? sectionPath(section ?? '', l);
+const canonical = new URL(pathOf(lang), Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,11 +41,13 @@ const jsonLd = {
       document.documentElement.classList.add('js');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={groteskUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lexendUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(sectionPath(section ?? '', l), Astro.site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(sectionPath(section ?? '', 'es'), Astro.site)} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathOf(l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(pathOf('es'), Astro.site)} />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -59,7 +65,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body data-section={section}>
+  <body data-section={section} data-project={project}>
     <a class="skip-link" href="#contenido">{SITE[lang].skip}</a>
     <slot name="header" />
     <main id="contenido" tabindex="-1">
@@ -73,8 +79,15 @@ const jsonLd = {
         var id = document.body.dataset.section, el = id && document.getElementById(id);
         if (!el || location.hash) return;
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        el.querySelectorAll('img[loading="lazy"]').forEach(function (i, n) { if (n < 3) { i.loading = 'eager'; i.fetchPriority = 'high'; } });
+        var pj = document.body.dataset.project && document.getElementById('ficha-' + document.body.dataset.project);
+        [pj, el].forEach(function (box) {
+          if (box) box.querySelectorAll('img[loading="lazy"]').forEach(function (i, n) { if (n < (box === pj ? 1 : 3)) { i.loading = 'eager'; i.fetchPriority = 'high'; } });
+        });
+        // La sección de destino se muestra sin la animación de aparición (pinta antes: mejor LCP)
+        el.querySelectorAll('[data-reveal]').forEach(function (r) { r.classList.add('is-visible'); });
         el.scrollIntoView({ behavior: 'instant', block: 'start' });
+        // URL de proyecto (/proyectos/<id>/): su ficha se abre enseguida, sin esperar al resto de scripts
+        if (pj && pj.showModal) { pj.showModal(); document.documentElement.classList.add('has-sheet'); }
       })();
     </script>
     <Motion />

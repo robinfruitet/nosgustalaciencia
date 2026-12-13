@@ -4,21 +4,40 @@ const lang = getLang(Astro);
 const t = ({
   "es": {
     "eyebrow": "Nuestros proyectos",
-    "title": "<span class=\"hl hl--mint\">Cinco proyectos</span>, diferentes formas de descubrir la ciencia."
+    "title": "<span class=\"hl hl--mint\">Cinco proyectos</span>, diferentes formas de descubrir la ciencia.",
+    "more": "Ver más",
+    "moreAbout": "Ver más sobre",
+    "close": "Cerrar",
+    "figures": "En cifras",
+    "gallery": "Galería"
   },
   "en": {
     "eyebrow": "Our projects",
-    "title": "<span class=\"hl hl--mint\">Five projects</span>, different ways to discover science."
+    "title": "<span class=\"hl hl--mint\">Five projects</span>, different ways to discover science.",
+    "more": "See more",
+    "moreAbout": "See more about",
+    "close": "Close",
+    "figures": "In numbers",
+    "gallery": "Gallery"
   },
   "fr": {
     "eyebrow": "Nos projets",
-    "title": "<span class=\"hl hl--mint\">Cinq projets</span>, différentes façons de découvrir la science."
+    "title": "<span class=\"hl hl--mint\">Cinq projets</span>, différentes façons de découvrir la science.",
+    "more": "Voir plus",
+    "moreAbout": "Voir plus sur",
+    "close": "Fermer",
+    "figures": "En chiffres",
+    "gallery": "Galerie"
   }
 })[lang];
 import Photo from './Photo.astro';
 import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
+import Icon from './Icon.astro';
 import projects from '../data/projects.json';
+import { LOCALES } from '../i18n';
+import { projectPath } from '../i18n/sections';
+const pathsOf = (id: string) => JSON.stringify(Object.fromEntries(LOCALES.map((l) => [l, projectPath(id, l)])));
 const palette: Record<string, { bg: string; soft: string; fg: string }> = {
   navy: { bg: '#D6E4EC', soft: '#E6EFF4', fg: '#0F2C3A' },
   green: { bg: '#CDEFD9', soft: '#E3F6EA', fg: '#1E5A44' },
@@ -51,6 +70,8 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
                 <h3>{p.title}</h3>
                 <p class="hook">{tr(p.hook, lang)}</p>
                 {p.text.map((x) => <p>{tr(x, lang)}</p>)}
+                <a class="more" href={projectPath(p.id, lang)} data-project-open={p.id} aria-haspopup="dialog">{t.more}<span class="visually-hidden">: {p.title}</span> <Icon name="arrow" size={16} /></a>
+                <a class="plus" href={projectPath(p.id, lang)} data-project-open={p.id} tabindex="-1" aria-hidden="true"><Icon name="plus" size={26} /></a>
               </div>
             </article>
           </li>
@@ -58,7 +79,80 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
       })}
     </ul>
   </div>
+  {projects.map((p) => {
+    const c = palette[p.color];
+    const d = p.details;
+    return (
+      <dialog class="sheet project-sheet" id={`ficha-${p.id}`} data-project-sheet={p.id} data-paths={pathsOf(p.id)} aria-labelledby={`ficha-${p.id}-t`} style={`--c-bg:${c.bg};--c-soft:${c.soft};--c-fg:${c.fg}`}>
+        <div class="sheet-scroll" data-sheet-scroll>
+          <header class="sheet-head" data-sheet-grab>
+            <span class="sheet-handle" aria-hidden="true"></span>
+            <div class="sheet-titles">
+              <span class="tag">{tr(p.tag, lang)}</span>
+              <h2 id={`ficha-${p.id}-t`}>{p.title}</h2>
+            </div>
+            <button type="button" class="sheet-close" data-sheet-close aria-label={t.close}><Icon name="close" size={22} /></button>
+          </header>
+          <div class="sheet-body">
+            {p.images[0] && (
+              <figure class="ps-banner" style={`background:${c.bg}`}>
+                <Photo src={p.images[0].src} alt={tr(p.images[0].alt, lang)} pos={p.images[0].pos} sizes="(max-width: 760px) 100vw, 1060px" widths={[480, 720, 960, 1280, 1600]} quality={80} />
+              </figure>
+            )}
+            <p class="ps-hook">{tr(p.hook, lang)}</p>
+            <div class="ps-cols">
+              <div class="ps-text">{d.text.map((x) => <p>{tr(x, lang)}</p>)}</div>
+              <section class="ps-figs" aria-labelledby={`ficha-${p.id}-f`}>
+                <h3 id={`ficha-${p.id}-f`}>{t.figures}</h3>
+                <ul>{d.figures.map((f) => <li><span class="ps-n">{f.value}</span><span>{tr(f.label, lang)}</span></li>)}</ul>
+              </section>
+            </div>
+            <section class="ps-gallery" aria-labelledby={`ficha-${p.id}-g`}>
+              <h3 id={`ficha-${p.id}-g`}>{t.gallery}</h3>
+              <ul>{d.gallery.map(() => <li class="ph" aria-hidden="true"><Icon name="image" size={30} /></li>)}</ul>
+            </section>
+          </div>
+        </div>
+      </dialog>
+    );
+  })}
 </section>
+
+<script>
+  import { openSheet, setupSheet } from '../scripts/sheet';
+  // Fichas de proyecto: «Ver más» / «+» abren el panel sin recargar y la URL pasa a /proyectos/<id>/.
+  const sheets = new Map([...document.querySelectorAll<HTMLDialogElement>('[data-project-sheet]')].map((d) => [d.dataset.projectSheet!, d]));
+  const data = JSON.parse(document.getElementById('section-paths')?.textContent || '{}') as { lang: string; paths: Record<string, Record<string, string>> };
+  const langLinks = () => [...document.querySelectorAll<HTMLAnchorElement>('a[hreflang][data-lang-link]')];
+  const sectionUrl = () => data.paths?.[data.lang]?.proyectos ?? location.pathname;
+  const show = (id: string) => {
+    const dlg = sheets.get(id);
+    if (!dlg) return;
+    openSheet(dlg);
+    const paths = JSON.parse(dlg.dataset.paths || '{}') as Record<string, string>;
+    langLinks().forEach((a) => { if (paths[a.hreflang]) a.href = paths[a.hreflang]; });
+  };
+  sheets.forEach((dlg) => setupSheet(dlg, () => {
+    delete document.body.dataset.project;
+    langLinks().forEach((a) => { const p = data.paths?.[a.hreflang]?.proyectos; if (p) a.href = p; });
+    if (location.pathname !== sectionUrl()) history.replaceState(null, '', sectionUrl());
+  }));
+  document.querySelectorAll<HTMLAnchorElement>('[data-project-open]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    show(a.dataset.projectOpen!);
+    history.pushState({ project: a.dataset.projectOpen }, '', a.getAttribute('href')!);
+  }));
+  // Atrás / adelante del navegador
+  addEventListener('popstate', () => {
+    const id = [...sheets.keys()].find((k) => location.pathname.endsWith(`/${k}/`));
+    sheets.forEach((d, k) => { if (k !== id && d.open) d.close(); });
+    if (id) show(id);
+  });
+  // URL directa /proyectos/<id>/: la ficha se abre al cargar
+  const initial = document.body.dataset.project;
+  if (initial) show(initial);
+</script>
 <style>
   .projects { background: var(--sand); }
   .inner { padding-top: 32px; padding-bottom: 88px; }
@@ -82,6 +176,9 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
   h3 { margin-top: 12px; font-size: 1.3rem; }
   .body p { margin-top: 8px; font-size: .95rem; line-height: 1.55; }
   .body .hook { font-weight: 600; color: var(--navy); }
+  .more { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; min-height: 44px; font-weight: 600; color: var(--teal); text-decoration: none; }
+  .more:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .plus { display: none; }
   .closing { margin: 44px auto 0; max-width: 780px; text-align: center; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; }
   .closing strong { color: var(--teal); }
   @media (max-width: 1100px) {

@@ -11,19 +11,25 @@ import Projects from './Projects.astro';
 import Mentors from './Mentors.astro';
 import Partners from './Partners.astro';
 import Support from './Support.astro';
-import { SECTIONS } from '../i18n/sections';
-import { getLang, tr } from '../i18n';
+import Testimonials from './Testimonials.astro';
+import projects from '../data/projects.json';
+import { SECTIONS, projectPath } from '../i18n/sections';
+import { getLang, tr, LOCALES, type Lang } from '../i18n';
 import site from '../data/site.json';
-interface Props { section?: string }
-const { section } = Astro.props;
+interface Props { section?: string; project?: string }
+const { section, project } = Astro.props;
 const lang = getLang(Astro);
 const s = SECTIONS.find((x) => x.id === section);
 // La sección actual también la usan el menú y el selector de idioma
 (Astro.locals as { section?: string }).section = section;
-const title = s ? `${tr(s.title, lang)} · ${site.name}` : undefined;
-const description = s ? tr(s.description, lang) : undefined;
+// Ficha de proyecto (/proyectos/<id>/): título, descripción y URLs propias
+const p = project ? projects.find((x) => x.id === project) : undefined;
+const paths = p ? (Object.fromEntries(LOCALES.map((l) => [l, projectPath(p.id, l)])) as Record<Lang, string>) : undefined;
+(Astro.locals as { langPaths?: Record<Lang, string> }).langPaths = paths;
+const title = p ? `${p.title} · ${site.name}` : s ? `${tr(s.title, lang)} · ${site.name}` : undefined;
+const description = p ? `${p.title}: ${tr(p.hook, lang)}` : s ? tr(s.description, lang) : undefined;
 ---
-<Base title={title} description={description} section={section}>
+<Base title={title} description={description} section={section} project={p?.id} paths={paths}>
   <Header slot="header" />
   <Hero />
   <Pillars />
@@ -32,6 +38,7 @@ const description = s ? tr(s.description, lang) : undefined;
   <Projects />
   <Mentors />
   <Impact />
+  <Testimonials />
   <Partners />
   <Support slot="footer" />
 </Base>

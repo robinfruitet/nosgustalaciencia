@@ -120,7 +120,7 @@ const paths = Object.fromEntries(LOCALES.map((l) => [l, Object.fromEntries([['in
   });
   addEventListener('popstate', () => {
     const id = Object.entries(data.paths?.[data.lang] ?? {}).find(([, p]) => p === location.pathname)?.[0];
-    document.getElementById(id ?? 'inicio')?.scrollIntoView({ block: 'start' });
+    if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
   });
   // Selector de idioma: lleva a la misma sección en el otro idioma
   const langLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[hreflang][data-lang-link]')];
@@ -141,6 +141,8 @@ const paths = Object.fromEntries(LOCALES.map((l) => [l, Object.fromEntries([['in
       if (s === current) s.a.setAttribute('aria-current', 'location');
       else s.a.removeAttribute('aria-current');
     }
+    // Con una ficha abierta (proyecto, equipo) la URL y el idioma son los de la ficha
+    if (document.body.dataset.project || document.querySelector('dialog.sheet[open]')) { lastId = ''; return; }
     if (current && current.id !== lastId) {
       lastId = current.id;
       setLangLinks(current.id);

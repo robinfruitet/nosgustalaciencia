@@ -84,7 +84,7 @@ test('con "reducir movimiento" todo es visible sin animación', async ({ page })
 test('mapa: al elegir una ciudad la mascota viaja y se muestra su información', async ({ page }) => {
   const map = page.locator('[data-map]');
   await map.scrollIntoViewIfNeeded();
-  const laPaz = page.getByRole('button', { name: 'La Paz' });
+  const laPaz = page.getByRole('button', { name: 'La Paz', exact: true });
   await laPaz.click();
   await expect(laPaz).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#map-card [data-card]:not([hidden]) .city-name')).toHaveText('La Paz');

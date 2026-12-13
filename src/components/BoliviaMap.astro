@@ -7,29 +7,42 @@ const t = ({
     "hint": "Toca una ciudad para viajar con nuestra mascota.",
     "students": "estudiantes",
     "credit": "Foto:",
-    "scroll": "También puedes bajar para recorrer Bolivia."
+    "scroll": "También puedes bajar para recorrer Bolivia.",
+    "team": "Equipo en",
+    "back": "Volver",
+    "close": "Cerrar"
   },
   "en": {
     "title": "Present in <span class=\"hl hl--mint\">5 cities</span> across <span class=\"bo\">Bolivia</span>",
     "hint": "Tap a city to travel with our mascot.",
     "students": "students",
     "credit": "Photo:",
-    "scroll": "You can also scroll down to travel across Bolivia."
+    "scroll": "You can also scroll down to travel across Bolivia.",
+    "team": "Team in",
+    "back": "Back",
+    "close": "Close"
   },
   "fr": {
     "title": "Présents dans <span class=\"hl hl--mint\">5 villes</span> de <span class=\"bo\">Bolivie</span>",
     "hint": "Touchez une ville pour voyager avec notre mascotte.",
     "students": "élèves",
     "credit": "Photo :",
-    "scroll": "Vous pouvez aussi faire défiler pour parcourir la Bolivie."
+    "scroll": "Vous pouvez aussi faire défiler pour parcourir la Bolivie.",
+    "team": "Équipe à",
+    "back": "Retour",
+    "close": "Fermer"
   }
 })[lang];
 import Mascot from './Mascot.astro';
+import Icon from './Icon.astro';
+import CityTeam from './CityTeam.astro';
 import { Picture } from 'astro:assets';
 const cityPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/cities/*.jpg', { eager: true });
 import cities from '../data/cities.json';
 import shape from '../data/bolivia-shape.json';
-type City = { name: string; students: number | null; lead?: Tr; text: Tr; photo: string; photoAlt: Tr; x: number; y: number; label: string; color: string; soft: string; landmark: string };
+type Member = { name: string; role: Tr; text: Tr; photo: string | null; linkedin: string | null };
+type City = { name: string; students: number | null; lead?: Tr; text: Tr; photo: string; photoAlt: Tr; x: number; y: number; label: string; color: string; soft: string; landmark: string; team?: Member[] };
+const slug = (n: string) => n.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-');
 const list = cities as City[];
 const fmt = (n: number) => fmtNumber(n, lang);
 const start = list.findIndex((c) => c.name === 'Santa Cruz');
@@ -65,29 +78,60 @@ const route = 'M' + order.map(pt).join(' L');
     </div>
   </div>
   <div class="panel">
-    <h3 class="map-title" set:html={t.title} />
-    <p class="map-hint">{t.hint}<span class="hint-scroll"> {t.scroll}</span></p>
+    <h3 class="map-title visually-hidden" set:html={t.title} />
     <div id="map-card" class="card" aria-live="polite">
       {list.map((c, i) => (
         <div class="city" data-card={i} hidden={i !== start} style={`--c:${c.color};--soft:${c.soft}`}>
-          <figure class="postcard">
-            <Picture src={cityPhotos[`../assets/cities/${c.photo}`].default} alt={tr(c.photoAlt, lang)} formats={['avif', 'webp']} fallbackFormat="jpg"
-              widths={[400, 800, 1200]} sizes="(max-width: 760px) 90vw, 420px" loading="lazy" decoding="async" />
-          </figure>
-          <div>
-            <p class="city-name">{c.name}</p>
-            {c.students !== null && <p class="city-n"><strong>{fmt(c.students)}</strong> {t.students}</p>}
-            {c.lead && <p class="city-lead">{tr(c.lead, lang)}</p>}
-            <p>{tr(c.text, lang)}</p>
+          <div class="flipper" data-flipper>
+            <div class="face front" data-front>
+              <figure class="postcard">
+                <Picture src={cityPhotos[`../assets/cities/${c.photo}`].default} alt={tr(c.photoAlt, lang)} formats={['avif', 'webp']} fallbackFormat="jpg"
+                  widths={[400, 800, 1200]} sizes="(max-width: 760px) 90vw, 420px" loading="lazy" decoding="async" />
+                <figcaption class="city-name">{c.name}</figcaption>
+              </figure>
+              <div class="city-text">
+                {c.students !== null && <p class="city-n"><strong>{fmt(c.students)}</strong> {t.students}</p>}
+                {c.lead && <p class="city-lead">{tr(c.lead, lang)}</p>}
+                <p>{tr(c.text, lang)}</p>
+              </div>
+              {c.team && (
+                <button type="button" class="team-btn" data-team-open={i} aria-expanded="false" aria-haspopup="dialog">
+                  {t.team} {c.name} <span class="team-plus" aria-hidden="true"><Icon name="plus" size={16} /></span>
+                </button>
+              )}
+            </div>
+            {c.team && (
+              <div class="face back" data-back inert>
+                <div class="back-head">
+                  <p class="back-title" tabindex="-1" data-back-title>{t.team} <strong>{c.name}</strong></p>
+                  <button type="button" class="back-btn" data-team-back aria-label={t.back}><Icon name="close" size={18} /></button>
+                </div>
+                <CityTeam team={c.team} />
+              </div>
+            )}
           </div>
         </div>
       ))}
     </div>
+    <p class="map-hint">{t.hint}<span class="hint-scroll"> {t.scroll}</span></p>
   </div>
 </div>
 </div>
+{list.map((c, i) => c.team && (
+  <dialog class="sheet team-sheet" id={`equipo-${slug(c.name)}`} data-team-sheet={i} aria-labelledby={`equipo-${slug(c.name)}-t`} style={`--c:${c.color}`}>
+    <div class="sheet-scroll" data-sheet-scroll>
+      <header class="sheet-head" data-sheet-grab>
+        <span class="sheet-handle" aria-hidden="true"></span>
+        <div class="sheet-titles"><h2 id={`equipo-${slug(c.name)}-t`}>{t.team} {c.name}</h2></div>
+        <button type="button" class="sheet-close" data-sheet-close aria-label={t.close}><Icon name="close" size={22} /></button>
+      </header>
+      <div class="sheet-body"><CityTeam team={c.team} /></div>
+    </div>
+  </dialog>
+))}
 
 <script>
+  import { openSheet, setupSheet } from '../scripts/sheet';
   // Mapa «viaje»: el escenario queda fijo (sticky) y la posición del scroll decide la ciudad.
   // Un clic en una ciudad lleva el scroll a su tramo, así clic y scroll siempre coinciden.
   document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
@@ -112,6 +156,7 @@ const route = 'M' + order.map(pt).join(' L');
       bgs.forEach((b, j) => b.classList.toggle('is-on', j === i));
       pins.forEach((p, j) => p.setAttribute('aria-pressed', String(j === i)));
       cards.forEach((c, j) => (c.hidden = j !== i));
+      cards.forEach((c) => flip(c, false));
       if (!reduce) { hop.classList.remove('is-hopping'); void hop.offsetWidth; hop.classList.add('is-hopping'); }
     };
     const metrics = () => {
@@ -131,6 +176,32 @@ const route = 'M' + order.map(pt).join(' L');
     };
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fromScroll); } }, { passive: true });
     window.addEventListener('scrollend', () => { lockUntil = 0; fromScroll(); });
+    // Equipo de la ciudad: en PC la postal se da vuelta; en móvil sube un panel (no rompe el «viaje»)
+    const mobile = window.matchMedia('(max-width: 760px)');
+    function flip(card: HTMLElement, on: boolean, focus = false) {
+      const front = card.querySelector<HTMLElement>('[data-front]');
+      const back = card.querySelector<HTMLElement>('[data-back]');
+      const btn = card.querySelector<HTMLButtonElement>('[data-team-open]');
+      if (!front || !back || !btn) return;
+      if ((card.dataset.flipped === 'true') === on) return;
+      card.dataset.flipped = String(on);
+      front.inert = on;
+      back.inert = !on;
+      btn.setAttribute('aria-expanded', String(on));
+      if (focus) (on ? card.querySelector<HTMLElement>('[data-back-title]') : btn)?.focus({ preventScroll: true });
+    }
+    cards.forEach((card, i) => {
+      const dlg = document.querySelector<HTMLDialogElement>(`[data-team-sheet="${i}"]`);
+      if (dlg) setupSheet(dlg);
+      card.querySelector('[data-team-open]')?.addEventListener('click', () => {
+        if (mobile.matches && dlg) openSheet(dlg);
+        else flip(card, true, true);
+      });
+      card.querySelector('[data-team-back]')?.addEventListener('click', () => flip(card, false, true));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Escape' && card.dataset.flipped === 'true') flip(card, false, true); });
+    });
+    mobile.addEventListener('change', () => cards.forEach((c) => flip(c, false)));
+
     pins.forEach((p, i) => p.addEventListener('click', () => {
       go(i);
       const m = metrics();
