@@ -1,0 +1,42 @@
+[
+  {
+    "name": "La Paz",
+    "students": null,
+    "text": "Club de Chicas Programadoras y talleres de ciencia, con el apoyo del Centro Boliviano Americano y la Universidad Católica Boliviana.",
+    "x": 12.32,
+    "y": 51.51,
+    "label": "top"
+  },
+  {
+    "name": "Cochabamba",
+    "students": null,
+    "text": "Club de Chicas Programadoras y talleres de ciencia, con el apoyo del Centro Boliviano Americano y la Universidad Católica Boliviana.",
+    "x": 28.68,
+    "y": 58.26,
+    "label": "bottom"
+  },
+  {
+    "name": "Santa Cruz",
+    "students": null,
+    "text": "Donde nacieron Ciencia en Ciudadela, Bio Week y Robo Week, además del Club de Chicas Programadoras.",
+    "x": 53.22,
+    "y": 61.22,
+    "label": "right"
+  },
+  {
+    "name": "Sucre",
+    "students": null,
+    "text": "Club de Chicas Programadoras y talleres de ciencia para estudiantes de colegio.",
+    "x": 36.1,
+    "y": 70.78,
+    "label": "bottom"
+  },
+  {
+    "name": "Tarija",
+    "students": null,
+    "text": "Club de Chicas Programadoras y talleres de ciencia, con el apoyo del Centro Boliviano Americano.",
+    "x": 40.45,
+    "y": 89.66,
+    "label": "bottom"
+  }
+]

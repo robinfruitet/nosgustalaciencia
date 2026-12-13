@@ -79,3 +79,14 @@ test('con "reducir movimiento" todo es visible sin animación', async ({ page })
   expect(hidden).toBe(0);
   await expect(page.locator('[data-count="3300"]')).toHaveText('3.300+');
 });
+
+test('mapa: al elegir una ciudad la mascota viaja y se muestra su información', async ({ page }) => {
+  const map = page.locator('[data-map]');
+  await map.scrollIntoViewIfNeeded();
+  const laPaz = page.getByRole('button', { name: 'La Paz' });
+  await laPaz.click();
+  await expect(laPaz).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#map-card [data-card]:not([hidden]) .city-name')).toHaveText('La Paz');
+  const pinLeft = await laPaz.evaluate((el) => (el as HTMLElement).style.left);
+  await expect(page.locator('[data-traveler]')).toHaveAttribute('style', new RegExp(`left:\\s*${pinLeft.replace('.', '\\.')}`));
+});

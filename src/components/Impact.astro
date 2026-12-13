@@ -1,6 +1,7 @@
 ---
 import Wave from './Wave.astro';
 import Mascot from './Mascot.astro';
+import BoliviaMap from './BoliviaMap.astro';
 import stats from '../data/stats.json';
 const total = Object.values(stats.studentsByYear).reduce((a, b) => a + b, 0);
 const totalLabel = `${Math.floor(total / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '+';
@@ -25,6 +26,7 @@ const figures = [
     <ul class="figures">
       {figures.map((f, i) => <li data-reveal class="lift" style={`--i:${i}`}><span class="n" {...(f.count ? { 'data-count': f.count, 'data-suffix': f.suffix } : {})}>{f.n}</span><span class="l">{f.label}</span></li>)}
     </ul>
+    <BoliviaMap />
 
   </div>
 </section>

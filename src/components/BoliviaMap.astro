@@ -1,0 +1,103 @@
+---
+import Mascot from './Mascot.astro';
+import cities from '../data/cities.json';
+import shape from '../data/bolivia-shape.json';
+type City = { name: string; students: number | null; text: string; x: number; y: number; label: string };
+const list = cities as City[];
+const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const start = list.findIndex((c) => c.name === 'Santa Cruz');
+---
+<div class="map-wrap" data-map data-start={start}>
+  <div class="map" data-reveal="zoom">
+    <svg viewBox={`0 0 ${shape.w} ${shape.h}`} class="shape" aria-hidden="true" focusable="false">
+      <path d={shape.path} fill="#CDEFD9" stroke="#3FAE7C" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+    {list.map((c, i) => (
+      <button type="button" class="pin" style={`left:${c.x}%;top:${c.y}%`} data-city={i} aria-pressed={i === start ? 'true' : 'false'} aria-controls="map-card">
+        <span class="dot" aria-hidden="true"></span>
+        <span class:list={['pin-label', `l-${c.label}`]}>{c.name}</span>
+      </button>
+    ))}
+    <div class="traveler" data-traveler style={`left:${list[start].x}%;top:${list[start].y}%`} aria-hidden="true">
+      <div class="hop" data-hop><Mascot variant="base" size={118} /></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 class="map-title">Presentes en 5 ciudades de Bolivia</h3>
+    <p class="map-hint">Toca una ciudad para viajar con nuestra mascota.</p>
+    <div id="map-card" class="card" aria-live="polite">
+      {list.map((c, i) => (
+        <div class="city" data-card={i} hidden={i !== start}>
+          <p class="city-name">{c.name}</p>
+          {c.students !== null && <p class="city-n"><strong>{fmt(c.students)}</strong> estudiantes</p>}
+          <p>{c.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
+    const pins = [...root.querySelectorAll<HTMLButtonElement>('[data-city]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+    const traveler = root.querySelector<HTMLElement>('[data-traveler]')!;
+    const hop = root.querySelector<HTMLElement>('[data-hop]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = Number(root.dataset.start ?? 0);
+    let timer: number | undefined;
+    let userTook = false;
+
+    const go = (i: number) => {
+      if (i === current) return;
+      current = i;
+      const pin = pins[i];
+      traveler.style.left = pin.style.left;
+      traveler.style.top = pin.style.top;
+      pins.forEach((p, j) => p.setAttribute('aria-pressed', String(j === i)));
+      cards.forEach((c, j) => (c.hidden = j !== i));
+      if (!reduce) { hop.classList.remove('is-hopping'); void hop.offsetWidth; hop.classList.add('is-hopping'); }
+    };
+    const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+    const play = () => {
+      if (reduce || userTook || timer) return;
+      timer = window.setInterval(() => go((current + 1) % pins.length), 3200);
+    };
+    pins.forEach((p, i) => p.addEventListener('click', () => { userTook = true; stop(); go(i); }));
+    // La visita automática solo corre cuando el mapa está en pantalla.
+    new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.4 }).observe(root);
+  });
+</script>
+
+<style>
+  .map-wrap { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; background: var(--white); border-radius: 32px; padding: clamp(20px, 4vw, 40px); }
+  .map { position: relative; flex: 1 1 320px; max-width: 420px; margin: 0 auto; aspect-ratio: 600 / 679; }
+  .shape { width: 100%; height: 100%; display: block; }
+  .pin { position: absolute; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font: inherit; }
+  .dot { width: 16px; height: 16px; border-radius: 999px; background: var(--teal); box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--teal); }
+  .pin[aria-pressed='true'] .dot { background: var(--amber); box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--navy); }
+  .pin-label { position: absolute; pointer-events: none; white-space: nowrap; font-size: .8rem; font-weight: 600; color: var(--navy); background: rgba(255, 255, 255, .85); padding: 1px 8px; border-radius: 999px; }
+  .l-bottom { top: 100%; left: 50%; transform: translateX(-50%); margin-top: -6px; }
+  .l-top { bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: -6px; }
+  .l-left { right: 100%; top: 50%; transform: translateY(-50%); margin-right: -6px; }
+  .l-right { left: 100%; top: 50%; transform: translateY(-50%); margin-left: -6px; }
+  .pin:hover .dot { transform: scale(1.2); }
+  .traveler { position: absolute; transform: translate(-50%, -100%); margin-top: -10px; pointer-events: none; z-index: 2; }
+  .traveler :global(svg) { width: clamp(76px, 20vw, 118px); height: auto; filter: drop-shadow(0 8px 10px rgba(15, 44, 58, .2)); }
+  .panel { flex: 1 1 300px; min-width: 0; }
+  .map-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+  .map-hint { margin-top: 8px; color: var(--muted); }
+  .card { margin-top: 20px; background: #e3f6ea; border-radius: 24px; padding: 22px 24px; min-height: 150px; }
+  .city-name { font-weight: 800; font-size: 1.6rem; color: var(--navy); }
+  .city-n { margin-top: 4px; font-size: 1.1rem; }
+  .city-n strong { color: var(--teal); font-size: 1.8rem; }
+  .city p:last-child { margin-top: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .traveler { transition: left 1.1s cubic-bezier(.5, 0, .3, 1), top 1.1s cubic-bezier(.5, 0, .3, 1); }
+    .dot { transition: transform .2s; }
+    :global(.is-hopping) { animation: hop 1.1s ease-in-out; }
+    .pin[aria-pressed='true'] .dot { animation: ping 1.6s ease-out infinite; }
+  }
+  @keyframes hop { 0% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-34px) rotate(-8deg); } 80% { transform: translateY(0) rotate(4deg); } 100% { transform: none; } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--navy), 0 0 0 6px rgba(242, 193, 78, .7); } 100% { box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--navy), 0 0 0 22px rgba(242, 193, 78, 0); } }
+</style>
