@@ -34,8 +34,9 @@ for (const p of pages) {
 
 test('el selector de idioma lleva a cada versión', async ({ page }) => {
   await page.goto('/');
+  // El selector lleva a la misma sección en el otro idioma (en el pie, la sección visible puede ser /impacto/)
   await page.locator('.footer a[hreflang="fr"]').click();
-  await expect(page).toHaveURL(/\/fr\/$/);
+  await expect(page).toHaveURL(/\/fr\/([a-z-]+\/)?$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await page.locator('.footer a[hreflang="en"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
