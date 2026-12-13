@@ -5,7 +5,14 @@
     "tag": "3 meses · solo chicas",
     "color": "violet",
     "icon": "code",
-    "description": "Tres meses de sábados para pasar de cero a crear tecnología: páginas web, videojuegos, Python e inteligencia artificial. Se gradúan presentando una solución real para un problema de su comunidad."
+    "description": "Tres meses de sábados para pasar de cero a crear tecnología: páginas web, videojuegos, Python e inteligencia artificial. Se gradúan presentando una solución real para un problema de su comunidad.",
+    "images": [
+      {
+        "src": "club.jpg",
+        "alt": "Chicas del Club de Chicas Programadoras en una sala de computadoras",
+        "pos": "50% 62%"
+      }
+    ]
   },
   {
     "id": "ciencia-en-ciudadela",
@@ -13,7 +20,14 @@
     "tag": "3 días intensivos",
     "color": "green",
     "icon": "flask",
-    "description": "Tres días con las manos en la ciencia: biología, robótica y programación. Cierra con un científico invitado que cuenta su camino, sus becas y lo que hace hoy."
+    "description": "Tres días con las manos en la ciencia: biología, robótica y programación. Cierra con un científico invitado que cuenta su camino, sus becas y lo que hace hoy.",
+    "images": [
+      {
+        "src": "ciudadela.jpg",
+        "alt": "Grupo de estudiantes de Ciencia en Ciudadela mostrando sus certificados junto a los mentores",
+        "pos": "50% 55%"
+      }
+    ]
   },
   {
     "id": "bio-week-robo-week",
@@ -21,7 +35,19 @@
     "tag": "Fin de semana",
     "color": "teal",
     "icon": "robot",
-    "description": "Un fin de semana de inmersión total en biología o en robótica. El nombre lo eligieron los propios estudiantes de Santa Cruz."
+    "description": "Un fin de semana de inmersión total en biología o en robótica. El nombre lo eligieron los propios estudiantes de Santa Cruz.",
+    "images": [
+      {
+        "src": "bioweek.jpg",
+        "alt": "Estudiantes de Bio Week con batas de laboratorio alrededor de una mesa de laboratorio",
+        "pos": "50% 52%"
+      },
+      {
+        "src": "robotica.jpg",
+        "alt": "Estudiantes armando y programando un robot con ruedas",
+        "pos": "45% 55%"
+      }
+    ]
   },
   {
     "id": "ciencia-en-casa",
@@ -29,6 +55,13 @@
     "tag": "Virtual · 2022",
     "color": "amber",
     "icon": "home",
-    "description": "Cuando la pandemia cerró las aulas, la ciencia llegó a casa: kits de materiales para cada estudiante y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia."
+    "description": "Cuando la pandemia cerró las aulas, la ciencia llegó a casa: kits de materiales para cada estudiante y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia.",
+    "images": [
+      {
+        "src": "casa.jpg",
+        "alt": "Videollamada de un taller virtual de Ciencia en Casa con decenas de estudiantes sonriendo",
+        "pos": "50% 40%"
+      }
+    ]
   }
 ]

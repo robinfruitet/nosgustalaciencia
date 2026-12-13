@@ -1,32 +1,73 @@
 ---
 import Icon from './Icon.astro';
 import Wave from './Wave.astro';
+import Photo from './Photo.astro';
+const steps = [
+  { t: 'Descubre', icon: 'microscope', d: 'En talleres gratuitos, cada joven descubre la ciencia y la tecnología con sus propias manos.' },
+  { t: 'Elige', icon: 'flask', d: 'Con información y referentes cercanos, elige si estudiar una carrera científica y no convencional.' },
+  { t: 'Vuela', icon: 'rocket', d: 'Estudia una carrera científica, en Bolivia o con una beca en el extranjero.' },
+  { t: 'Vuelve', icon: 'heart', d: 'Regresa para compartir lo aprendido y abrir el camino a la nueva generación.' },
+];
 ---
 <section id="nosotras" class="mission" aria-labelledby="mision-t">
   <Wave variant={1} fill="var(--cream)" />
-  <div class="container inner">
-    <div class="text" data-reveal="left">
-      <h2 id="mision-t" class="section-title">Nuestra misión</h2>
-      <span class="underline-bar" aria-hidden="true"></span>
-      <p class="lead">Mostrar a las y los jóvenes de Bolivia que las carreras científicas, como biotecnología o ingeniería biomédica, también son para ellos. Lo hacemos con talleres prácticos y con mentores que ya recorrieron ese camino.</p>
-      <p class="lead">Fundado en 2019 por las biólogas <strong>Solimar Colque</strong> y <strong>Daniela Ramírez</strong>.</p>
-      <a class="btn btn--outline" href="#mentores">Más sobre nosotras <Icon name="arrow" size={16} /></a>
+  <div class="container">
+    <div class="top">
+      <div class="text" data-reveal="left">
+        <h2 id="mision-t" class="section-title">Nuestra misión</h2>
+        <span class="underline-bar" aria-hidden="true"></span>
+        <p class="lead">Abrir a cada joven un camino hacia la ciencia: desde el primer experimento hasta el día en que vuelve para enseñar.</p>
+        <a class="btn btn--outline" href="#fundadoras">Conoce a las fundadoras <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="visual" data-reveal="zoom">
+        <div class="blob-accent morph" aria-hidden="true"></div>
+        <div class="photo morph">
+          <Photo src="ensenando.jpg" alt="Un mentor de Nos gusta la Ciencia explica una guía de biología a un grupo de estudiantes" pos="40% 40%" sizes="(max-width: 860px) 92vw, 520px" />
+        </div>
+        <svg class="bulb" width="70" height="90" viewBox="0 0 24 30" fill="none" stroke="#0F2C3A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 20a7 7 0 1 1 8 0v3H8z" fill="#FBEFB8" /><path d="M9 26h6M10 29h4M12 1v2M3 5l1.5 1.5M21 5l-1.5 1.5" /></svg>
+      </div>
     </div>
-    <div class="visual" aria-hidden="true" data-reveal="zoom">
-      <div class="blob-accent morph"></div>
-      <div class="blob morph"><Icon name="microscope" size={120} /></div>
-      <svg class="bulb" width="70" height="90" viewBox="0 0 24 30" fill="none" stroke="#0F2C3A" stroke-width="1.6" stroke-linecap="round"><path d="M8 20a7 7 0 1 1 8 0v3H8z" fill="#FBEFB8" /><path d="M9 26h6M10 29h4M12 1v2M3 5l1.5 1.5M21 5l-1.5 1.5" /></svg>
-    </div>
+
+    <h3 class="path-title" data-reveal>El camino Nos gusta la Ciencia</h3>
+    <ol class="path">
+      <svg class="road" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M20 60 C 150 0, 250 120, 375 60 S 600 0, 625 60 S 850 120, 980 60" fill="none" stroke="#3FAE7C" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" /></svg>
+      {steps.map((s, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <span class="node" aria-hidden="true"><Icon name={s.icon} size={30} /><span class="num">{i + 1}</span></span>
+          <h4>{s.t}</h4>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 <style>
-  .mission { background: var(--sand); }
-  .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; padding-bottom: 80px; }
+  .mission { background: var(--sand); padding-bottom: 88px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; }
   .text { flex: 1 1 380px; min-width: 0; }
-  .text .lead { margin-top: 18px; max-width: 540px; }
+  .text .lead { margin-top: 18px; max-width: 520px; font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 500; color: var(--navy); }
   .text .btn { margin-top: 28px; }
-  .visual { flex: 1 1 380px; min-width: 0; position: relative; max-width: 520px; margin: 0 auto; }
-  .blob { aspect-ratio: 4 / 3; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; background: #d8e9df; color: var(--green-ink); display: flex; align-items: center; justify-content: center; }
+  .visual { flex: 1 1 380px; min-width: 0; position: relative; max-width: 540px; margin: 0 auto; }
+  .photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; background: #d8e9df; }
+  .photo :global(picture), .photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .blob-accent { position: absolute; right: -16px; top: -20px; width: 150px; height: 150px; border-radius: 60% 40% 55% 45%; background: var(--mint); opacity: .7; }
-  .bulb { position: absolute; right: -6px; top: -6px; }
+  .bulb { position: absolute; right: -6px; top: -10px; }
+  .path-title { margin-top: 72px; font-size: 1.5rem; text-align: center; }
+  .path { position: relative; list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .road { position: absolute; left: 6%; right: 6%; top: 0; width: 88%; height: 76px; }
+  .path li { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .node { position: relative; width: 76px; height: 76px; border-radius: 999px; background: var(--navy); color: var(--mint); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--sand); }
+  .path li:last-child .node { background: var(--teal); color: var(--amber); }
+  .num { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 999px; background: var(--amber); color: var(--navy); font-weight: 800; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
+  h4 { margin: 18px 0 0; font-size: 1.35rem; }
+  .path p { margin-top: 8px; font-size: .97rem; line-height: 1.55; max-width: 250px; }
+  @media (max-width: 860px) {
+    .path { grid-template-columns: 1fr; gap: 0; padding-left: 0; }
+    .road { display: none; }
+    .path li { display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto 1fr; column-gap: 18px; text-align: left; align-items: start; padding-bottom: 28px; }
+    .path li .node { grid-row: 1 / span 2; }
+    .path li h4 { margin: 8px 0 0; }
+    .path li:not(:last-child)::before { content: ''; position: absolute; left: 36px; top: 84px; bottom: 6px; border-left: 4px dotted var(--green); }
+    .path p { max-width: none; }
+  }
 </style>

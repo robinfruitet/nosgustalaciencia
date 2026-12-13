@@ -1,0 +1,50 @@
+---
+import Wave from './Wave.astro';
+import Photo from './Photo.astro';
+import founders from '../data/founders.json';
+type F = { name: string; role: string; title: string; bio: string; photo: string | null };
+const list = founders as F[];
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+---
+<section id="fundadoras" class="founders" aria-labelledby="fundadoras-t">
+  <Wave variant={2} fill="var(--sand)" />
+  <div class="container inner">
+    <h2 id="fundadoras-t" class="section-title" data-reveal>Las fundadoras</h2>
+    <p class="lead sub" data-reveal>Dos biólogas que decidieron abrir a otros jóvenes las puertas que a ellas les costó encontrar.</p>
+    <ul class="cards">
+      {list.map((f, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <article class="card lift">
+            <div class:list={['avatar', `a${i}`]}>
+              {f.photo
+                ? <Photo src={f.photo} alt={`Retrato de ${f.name}`} sizes="160px" widths={[160, 320, 480]} />
+                : <span aria-hidden="true">{initials(f.name)}</span>}
+            </div>
+            <div class="body">
+              <span class="role">{f.role}</span>
+              <h3>{f.name}</h3>
+              <p class="title">{f.title}</p>
+              <p>{f.bio}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .inner { padding-top: 32px; padding-bottom: 88px; }
+  .sub { margin-top: 12px; max-width: 680px; }
+  .cards { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .card { height: 100%; background: var(--white); border-radius: 28px; padding: 28px; display: flex; gap: 24px; align-items: flex-start; }
+  .avatar { flex: none; width: 140px; height: 140px; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 2.6rem; color: var(--navy); }
+  .a0 { background: #cdefd9; }
+  .a1 { background: #bfe6ea; }
+  .avatar :global(picture), .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .role { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0f5d4a; background: #e3f6ea; padding: 4px 12px; border-radius: 999px; }
+  h3 { margin-top: 10px; font-size: 1.5rem; }
+  .title { color: var(--muted); font-weight: 500; }
+  .body p:last-child { margin-top: 10px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .card { flex-direction: column; } .avatar { width: 112px; height: 112px; } }
+</style>

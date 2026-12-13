@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import Photo from './Photo.astro';
 import Wave from './Wave.astro';
 import projects from '../data/projects.json';
 const palette: Record<string, { bg: string; soft: string; fg: string }> = {
@@ -20,7 +20,9 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
         return (
           <li data-reveal style={`--i:${i}`}>
             <article class="lift">
-              <div class="cover" style={`background:${c.bg};color:${c.fg}`} aria-hidden="true"><Icon name={p.icon} size={64} /></div>
+              <div class:list={['cover', { split: p.images.length > 1 }]} style={`background:${c.bg}`}>
+                {p.images.map((im) => <Photo src={im.src} alt={im.alt} pos={im.pos} sizes={p.images.length > 1 ? '(max-width: 600px) 46vw, (max-width: 1100px) 23vw, 150px' : '(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 300px'} />)}
+              </div>
               <div class="body">
                 <span class="tag" style={`background:${c.soft};color:${c.fg}`}>{p.tag}</span>
                 <h3>{p.title}</h3>
@@ -39,7 +41,11 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
   .free strong { color: #0f5d4a; }
   .grid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   article { height: 100%; background: var(--white); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
-  .cover { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+  .cover { aspect-ratio: 16 / 10; display: grid; overflow: hidden; }
+  .cover.split { grid-template-columns: 1fr 1fr; gap: 3px; }
+  .cover :global(picture) { display: block; min-width: 0; min-height: 0; height: 100%; }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  @media (prefers-reduced-motion: no-preference) { article:hover .cover :global(img) { transform: scale(1.05); } }
   .body { padding: 22px 22px 26px; }
   .tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
   h3 { margin-top: 12px; font-size: 1.3rem; }
