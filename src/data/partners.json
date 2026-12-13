@@ -1,7 +1,23 @@
 [
-  { "name": "Fondo de Mujeres Bolivia", "detail": "Apthapi Jopueti" },
-  { "name": "WWF Bolivia", "detail": "Ciencia en Casa, 2022" },
-  { "name": "Centro Boliviano Americano", "detail": "Santa Cruz · Cochabamba · La Paz · Tarija" },
-  { "name": "Universidad Católica Boliviana", "detail": "Santa Cruz · La Paz · Cochabamba" },
-  { "name": "UTEPSA", "detail": "Santa Cruz" }
+  {
+    "name": "Fondo de Mujeres Bolivia",
+    "detail": "Subvención",
+    "logo": "fondo-mujeres-bolivia.png"
+  },
+  {
+    "name": "WWF Bolivia",
+    "detail": "Ciencia en Casa, 2022"
+  },
+  {
+    "name": "Centro Boliviano Americano",
+    "detail": "Santa Cruz · Cochabamba · La Paz · Tarija"
+  },
+  {
+    "name": "Universidad Católica Boliviana",
+    "detail": "Santa Cruz · La Paz · Cochabamba"
+  },
+  {
+    "name": "UTEPSA",
+    "detail": "Santa Cruz"
+  }
 ]
