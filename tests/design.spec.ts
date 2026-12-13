@@ -59,12 +59,12 @@ test('el menú sigue la sección visible al hacer scroll (escritorio)', async ({
   test.skip(info.project.name === 'mobile', 'en móvil el menú está plegado');
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await expect(page.locator('.links a[href="#inicio"]')).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('.links a[data-to="inicio"]')).toHaveAttribute('aria-current', 'location');
   await page.evaluate(() => { const el = document.getElementById('impacto')!; window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); });
-  await expect(page.locator('.links a[href="#impacto"]')).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('.links a[data-to="impacto"]')).toHaveAttribute('aria-current', 'location');
   await expect(page.locator('.links a[aria-current]')).toHaveCount(1);
   await page.evaluate(() => { const el = document.getElementById('proyectos')!; window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); });
-  await expect(page.locator('.links a[href="#proyectos"]')).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('.links a[data-to="proyectos"]')).toHaveAttribute('aria-current', 'location');
 });
 
 test('mapa: el panel de la ciudad se ve entero en escritorios bajos (zoom 110–150 %)', async ({ page }, info) => {

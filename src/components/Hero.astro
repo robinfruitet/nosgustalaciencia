@@ -1,4 +1,5 @@
 ---
+import { sectionPath } from '../i18n/sections';
 import { getLang, SITE } from '../i18n';
 const lang = getLang(Astro);
 const t = ({
@@ -63,8 +64,8 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
     <p class="sub">{t.sub}</p>
     <p class="intro" set:html={t.intro} />
     <div class="actions">
-      <a class="btn btn--primary" href="#nosotras">{t.cta1} <Icon name="arrow" size={16} /></a>
-      <a class="btn btn--ghost" href="#proyectos">{t.cta2}</a>
+      <a class="btn btn--primary" href={sectionPath('nosotras', lang)} data-to="nosotras">{t.cta1} <Icon name="arrow" size={16} /></a>
+      <a class="btn btn--ghost" href={sectionPath('proyectos', lang)} data-to="proyectos">{t.cta2}</a>
     </div>
   </div>
   <div class="art">

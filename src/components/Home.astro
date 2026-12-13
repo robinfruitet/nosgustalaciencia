@@ -11,8 +11,19 @@ import Projects from './Projects.astro';
 import Mentors from './Mentors.astro';
 import Partners from './Partners.astro';
 import Support from './Support.astro';
+import { SECTIONS } from '../i18n/sections';
+import { getLang, tr } from '../i18n';
+import site from '../data/site.json';
+interface Props { section?: string }
+const { section } = Astro.props;
+const lang = getLang(Astro);
+const s = SECTIONS.find((x) => x.id === section);
+// La sección actual también la usan el menú y el selector de idioma
+(Astro.locals as { section?: string }).section = section;
+const title = s ? `${tr(s.title, lang)} · ${site.name}` : undefined;
+const description = s ? tr(s.description, lang) : undefined;
 ---
-<Base>
+<Base title={title} description={description} section={section}>
   <Header slot="header" />
   <Hero />
   <Pillars />

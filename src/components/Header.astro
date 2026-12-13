@@ -3,13 +3,14 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 import logo from '../assets/logo.png';
-import { getLang, SITE } from '../i18n';
+import { getLang, SITE, LOCALES } from '../i18n';
+import { SECTIONS, sectionPath } from '../i18n/sections';
 import LangSwitch from './LangSwitch.astro';
 const lang = getLang(Astro);
 const t = ({
   "es": {
     "home": "Inicio",
-    "about": "Nosotras",
+    "about": "Equipo",
     "projects": "Proyectos",
     "mentors": "Mentores",
     "impact": "Impacto",
@@ -20,7 +21,7 @@ const t = ({
   },
   "en": {
     "home": "Home",
-    "about": "About us",
+    "about": "Team",
     "projects": "Projects",
     "mentors": "Mentors",
     "impact": "Impact",
@@ -31,7 +32,7 @@ const t = ({
   },
   "fr": {
     "home": "Accueil",
-    "about": "Qui sommes-nous",
+    "about": "Équipe",
     "projects": "Projets",
     "mentors": "Mentors",
     "impact": "Impact",
@@ -41,16 +42,21 @@ const t = ({
     "close": "Fermer le menu"
   }
 })[lang];
+// Enlaces del menú: URL real por sección (SEO); en la página se desplaza sin recargar
 const links = [
-  { href: '#inicio', label: t.home },
-  { href: '#nosotras', label: t.about },
-  { href: '#proyectos', label: t.projects },
-  { href: '#mentores', label: t.mentors },
-  { href: '#impacto', label: t.impact },
-];
+  { id: 'inicio', label: t.home },
+  { id: 'nosotras', label: t.about },
+  { id: 'proyectos', label: t.projects },
+  { id: 'mentores', label: t.mentors },
+  { id: 'impacto', label: t.impact },
+].map((l) => ({ ...l, href: sectionPath(l.id, lang) }));
+const current = (Astro.locals as { section?: string }).section ?? 'inicio';
+// Rutas de cada sección en cada idioma, para el selector de idioma y la URL que sigue al scroll
+const paths = Object.fromEntries(LOCALES.map((l) => [l, Object.fromEntries([['inicio', sectionPath('inicio', l)], ...SECTIONS.map((s) => [s.id, sectionPath(s.id, l)])])]));
 ---
+<script type="application/json" id="section-paths" set:html={JSON.stringify({ lang, paths })} />
 <header class="site-header container">
-  <a href="#inicio" class="brand">
+  <a href={sectionPath('inicio', lang)} data-to="inicio" class="brand">
     <Image src={logo} alt="" width={64} height={64} densities={[1, 2, 3]} loading="eager" />
     <span class="brand-text">
       <span class="brand-name">NOS GUSTA<br />LA CIENCIA</span>
@@ -65,7 +71,7 @@ const links = [
     </button>
     <div id="menu" class="menu" data-menu>
       <ul class="links">
-        {links.map((l, i) => <li><a href={l.href} data-spy aria-current={i === 0 ? 'location' : undefined}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} data-spy data-to={l.id} aria-current={l.id === current ? 'location' : undefined}>{l.label}</a></li>)}
       </ul>
       <div class="menu-extra">
         <a class="btn btn--mint" href="#apoyar">{t.support} <Icon name="arrow" size={16} /></a>
@@ -97,12 +103,35 @@ const links = [
     });
   }
 
-  // Menú que sigue el scroll: el trazo marca la sección en la que estamos
-  const spyLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')];
-  const spied = spyLinks
-    .map((a) => ({ a, el: document.getElementById(a.hash.slice(1)) }))
-    .filter((x): x is { a: HTMLAnchorElement; el: HTMLElement } => !!x.el);
+  // Cada sección tiene su URL (/proyectos/, /en/projects/…) pero la experiencia es una sola página:
+  // un clic en el menú desplaza sin recargar, y la URL y el trazo del menú siguen al scroll.
+  const data = JSON.parse(document.getElementById('section-paths')?.textContent || '{}') as { lang: string; paths: Record<string, Record<string, string>> };
+  const pathOf = (id: string, l = data.lang) => data.paths?.[l]?.[id];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLAnchorElement>('a[data-to]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const el = document.getElementById(a.dataset.to!);
+      if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      history.pushState({ id: a.dataset.to }, '', a.getAttribute('href')!);
+      lockUntil = performance.now() + 1200;
+    });
+  });
+  addEventListener('popstate', () => {
+    const id = Object.entries(data.paths?.[data.lang] ?? {}).find(([, p]) => p === location.pathname)?.[0];
+    document.getElementById(id ?? 'inicio')?.scrollIntoView({ block: 'start' });
+  });
+  // Selector de idioma: lleva a la misma sección en el otro idioma
+  const langLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[hreflang][data-lang-link]')];
+  const setLangLinks = (id: string) => langLinks.forEach((a) => { const p = pathOf(id, a.hreflang); if (p) a.href = p; });
+
+  const spied = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')]
+    .map((a) => ({ a, id: a.dataset.to!, el: document.getElementById(a.dataset.to!) }))
+    .filter((x): x is { a: HTMLAnchorElement; id: string; el: HTMLElement } => !!x.el);
   let ticking = false;
+  let lockUntil = 0;
+  let lastId = '';
   const update = () => {
     ticking = false;
     const line = innerHeight * 0.35;
@@ -111,6 +140,12 @@ const links = [
     for (const s of spied) {
       if (s === current) s.a.setAttribute('aria-current', 'location');
       else s.a.removeAttribute('aria-current');
+    }
+    if (current && current.id !== lastId) {
+      lastId = current.id;
+      setLangLinks(current.id);
+      const p = pathOf(current.id);
+      if (p && p !== location.pathname && performance.now() > lockUntil) history.replaceState(history.state, '', p + location.search);
     }
   };
   if (spied.length) {

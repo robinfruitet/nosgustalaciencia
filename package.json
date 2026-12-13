@@ -12,7 +12,6 @@
     "check": "npm run build && npm test"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/lexend": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/kalam": "^5.3.1",

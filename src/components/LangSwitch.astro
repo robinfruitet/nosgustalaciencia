@@ -1,6 +1,7 @@
 ---
 // Selector de idioma ES / EN / FR (enlaces a la misma página en cada idioma).
-import { getLang, homePath, LOCALES, LANG_NAMES } from '../i18n';
+import { getLang, LOCALES, LANG_NAMES } from '../i18n';
+import { sectionPath } from '../i18n/sections';
 interface Props { class?: string; dark?: boolean }
 const { class: cls, dark = false } = Astro.props;
 const lang = getLang(Astro);
@@ -9,7 +10,7 @@ const label = { es: 'Idioma', en: 'Language', fr: 'Langue' }[lang];
 <ul class:list={['lang-switch', cls, { dark }]} aria-label={label}>
   {LOCALES.map((l) => (
     <li>
-      <a href={homePath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_NAMES[l]}>{l.toUpperCase()}</a>
+      <a href={sectionPath((Astro.locals as { section?: string }).section ?? 'inicio', l)} data-lang-link hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_NAMES[l]}>{l.toUpperCase()}</a>
     </li>
   ))}
 </ul>

@@ -4,11 +4,13 @@ import '../styles/nova.css';
 import site from '../data/site.json';
 import Motion from '../components/Motion.astro';
 import BackToTop from '../components/BackToTop.astro';
-import { getLang, SITE, OG_LOCALE, LOCALES, homePath } from '../i18n';
-interface Props { title?: string; description?: string }
+import { getLang, SITE, OG_LOCALE, LOCALES } from '../i18n';
+import { sectionPath } from '../i18n/sections';
+interface Props { title?: string; description?: string; section?: string }
 const lang = getLang(Astro);
 const { title = `${site.name} · ${SITE[lang].tagline}`, description = SITE[lang].description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { section } = Astro.props;
+const canonical = new URL(sectionPath(section ?? '', lang), Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,12 +38,12 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(sectionPath(section ?? '', l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(sectionPath(section ?? '', 'es'), Astro.site)} />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={OG_LOCALE[lang]} />
     {LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
@@ -55,7 +57,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body>
+  <body data-section={section}>
     <a class="skip-link" href="#contenido">{SITE[lang].skip}</a>
     <slot name="header" />
     <main id="contenido" tabindex="-1">
@@ -63,6 +65,15 @@ const jsonLd = {
     </main>
     <slot name="footer" />
     <BackToTop />
+    <script is:inline>
+      // URL de sección (/proyectos/…): al cargar, bajar directamente a esa sección
+      (function () {
+        var id = document.body.dataset.section, el = id && document.getElementById(id);
+        if (!el || location.hash) return;
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      })();
+    </script>
     <Motion />
   </body>
 </html>

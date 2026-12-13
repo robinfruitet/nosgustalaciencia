@@ -36,7 +36,7 @@ const groups = (['grant', 'institution', 'project'] as const).map((type) => ({
   items: (partners as P[]).filter((p) => p.type === type),
 }));
 ---
-<section class="partners" aria-labelledby="aliados-t">
+<section id="aliados" class="partners" aria-labelledby="aliados-t">
   <div class="container">
     <p class="eyebrow" data-reveal>{t.eyebrow}</p>
     <h2 id="aliados-t" class="section-title" data-reveal set:html={t.title} />

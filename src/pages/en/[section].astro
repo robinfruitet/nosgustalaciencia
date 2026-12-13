@@ -1,0 +1,10 @@
+---
+// URL propia por sección (SEO): misma página única, que baja hasta la sección.
+import Home from '../../components/Home.astro';
+import { SECTIONS } from '../../i18n/sections';
+export function getStaticPaths() {
+  return SECTIONS.map((s) => ({ params: { section: s.slug['en'] }, props: { id: s.id } }));
+}
+const { id } = Astro.props;
+---
+<Home section={id} />
