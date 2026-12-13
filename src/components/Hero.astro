@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
-import Mascot from './Mascot.astro';
+import { Picture } from 'astro:assets';
+import globe from '../assets/globe.png';
 
 // Doble hélice de ADN con profundidad: los tramos de atrás se dibujan primero (más claros),
 // luego los pares de bases (dos mitades de color) y al final los tramos de adelante.
@@ -35,7 +36,7 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
     <p class="tagline">STEM para todos</p>
     <svg class="swoosh" width="150" height="16" viewBox="0 0 150 16" aria-hidden="true" focusable="false"><path d="M4 11C40 3 100 3 146 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg>
     <p class="sub">Una aventura científica</p>
-    <p class="intro">Desde 2019, acercamos la ciencia y la tecnología a jóvenes de Bolivia mediante <strong>talleres gratuitos</strong> y experiencias prácticas.</p>
+    <p class="intro">Desde <span class="hl-year">2019</span>, acercamos la ciencia y la tecnología a jóvenes de <span class="bo">Bolivia</span> mediante <strong class="hl-mint">talleres gratuitos</strong> y experiencias prácticas.</p>
     <div class="actions">
       <a class="btn btn--primary" href="#nosotras">Conócenos <Icon name="arrow" size={16} /></a>
       <a class="btn btn--ghost" href="#proyectos">Descubre nuestros proyectos</a>
@@ -63,7 +64,7 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
       <g transform="translate(70 424) scale(.8)"><g class="atom" fill="none" stroke="#2A5F6E" stroke-width="5"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="100" cy="50" r="6" fill="#F2C14E" stroke="none" /><circle cx="75" cy="6.7" r="5" fill="#3FAE7C" stroke="none" /></g><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
 
       <!-- Biología: doble hélice de ADN -->
-      <g transform="translate(86 14) rotate(-12) scale(.58)"><g class="dna" stroke-linecap="round">
+      <g transform="translate(56 4) rotate(-12) scale(.46)"><g class="dna" stroke-linecap="round">
         {dna.back.map((s) => <path d={s.d} fill="none" stroke="#7FB8BE" stroke-width="7" />)}
         {dna.rungs.map((r) => <g stroke-width="4.5"><line x1={r.x} y1={r.y} x2="0" y2={r.y} stroke={r.c1} /><line x1="0" y1={r.y} x2={`${-+r.x}`} y2={r.y} stroke={r.c2} /></g>)}
         {dna.front.map((s) => <path d={s.d} fill="none" stroke="#0E6670" stroke-width="8" />)}
@@ -86,7 +87,8 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
         <path d="M80 118v10M90 118v10" stroke="#F2C14E" stroke-width="4" stroke-linecap="round" />
       </g></g>
     </svg>
-    <Mascot variant="base" size={560} class="globe" />
+    <Picture src={globe} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 80vw, 480px"
+      alt="Mascota de Nos gusta la Ciencia: un planeta sonriente con lentes y órbitas de átomo" class="globe" loading="eager" fetchpriority="high" />
   </div>
 </section>
 
@@ -101,7 +103,7 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .art { flex: 1 1 420px; min-width: 0; position: relative; aspect-ratio: 1 / .92; max-width: 600px; margin: 0 auto; width: 100%; }
   .decor { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .art :global(.globe) { position: absolute; left: 4%; top: -1%; width: 92%; height: auto; }
+  .art :global(.globe) { position: absolute; left: 10%; top: 5.5%; width: 80%; height: auto; }
   @media (max-width: 520px) { .swoosh { margin-left: 90px; } }
 
   /* Animaciones ligeras (solo transform/opacity, sin JavaScript) */
