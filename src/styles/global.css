@@ -56,25 +56,14 @@ section[id] { scroll-margin-top: 16px; }
 
 .section-title { font-weight: 800; font-size: clamp(1.85rem, 3.2vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .eyebrow { font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--green-ink); margin-bottom: 8px; }
-/* Palabras destacadas (variadas a propósito) */
-.bo { /* "Bolivia" con los colores de la bandera, en franjas horizontales */
-  color: #b3261e; font-weight: 800;
-  background: linear-gradient(180deg, #c8102e 0 38%, #d9a400 38% 64%, #007a3d 64% 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  white-space: nowrap;
-}
-.bo::after { content: ''; display: inline-block; width: .9em; height: .62em; margin-left: .2em; vertical-align: .08em; border-radius: 2px;
-  background: linear-gradient(180deg, #d52b1e 0 33.3%, #f9e300 33.3% 66.6%, #007934 66.6% 100%); box-shadow: 0 0 0 1px rgba(15,44,58,.15); }
-.bo-dark { color: var(--white); background: linear-gradient(90deg, #d52b1e 0 33.3%, #f9e300 33.3% 66.6%, #007934 66.6%) bottom / 100% 3px no-repeat; padding-bottom: 2px; }
-.hl-year { /* marcador amarillo */
-  padding: 0 .12em; border-radius: .2em; background: linear-gradient(180deg, transparent 55%, #f2c14e 55% 92%, transparent 92%);
-}
-.hl-mint { padding: 0 .1em; background: linear-gradient(180deg, transparent 58%, #9bddb0 58% 94%, transparent 94%); }
-.hl-line { /* subrayado hecho a mano */
-  padding-bottom: .08em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 2 80 2 118 6' fill='none' stroke='%233FAE7C' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% .32em no-repeat;
-}
-.hl-big { color: var(--teal); font-size: 1.15em; }
-.hl-hand { font-family: var(--font-hand); color: var(--mint); font-size: 1.1em; }
+/* Palabras destacadas: solo dos estilos en todo el sitio.
+   1) "Bolivia": subrayado con los colores de la bandera.
+   2) Palabras clave: trazo de marcador (amarillo o verde según el fondo). */
+.bo { white-space: nowrap; padding-bottom: .06em;
+  background: linear-gradient(90deg, #d52b1e 0 33.3%, #f9e300 33.3% 66.6%, #007934 66.6%) bottom / 100% max(3px, .12em) no-repeat; }
+.hl { padding: 0 .18em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M4 3.5C2 6 1.5 11 3 17.5l46 1 48-.5c1.6-4 1.8-9.5-.6-15L50 2.2Z' fill='%23F2C14E'/%3E%3C/svg%3E") center / 100% 92% no-repeat; color: var(--navy); }
+.hl--mint { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M4 3.5C2 6 1.5 11 3 17.5l46 1 48-.5c1.6-4 1.8-9.5-.6-15L50 2.2Z' fill='%239BDDB0'/%3E%3C/svg%3E"); }
 
 .underline-bar { display: block; width: 140px; height: 4px; border-radius: 4px; background: var(--green); margin-top: 12px; }
 .lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; }
