@@ -1,12 +1,12 @@
 ---
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { src: string; alt: string; pos?: string; sizes: string; class?: string; widths?: number[] }
-const { src, alt, pos = '50% 50%', sizes, class: cls, widths = [400, 640, 960, 1280] } = Astro.props;
+interface Props { src: string; alt: string; pos?: string; sizes: string; class?: string; widths?: number[]; quality?: number }
+const { src, alt, pos = '50% 50%', sizes, class: cls, widths = [400, 640, 960, 1280], quality } = Astro.props;
 const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
 const img = all[`../assets/photos/${src}`]?.default;
 if (!img) throw new Error(`Foto no encontrada: ${src}`);
 const w = widths.filter((x) => x <= img.width);
 ---
-<Picture src={img} alt={alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={w.length ? w : [img.width]} sizes={sizes}
+<Picture src={img} alt={alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={w.length ? w : [img.width]} sizes={sizes} quality={quality}
   loading="lazy" decoding="async" class={cls} style={`object-position:${pos}`} />

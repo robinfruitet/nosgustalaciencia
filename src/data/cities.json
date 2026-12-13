@@ -2,10 +2,15 @@
   {
     "name": "La Paz",
     "students": null,
+    "lead": {
+      "es": "Ciencia y tecnología en comunidad.",
+      "en": "Science and technology as a community.",
+      "fr": "Science et technologie en communauté."
+    },
     "text": {
-      "es": "Club de Chicas Programadoras y talleres de ciencia, con el apoyo del Centro Boliviano Americano y la Universidad Católica Boliviana.",
-      "en": "Club de Chicas Programadoras and science workshops, with support from the Centro Boliviano Americano and the Universidad Católica Boliviana.",
-      "fr": "Club de Chicas Programadoras et ateliers scientifiques, avec le soutien du Centro Boliviano Americano et de l'Universidad Católica Boliviana."
+      "es": "Ciencia en Ciudadela y Club de Chicas Programadoras acercan experiencias científicas y tecnológicas a nuevas generaciones.",
+      "en": "Ciencia en Ciudadela and Club de Chicas Programadoras bring science and technology experiences to new generations.",
+      "fr": "Ciencia en Ciudadela et Club de Chicas Programadoras rapprochent les nouvelles générations d'expériences scientifiques et technologiques."
     },
     "x": 12.32,
     "y": 51.51,
@@ -23,10 +28,15 @@
   {
     "name": "Cochabamba",
     "students": null,
+    "lead": {
+      "es": "Dos iniciativas, distintas formas de aprender.",
+      "en": "Two initiatives, different ways to learn.",
+      "fr": "Deux initiatives, différentes façons d'apprendre."
+    },
     "text": {
-      "es": "Club de Chicas Programadoras y talleres de ciencia, con el apoyo del Centro Boliviano Americano y la Universidad Católica Boliviana.",
-      "en": "Club de Chicas Programadoras and science workshops, with support from the Centro Boliviano Americano and the Universidad Católica Boliviana.",
-      "fr": "Club de Chicas Programadoras et ateliers scientifiques, avec le soutien du Centro Boliviano Americano et de l'Universidad Católica Boliviana."
+      "es": "Desde la experimentación científica hasta la programación, NGC impulsa espacios de aprendizaje a través de Ciencia en Ciudadela y Club de Chicas Programadoras.",
+      "en": "From scientific experimentation to programming, NGC creates learning spaces through Ciencia en Ciudadela and Club de Chicas Programadoras.",
+      "fr": "De l'expérimentation scientifique à la programmation, NGC crée des espaces d'apprentissage avec Ciencia en Ciudadela et Club de Chicas Programadoras."
     },
     "x": 28.68,
     "y": 58.26,
@@ -44,10 +54,15 @@
   {
     "name": "Santa Cruz",
     "students": null,
+    "lead": {
+      "es": "Biología, robótica y programación.",
+      "en": "Biology, robotics and programming.",
+      "fr": "Biologie, robotique et programmation."
+    },
     "text": {
-      "es": "Donde nacieron Ciencia en Ciudadela, BIOweek y ROBOweek, además del Club de Chicas Programadoras.",
-      "en": "Where Ciencia en Ciudadela, BIOweek and ROBOweek were born, as well as the Club de Chicas Programadoras.",
-      "fr": "Là où sont nés Ciencia en Ciudadela, BIOweek et ROBOweek, ainsi que le Club de Chicas Programadoras."
+      "es": "Desde Santa Cruz, donde nació NGC, se desarrolla una propuesta que reúne distintas áreas de la ciencia y la tecnología: BIOweek, ROBOweek, Ciencia en Ciudadela y Club de Chicas Programadoras.",
+      "en": "In Santa Cruz, where NGC was born, we run a program that brings together different areas of science and technology: BIOweek, ROBOweek, Ciencia en Ciudadela and Club de Chicas Programadoras.",
+      "fr": "À Santa Cruz, où NGC est né, se développe une proposition qui réunit différents domaines de la science et de la technologie : BIOweek, ROBOweek, Ciencia en Ciudadela et Club de Chicas Programadoras."
     },
     "x": 53.22,
     "y": 61.22,
@@ -57,19 +72,23 @@
     "landmark": "palm",
     "photo": "santa-cruz.jpg",
     "photoAlt": {
-      "es": "La Catedral de Santa Cruz entre toborochis en flor",
-      "en": "Santa Cruz Cathedral among flowering toborochi trees",
-      "fr": "La cathédrale de Santa Cruz parmi les toborochis en fleur"
-    },
-    "photoCredit": "Xavier Loza"
+      "es": "La Catedral de Santa Cruz entre tajibos en flor y una palmera",
+      "en": "Santa Cruz Cathedral among blooming tajibo trees and a palm",
+      "fr": "La cathédrale de Santa Cruz entre des tajibos en fleur et un palmier"
+    }
   },
   {
     "name": "Sucre",
     "students": null,
+    "lead": {
+      "es": "Programación con nuevas protagonistas.",
+      "en": "Programming with new protagonists.",
+      "fr": "La programmation, avec de nouvelles protagonistes."
+    },
     "text": {
-      "es": "Club de Chicas Programadoras y talleres de ciencia para estudiantes de colegio.",
-      "en": "Club de Chicas Programadoras and science workshops for high school students.",
-      "fr": "Club de Chicas Programadoras et ateliers scientifiques pour les lycéens."
+      "es": "El Club de Chicas Programadoras es nuestra iniciativa en Sucre, creando espacios de acercamiento al mundo de la programación.",
+      "en": "The Club de Chicas Programadoras is our initiative in Sucre, opening doors to the world of programming.",
+      "fr": "Le Club de Chicas Programadoras est notre initiative à Sucre : il ouvre des espaces pour découvrir le monde de la programmation."
     },
     "x": 36.1,
     "y": 70.78,
@@ -87,10 +106,15 @@
   {
     "name": "Tarija",
     "students": null,
+    "lead": {
+      "es": "Explorar la ciencia, descubrir la tecnología.",
+      "en": "Explore science, discover technology.",
+      "fr": "Explorer la science, découvrir la technologie."
+    },
     "text": {
-      "es": "Club de Chicas Programadoras y talleres de ciencia, con el apoyo del Centro Boliviano Americano.",
-      "en": "Club de Chicas Programadoras and science workshops, with support from the Centro Boliviano Americano.",
-      "fr": "Club de Chicas Programadoras et ateliers scientifiques, avec le soutien du Centro Boliviano Americano."
+      "es": "Dos iniciativas forman parte de nuestra presencia en Tarija: Ciencia en Ciudadela y Club de Chicas Programadoras.",
+      "en": "Two initiatives make up our presence in Tarija: Ciencia en Ciudadela and Club de Chicas Programadoras.",
+      "fr": "Deux initiatives forment notre présence à Tarija : Ciencia en Ciudadela et Club de Chicas Programadoras."
     },
     "x": 40.45,
     "y": 89.66,

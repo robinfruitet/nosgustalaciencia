@@ -43,11 +43,13 @@ const pillars = [
   <ul class="pillars">
     {pillars.map((p, i) => (
       <li data-reveal style={`--i:${i}`}>
+        <div class="pillar-text">
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </div>
         {p.mascot
-          ? <span class="badge badge--mascot" style={`background:${p.bg}`}><Mascot variant={p.mascot as 'bio'} size={104} /></span>
+          ? <span class="badge badge--mascot" style={`--bg:${p.bg}`}><Mascot variant={p.mascot as 'bio'} size={176} /></span>
           : <span class="badge" style={`background:${p.bg};color:${p.fg}`}><Icon name={p.icon} size={44} /></span>}
-        <h3>{p.title}</h3>
-        <p>{p.text}</p>
       </li>
     ))}
   </ul>

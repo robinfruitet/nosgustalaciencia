@@ -29,7 +29,7 @@ import { Picture } from 'astro:assets';
 const cityPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/cities/*.jpg', { eager: true });
 import cities from '../data/cities.json';
 import shape from '../data/bolivia-shape.json';
-type City = { name: string; students: number | null; text: Tr; photo: string | null; photoAlt?: Tr; photoCredit?: string; x: number; y: number; label: string; color: string; soft: string; landmark: string };
+type City = { name: string; students: number | null; lead?: Tr; text: Tr; photo: string | null; photoAlt?: Tr; photoCredit?: string; x: number; y: number; label: string; color: string; soft: string; landmark: string };
 const list = cities as City[];
 const fmt = (n: number) => fmtNumber(n, lang);
 const start = list.findIndex((c) => c.name === 'Santa Cruz');
@@ -95,6 +95,7 @@ const LANDMARKS: Record<string, string> = {
           <div>
             <p class="city-name">{c.name}</p>
             {c.students !== null && <p class="city-n"><strong>{fmt(c.students)}</strong> {t.students}</p>}
+            {c.lead && <p class="city-lead">{tr(c.lead, lang)}</p>}
             <p>{tr(c.text, lang)}</p>
           </div>
         </div>
