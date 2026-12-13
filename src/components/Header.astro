@@ -65,7 +65,7 @@ const links = [
     </button>
     <div id="menu" class="menu" data-menu>
       <ul class="links">
-        {links.map((l, i) => <li><a href={l.href} aria-current={i === 0 ? 'page' : undefined}>{l.label}</a></li>)}
+        {links.map((l, i) => <li><a href={l.href} data-spy aria-current={i === 0 ? 'location' : undefined}>{l.label}</a></li>)}
       </ul>
       <div class="menu-extra">
         <a class="btn btn--mint" href="#apoyar">{t.support} <Icon name="arrow" size={16} /></a>
@@ -96,6 +96,28 @@ const links = [
       if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
     });
   }
+
+  // Menú que sigue el scroll: el trazo marca la sección en la que estamos
+  const spyLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')];
+  const spied = spyLinks
+    .map((a) => ({ a, el: document.getElementById(a.hash.slice(1)) }))
+    .filter((x): x is { a: HTMLAnchorElement; el: HTMLElement } => !!x.el);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = innerHeight * 0.35;
+    let current = spied[0];
+    for (const s of spied) if (s.el.getBoundingClientRect().top <= line) current = s;
+    for (const s of spied) {
+      if (s === current) s.a.setAttribute('aria-current', 'location');
+      else s.a.removeAttribute('aria-current');
+    }
+  };
+  if (spied.length) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
 </script>
 
 <style>
@@ -106,9 +128,9 @@ const links = [
   .brand-name { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; }
   .brand-tag { font-size: .66rem; letter-spacing: .1em; margin-top: 4px; color: var(--muted); }
   .links { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
-  .links a { display: inline-block; padding: 10px 4px; color: var(--navy); text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; }
+  .links a { display: inline-block; padding: 10px 4px; color: var(--navy); text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; transition: color .25s, border-color .25s; }
   .links a:hover { color: var(--teal); border-bottom-color: var(--mint); }
-  .links a[aria-current='page'] { color: var(--teal); border-bottom-color: var(--teal); }
+  .links a[aria-current] { color: var(--teal); border-bottom-color: var(--teal); }
   .burger { display: none; width: 48px; height: 48px; border-radius: 999px; border: 0; background: var(--navy); color: var(--cream); align-items: center; justify-content: center; cursor: pointer; }
   .burger :global(.i-close), .burger[aria-expanded='true'] :global(.i-open) { display: none; }
   .burger[aria-expanded='true'] :global(.i-close) { display: block; }
@@ -125,7 +147,7 @@ const links = [
     .menu.is-open { display: block; }
     .links { flex-direction: column; gap: 0; }
     .links a { display: block; padding: 12px 4px; font-size: 1.1rem; border-bottom: 1px solid #eee5d3; }
-    .links a[aria-current='page'] { border-bottom-color: #eee5d3; }
+    .links a[aria-current] { border-bottom-color: #eee5d3; color: var(--teal); }
     .menu-extra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
     .right { margin-left: auto; }
   }

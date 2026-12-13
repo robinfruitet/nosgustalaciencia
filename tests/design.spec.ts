@@ -54,3 +54,15 @@ test('un clic en una ciudad sincroniza el scroll: al seguir bajando no salta a o
   // el escenario sigue fijado bajo la cabecera
   expect(Math.round(await page.locator('[data-map]').evaluate((el) => el.getBoundingClientRect().top))).toBe(96);
 });
+
+test('el menú sigue la sección visible al hacer scroll (escritorio)', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'en móvil el menú está plegado');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.links a[href="#inicio"]')).toHaveAttribute('aria-current', 'location');
+  await page.evaluate(() => { const el = document.getElementById('impacto')!; window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); });
+  await expect(page.locator('.links a[href="#impacto"]')).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('.links a[aria-current]')).toHaveCount(1);
+  await page.evaluate(() => { const el = document.getElementById('proyectos')!; window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); });
+  await expect(page.locator('.links a[href="#proyectos"]')).toHaveAttribute('aria-current', 'location');
+});
