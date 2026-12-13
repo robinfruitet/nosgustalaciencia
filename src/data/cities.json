@@ -9,7 +9,10 @@
     },
     "x": 12.32,
     "y": 51.51,
-    "label": "top"
+    "label": "top",
+    "color": "#0E6670",
+    "soft": "#DDF0F1",
+    "landmark": "mountain"
   },
   {
     "name": "Cochabamba",
@@ -21,7 +24,10 @@
     },
     "x": 28.68,
     "y": 58.26,
-    "label": "bottom"
+    "label": "bottom",
+    "color": "#237A4B",
+    "soft": "#E0F4E8",
+    "landmark": "cristo"
   },
   {
     "name": "Santa Cruz",
@@ -33,7 +39,10 @@
     },
     "x": 53.22,
     "y": 61.22,
-    "label": "right"
+    "label": "right",
+    "color": "#946500",
+    "soft": "#FCF0D2",
+    "landmark": "palm"
   },
   {
     "name": "Sucre",
@@ -45,7 +54,10 @@
     },
     "x": 36.1,
     "y": 70.78,
-    "label": "bottom"
+    "label": "bottom",
+    "color": "#4B3C99",
+    "soft": "#ECE8FA",
+    "landmark": "tower"
   },
   {
     "name": "Tarija",
@@ -57,6 +69,9 @@
     },
     "x": 40.45,
     "y": 89.66,
-    "label": "bottom"
+    "label": "bottom",
+    "color": "#B4472A",
+    "soft": "#FBE7DF",
+    "landmark": "grapes"
   }
 ]
