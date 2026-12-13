@@ -42,7 +42,6 @@ import Photo from './Photo.astro';
   <div class="text" data-reveal="right">
     <p class="eyebrow">{t.eyebrow}</p>
     <h2 id="mentores-t" class="section-title" set:html={t.title} />
-    <span class="underline-bar" aria-hidden="true"></span>
     <p class="lead">{t.lead}</p>
   </div>
   </div>
@@ -52,16 +51,16 @@ import Photo from './Photo.astro';
   .visual { flex: 1 1 520px; min-width: 0; position: relative; }
   .b1 { position: absolute; left: -18px; bottom: -22px; width: 180px; height: 140px; border-radius: 55% 45% 60% 40%; background: var(--amber); opacity: .55; }
   .b2 { position: absolute; right: -16px; top: -20px; width: 130px; height: 130px; border-radius: 45% 55% 40% 60%; background: var(--mint); opacity: .8; }
-  .visual :global(.team) { position: relative; width: 100%; height: auto; border-radius: 48px 140px 64px 160px / 48px 100px 64px 120px; box-shadow: 0 0 0 10px var(--cream); }
+  .visual :global(.team) { position: relative; width: 100%; height: auto; border-radius: 32px 140px 64px 160px / 48px 100px 64px 120px; box-shadow: 0 0 0 10px var(--cream); }
   .text { flex: 1 1 340px; min-width: 0; }
   .lead { margin-top: 22px; font-weight: 500; color: var(--navy); }
   .text > p:not(.eyebrow) + p { margin-top: 12px; }
   .text strong { color: var(--teal); }
-  .join { margin-top: 26px; background: var(--white); border-radius: 24px; padding: 22px 24px; border-left: 6px solid var(--green); }
+  .join { margin-top: 26px; background: var(--white); border-radius: 22px; padding: 22px 24px; border-left: 6px solid var(--green); }
   .join-title { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
   .join p + p { margin-top: 6px; }
   .join .btn { margin-top: 16px; }
-  .inset { position: absolute; right: -14px; bottom: -36px; width: clamp(120px, 30%, 210px); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 8px var(--cream), 0 18px 40px rgba(15, 44, 58, .25); }
+  .inset { position: absolute; right: -14px; bottom: -36px; width: clamp(120px, 30%, 210px); aspect-ratio: 4 / 5; border-radius: 32px; overflow: hidden; box-shadow: 0 0 0 8px var(--cream), 0 18px 40px rgba(15, 44, 58, .25); }
   .inset :global(picture), .inset :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (prefers-reduced-motion: no-preference) { .inset { animation: inset-float 6s ease-in-out infinite; } }
   @keyframes inset-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }

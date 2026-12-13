@@ -68,7 +68,8 @@ test('las animaciones al hacer scroll terminan mostrando todo el contenido', asy
     await page.evaluate((v) => window.scrollTo(0, v), y);
     await page.waitForTimeout(60);
   }
-  await expect(page.locator('[data-reveal]:not(.is-visible)')).toHaveCount(0);
+  // Los adornos ocultos en móvil (display:none) no cuentan
+  await expect(page.locator('[data-reveal]:not(.is-visible) >> visible=true')).toHaveCount(0);
   await expect(page.locator('[data-count="3300"]')).toHaveText('3.300+', { timeout: 4000 });
 });
 

@@ -3,15 +3,18 @@ import { getLang, tr, type Tr } from '../i18n';
 const lang = getLang(Astro);
 const t = ({
   "es": {
-    "title": "Las fundadoras",
+    "eyebrow": "Quiénes somos",
+    "title": "Las <span class=\"hl hl--mint\">fundadoras</span>",
     "portrait": "Retrato de"
   },
   "en": {
-    "title": "The founders",
+    "eyebrow": "Who we are",
+    "title": "The <span class=\"hl hl--mint\">founders</span>",
     "portrait": "Portrait of"
   },
   "fr": {
-    "title": "Les fondatrices",
+    "eyebrow": "Qui sommes-nous",
+    "title": "Les <span class=\"hl hl--mint\">fondatrices</span>",
     "portrait": "Portrait de"
   }
 })[lang];
@@ -25,7 +28,8 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <section id="nosotras" class="founders" aria-labelledby="fundadoras-t">
   <Wave variant={2} fill="var(--cream)" />
   <div class="container inner">
-    <h2 id="fundadoras-t" class="section-title" data-reveal>{t.title}</h2>
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 id="fundadoras-t" class="section-title" data-reveal set:html={t.title} />
     <ul class="cards">
       {list.map((f, i) => (
         <li data-reveal style={`--i:${i}`}>
@@ -51,7 +55,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
   .inner { padding-top: 32px; padding-bottom: 88px; }
   .sub { margin-top: 12px; max-width: 680px; }
   .cards { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .card { height: 100%; background: var(--white); border-radius: 28px; padding: 28px; display: flex; gap: 24px; align-items: flex-start; }
+  .card { height: 100%; background: var(--white); border-radius: 32px; padding: 28px; display: flex; gap: 24px; align-items: flex-start; }
   .avatar { flex: none; width: 140px; height: 140px; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 2.6rem; color: var(--navy); }
   .a0 { background: #cdefd9; }
   .a1 { background: #bfe6ea; }

@@ -4,6 +4,7 @@ import LangSwitch from './LangSwitch.astro';
 const lang = getLang(Astro);
 const t = ({
   "es": {
+    "eyebrow": "Apóyanos",
     "title": "Súmate a llevar la ciencia <span class=\"hl hl--mint\">más lejos</span>.",
     "lead": "Tu apoyo nos permite llegar a más jóvenes en <span class=\"bo\">Bolivia</span> con talleres gratuitos, experiencias de laboratorio y actividades de ciencia y tecnología.",
     "together": "Juntos podemos abrir nuevas oportunidades para que descubran, experimenten y se conviertan en protagonistas de la ciencia.",
@@ -14,6 +15,7 @@ const t = ({
     "country": "Bolivia"
   },
   "en": {
+    "eyebrow": "Support us",
     "title": "Help us take science <span class=\"hl hl--mint\">further</span>.",
     "lead": "Your support helps us reach more young people in <span class=\"bo\">Bolivia</span> with free workshops, lab experiences and science and technology activities.",
     "together": "Together we can open up new opportunities for them to discover, experiment and become the protagonists of science.",
@@ -24,6 +26,7 @@ const t = ({
     "country": "Bolivia"
   },
   "fr": {
+    "eyebrow": "Soutenez-nous",
     "title": "Aidez-nous à porter la science <span class=\"hl hl--mint\">plus loin</span>.",
     "lead": "Votre soutien nous permet de toucher davantage de jeunes en <span class=\"bo\">Bolivie</span> avec des ateliers gratuits, des expériences en laboratoire et des activités de science et de technologie.",
     "together": "Ensemble, nous pouvons leur ouvrir de nouvelles opportunités pour découvrir, expérimenter et devenir les acteurs de la science.",
@@ -44,6 +47,7 @@ const year = new Date().getFullYear();
   <Wave variant={3} fill="var(--cream)" />
   <section id="apoyar" class="container support" aria-labelledby="apoyar-t">
     <div class="text" data-reveal>
+      <p class="eyebrow eyebrow--dark">{t.eyebrow}</p>
       <h2 id="apoyar-t" class="section-title" set:html={t.title} />
       <p class="lead" set:html={t.lead} />
       <p class="lead strong">{t.together}</p>

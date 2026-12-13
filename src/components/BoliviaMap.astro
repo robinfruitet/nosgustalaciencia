@@ -29,7 +29,7 @@ import { Picture } from 'astro:assets';
 const cityPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/cities/*.jpg', { eager: true });
 import cities from '../data/cities.json';
 import shape from '../data/bolivia-shape.json';
-type City = { name: string; students: number | null; lead?: Tr; text: Tr; photo: string | null; photoAlt?: Tr; photoCredit?: string; x: number; y: number; label: string; color: string; soft: string; landmark: string };
+type City = { name: string; students: number | null; lead?: Tr; text: Tr; photo: string; photoAlt: Tr; x: number; y: number; label: string; color: string; soft: string; landmark: string };
 const list = cities as City[];
 const fmt = (n: number) => fmtNumber(n, lang);
 const start = list.findIndex((c) => c.name === 'Santa Cruz');
@@ -37,25 +37,11 @@ const start = list.findIndex((c) => c.name === 'Santa Cruz');
 const order = ['La Paz', 'Cochabamba', 'Santa Cruz', 'Sucre', 'Tarija'].map((n) => list.find((c) => c.name === n)!);
 const pt = (c: City) => `${(c.x / 100 * shape.w).toFixed(1)} ${(c.y / 100 * shape.h).toFixed(1)}`;
 const route = 'M' + order.map(pt).join(' L');
-// Íconos de cada ciudad (decorativos)
-const LANDMARKS: Record<string, string> = {
-  mountain: '<path d="M4 42 18 18l6 8 8-16 14 32Z" fill="currentColor"/><path d="m18 18-4 7 4-2 3 3Zm14-8-4 8 4-2 3 3Z" fill="#fff"/>',
-  cristo: '<path d="M8 44c8-8 24-8 32 0Z" fill="currentColor" opacity=".45"/><path d="M22 10h4v28h-4ZM12 16h24v4H12Z" fill="currentColor"/><circle cx="24" cy="7" r="3.5" fill="currentColor"/>',
-  palm: '<path d="M22 46c2-9 3-18 1-27h5c2 9 1 18-1 27Z" fill="currentColor" opacity=".7"/><g fill="currentColor"><path d="M25 18C19 9 9 8 3 13c8 0 15 2 22 5Z"/><path d="M25 18c6-9 16-10 22-5-8 0-15 2-22 5Z"/><path d="M25 18C17 15 9 20 6 27c6-5 12-7 19-9Z"/><path d="M25 18c8-3 16 2 19 9-6-5-12-7-19-9Z"/><path d="M25 18c-2-7 1-13 7-15-3 5-5 10-7 15Z"/></g>',
-  tower: '<path d="M18 44V20l6-10 6 10v24Z" fill="currentColor"/><path d="M10 44V28h8v16Zm20 0V28h8v16Z" fill="currentColor" opacity=".55"/><path d="M22 24h4v6h-4Z" fill="#fff"/>',
-  grapes: '<path d="M24 12c0-4 3-7 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M26 10c6-3 11 0 12 4-5 1-9 0-12-4Z" fill="currentColor" opacity=".6"/><g fill="currentColor"><circle cx="17" cy="18" r="5"/><circle cx="27" cy="18" r="5"/><circle cx="22" cy="26" r="5"/><circle cx="32" cy="26" r="5" opacity=".8"/><circle cx="12" cy="26" r="5" opacity=".8"/><circle cx="17" cy="34" r="5"/><circle cx="27" cy="34" r="5"/><circle cx="22" cy="42" r="4.5"/></g>',
-};
 ---
 <div class="map-track" data-map-track>
 <div class="map-wrap" id="mapa" data-map data-start={start}>
-  <div class="bg-photos">
-    {list.map((c, i) => (
-      <div class:list={['bg-photo', { 'is-on': i === start }]} data-bg={i} style={`--c:${c.color}`}>
-        {c.photo && <Picture src={cityPhotos[`../assets/cities/${c.photo}`].default} alt="" formats={['avif', 'webp']} fallbackFormat="jpg"
-          widths={[640, 960, 1200]} sizes="(max-width: 760px) 100vw, 1200px" loading="lazy" decoding="async" />}
-        {c.photoCredit && <span class="bg-credit">{t.credit} {c.photoCredit}</span>}
-      </div>
-    ))}
+  <div class="bg-scenes" aria-hidden="true">
+    {list.map((c, i) => <div class:list={['bg-scene', { 'is-on': i === start }]} data-bg={i} style={`--c:${c.color}`}></div>)}
   </div>
   <div class="map">
     <div class="zoom" data-zoom-layer>
@@ -84,14 +70,10 @@ const LANDMARKS: Record<string, string> = {
     <div id="map-card" class="card" aria-live="polite">
       {list.map((c, i) => (
         <div class="city" data-card={i} hidden={i !== start} style={`--c:${c.color};--soft:${c.soft}`}>
-          {c.photo && (
-            <figure class="city-photo">
-              <Picture src={cityPhotos[`../assets/cities/${c.photo}`].default} alt={tr(c.photoAlt!, lang)} formats={['avif', 'webp']} fallbackFormat="jpg"
-                widths={[480, 720, 960]} sizes="(max-width: 700px) 92vw, 560px" loading="lazy" decoding="async" />
-              {c.photoCredit && <figcaption>{t.credit} {c.photoCredit}</figcaption>}
-            </figure>
-          )}
-          <span class="landmark" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" set:html={LANDMARKS[c.landmark]} /></span>
+          <figure class="postcard">
+            <Picture src={cityPhotos[`../assets/cities/${c.photo}`].default} alt={tr(c.photoAlt, lang)} formats={['avif', 'webp']} fallbackFormat="jpg"
+              widths={[400, 800, 1200]} sizes="(max-width: 760px) 90vw, 420px" loading="lazy" decoding="async" />
+          </figure>
           <div>
             <p class="city-name">{c.name}</p>
             {c.students !== null && <p class="city-n"><strong>{fmt(c.students)}</strong> {t.students}</p>}
@@ -173,6 +155,7 @@ const LANDMARKS: Record<string, string> = {
   .pin-label { position: absolute; pointer-events: none; white-space: nowrap; font-size: .8rem; font-weight: 600; color: var(--navy); background: rgba(255, 255, 255, .85); padding: 1px 8px; border-radius: 999px; }
   .l-bottom { top: 100%; left: 50%; transform: translateX(-50%); margin-top: -6px; }
   .l-top { bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: -6px; }
+  .l-topright { bottom: 100%; left: 30%; margin-bottom: -6px; }
   .l-left { right: 100%; top: 50%; transform: translateY(-50%); margin-right: -6px; }
   .l-right { left: 100%; top: 50%; transform: translateY(-50%); margin-left: -6px; }
   .pin:hover .dot { transform: scale(1.25); }
@@ -182,18 +165,13 @@ const LANDMARKS: Record<string, string> = {
   .map-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
   .map-hint { margin-top: 8px; color: var(--muted); }
   .hint-scroll { display: none; }
-  .bg-photos { display: none; }
   .card { margin-top: 20px; min-height: 170px; }
-  .city { display: flex; gap: 18px; align-items: flex-start; background: var(--soft); border-radius: 24px; padding: 22px 24px; border-left: 8px solid var(--c); }
+  .city { display: flex; gap: 18px; align-items: flex-start; background: var(--soft); border-radius: 22px; padding: 22px 24px; border-left: 8px solid var(--c); }
   .city { flex-wrap: wrap; }
   .city[hidden] { display: none; }
   .city > div { flex: 1 1 0; min-width: 0; }
-  .city-photo { position: relative; flex: 1 1 100%; margin: -8px -10px 4px -14px; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; }
-  .city-photo :global(picture), .city-photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .city-photo figcaption { position: absolute; right: 8px; bottom: 8px; font-size: .72rem; color: var(--white); background: rgba(15, 44, 58, .75); padding: 2px 8px; border-radius: 999px; }
-  @media (prefers-reduced-motion: no-preference) { .city:not([hidden]) .city-photo :global(img) { animation: city-zoom 8s ease-out both; } }
   @keyframes city-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
-  .landmark { flex: none; width: 64px; height: 64px; border-radius: 20px; background: var(--white); color: var(--c); display: flex; align-items: center; justify-content: center; }
+  .landmark { flex: none; width: 64px; height: 64px; border-radius: 22px; background: var(--white); color: var(--c); display: flex; align-items: center; justify-content: center; }
   .city-name { font-weight: 800; font-size: 1.6rem; color: var(--c); }
   .city-n { margin-top: 4px; font-size: 1.1rem; }
   .city-n strong { color: var(--c); font-size: 1.8rem; }

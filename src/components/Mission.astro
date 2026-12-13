@@ -65,7 +65,6 @@ const steps = [
       <div class="text" data-reveal="left">
         <p class="eyebrow">{t.eyebrow}</p>
         <h2 id="mision-t" class="section-title" set:html={t.title} />
-        <span class="underline-bar" aria-hidden="true"></span>
         <p class="lead">{t.lead}</p>
       </div>
       <div class="visual" data-reveal="zoom">
@@ -99,7 +98,7 @@ const steps = [
   .text .quote { margin-top: 14px; max-width: 520px; font-weight: 600; color: var(--green-ink); }
   .text .btn { margin-top: 28px; }
   .visual { flex: 1 1 380px; min-width: 0; position: relative; max-width: 540px; margin: 0 auto; }
-  .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 28px; background: var(--navy); box-shadow: 0 0 0 8px var(--white); }
+  .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 32px; background: var(--navy); box-shadow: 0 0 0 8px var(--white); }
   .play { all: unset; position: absolute; inset: 0; cursor: pointer; display: block; }
   .play:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
   .play :global(picture), .play :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }

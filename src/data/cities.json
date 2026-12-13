@@ -14,7 +14,7 @@
     },
     "x": 12.32,
     "y": 51.51,
-    "label": "top",
+    "label": "bottom",
     "color": "#0E6670",
     "soft": "#DDF0F1",
     "landmark": "mountain",
@@ -40,7 +40,7 @@
     },
     "x": 28.68,
     "y": 58.26,
-    "label": "bottom",
+    "label": "topright",
     "color": "#237A4B",
     "soft": "#E0F4E8",
     "landmark": "cristo",
@@ -72,9 +72,9 @@
     "landmark": "palm",
     "photo": "santa-cruz.jpg",
     "photoAlt": {
-      "es": "La Catedral de Santa Cruz entre tajibos en flor y una palmera",
-      "en": "Santa Cruz Cathedral among blooming tajibo trees and a palm",
-      "fr": "La cathédrale de Santa Cruz entre des tajibos en fleur et un palmier"
+      "es": "La Catedral de Santa Cruz y sus palmeras",
+      "en": "Santa Cruz Cathedral and its palm trees",
+      "fr": "La cathédrale de Santa Cruz et ses palmiers"
     }
   },
   {
@@ -92,9 +92,9 @@
     },
     "x": 36.1,
     "y": 70.78,
-    "label": "bottom",
-    "color": "#4B3C99",
-    "soft": "#ECE8FA",
+    "label": "right",
+    "color": "#2E5E86",
+    "soft": "#E1ECF5",
     "landmark": "tower",
     "photo": "sucre.jpg",
     "photoAlt": {

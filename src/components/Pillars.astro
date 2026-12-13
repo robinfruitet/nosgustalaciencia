@@ -5,7 +5,8 @@ import { getLang } from '../i18n';
 const lang = getLang(Astro);
 const t = ({
   "es": {
-    "title": "Nuestras áreas",
+    "eyebrow": "Lo que hacemos",
+    "title": "Nuestras <span class=\"hl hl--mint\">áreas</span>",
     "bio": "Biología",
     "bioT": "Del laboratorio a la experiencia: descubrimos todo lo que podemos ver a través del microscopio.",
     "rob": "Robótica",
@@ -14,7 +15,8 @@ const t = ({
     "codeT": "Transformar ideas en proyectos digitales que ayuden a resolver problemáticas de nuestra comunidad."
   },
   "en": {
-    "title": "Our areas",
+    "eyebrow": "What we do",
+    "title": "Our <span class=\"hl hl--mint\">areas</span>",
     "bio": "Biology",
     "bioT": "From the lab to hands-on experience: we discover everything we can see through a microscope.",
     "rob": "Robotics",
@@ -23,7 +25,8 @@ const t = ({
     "codeT": "Turning ideas into digital projects that help solve problems in our community."
   },
   "fr": {
-    "title": "Nos domaines",
+    "eyebrow": "Ce que nous faisons",
+    "title": "Nos <span class=\"hl hl--mint\">domaines</span>",
     "bio": "Biologie",
     "bioT": "Du laboratoire à l'expérience : nous découvrons tout ce que l'on peut voir au microscope.",
     "rob": "Robotique",
@@ -35,11 +38,12 @@ const t = ({
 const pillars = [
   { mascot: 'bio', icon: 'flask', title: t.bio, text: t.bioT, bg: '#CDEFD9', fg: '#0F5D4A' },
   { mascot: 'robot', icon: 'robot', title: t.rob, text: t.robT, bg: '#BFE6EA', fg: '#0E5F68' },
-  { mascot: 'code', icon: 'code', title: t.code, text: t.codeT, bg: '#D9D3F3', fg: '#4B3C99' },
+  { mascot: 'code', icon: 'code', title: t.code, text: t.codeT, bg: '#F8DFA6', fg: '#6B4500' },
 ];
 ---
 <section aria-labelledby="pilares-t" class="container pillars-wrap">
-  <h2 id="pilares-t" class="section-title">{t.title}</h2>
+  <p class="eyebrow">{t.eyebrow}</p>
+  <h2 id="pilares-t" class="section-title" set:html={t.title} />
   <ul class="pillars">
     {pillars.map((p, i) => (
       <li data-reveal style={`--i:${i}`}>

@@ -4,15 +4,15 @@ const lang = getLang(Astro);
 const t = ({
   "es": {
     "eyebrow": "Nuestros proyectos",
-    "title": "<span class=\"hl\">Cinco proyectos</span>, diferentes formas de descubrir la ciencia."
+    "title": "<span class=\"hl hl--mint\">Cinco proyectos</span>, diferentes formas de descubrir la ciencia."
   },
   "en": {
     "eyebrow": "Our projects",
-    "title": "<span class=\"hl\">Five projects</span>, different ways to discover science."
+    "title": "<span class=\"hl hl--mint\">Five projects</span>, different ways to discover science."
   },
   "fr": {
     "eyebrow": "Nos projets",
-    "title": "<span class=\"hl\">Cinq projets</span>, différentes façons de découvrir la science."
+    "title": "<span class=\"hl hl--mint\">Cinq projets</span>, différentes façons de découvrir la science."
   }
 })[lang];
 import Photo from './Photo.astro';
@@ -20,7 +20,7 @@ import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
 import projects from '../data/projects.json';
 const palette: Record<string, { bg: string; soft: string; fg: string }> = {
-  violet: { bg: '#D9D3F3', soft: '#EEEAFB', fg: '#4B3C99' },
+  navy: { bg: '#D6E4EC', soft: '#E6EFF4', fg: '#0F2C3A' },
   green: { bg: '#CDEFD9', soft: '#E3F6EA', fg: '#1E5A44' },
   teal: { bg: '#BFE6EA', soft: '#E0F3F5', fg: '#0E4F57' },
   amber: { bg: '#F8DFA6', soft: '#FCF0D2', fg: '#6B4500' },
@@ -65,14 +65,14 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
   .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .scene { flex: none; }
   @media (max-width: 640px) { .head { flex-direction: column-reverse; align-items: flex-start; } .scene :global(svg) { width: 140px; height: 140px; } }
-  .free { margin-top: 16px; display: inline-block; background: #e3f6ea; border-radius: 18px; padding: 12px 18px; max-width: 860px; }
+  .free { margin-top: 16px; display: inline-block; background: #e3f6ea; border-radius: 14px; padding: 12px 18px; max-width: 860px; }
   .free strong { color: #0f5d4a; }
   .intro { margin-top: 12px; max-width: 780px; }
   .grid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
   .grid > li { grid-column: span 2; }
   .grid > li:nth-child(n+4) { grid-column: span 3; }
   .grid > li:nth-child(n+4) .cover { aspect-ratio: 16 / 8; }
-  article { height: 100%; background: var(--white); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+  article { height: 100%; background: var(--white); border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; }
   .cover { aspect-ratio: 16 / 10; display: grid; overflow: hidden; }
   .cover :global(picture) { display: block; min-width: 0; min-height: 0; height: 100%; }
   .cover :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
