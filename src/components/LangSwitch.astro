@@ -1,0 +1,24 @@
+---
+// Selector de idioma ES / EN / FR (enlaces a la misma página en cada idioma).
+import { getLang, homePath, LOCALES, LANG_NAMES } from '../i18n';
+interface Props { class?: string; dark?: boolean }
+const { class: cls, dark = false } = Astro.props;
+const lang = getLang(Astro);
+const label = { es: 'Idioma', en: 'Language', fr: 'Langue' }[lang];
+---
+<ul class:list={['lang-switch', cls, { dark }]} aria-label={label}>
+  {LOCALES.map((l) => (
+    <li>
+      <a href={homePath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_NAMES[l]}>{l.toUpperCase()}</a>
+    </li>
+  ))}
+</ul>
+<style>
+  .lang-switch { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; font-size: .9rem; }
+  a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0 6px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  a:hover { color: var(--teal); background: rgba(14, 102, 112, .08); }
+  a[aria-current] { color: var(--navy); font-weight: 800; text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .dark a { color: #b9ccc6; }
+  .dark a:hover { color: var(--white); background: rgba(255, 255, 255, .08); }
+  .dark a[aria-current] { color: var(--white); }
+</style>

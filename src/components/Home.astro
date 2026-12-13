@@ -1,0 +1,28 @@
+---
+// Página de inicio, la misma en los tres idiomas (el idioma sale de la URL: /, /en/, /fr/).
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Pillars from './Pillars.astro';
+import Mission from './Mission.astro';
+import Founders from './Founders.astro';
+import Impact from './Impact.astro';
+import Projects from './Projects.astro';
+import Mentors from './Mentors.astro';
+import News from './News.astro';
+import Partners from './Partners.astro';
+import Support from './Support.astro';
+---
+<Base>
+  <Header slot="header" />
+  <Hero />
+  <Pillars />
+  <Founders />
+  <Mission />
+  <Projects />
+  <Mentors />
+  <Impact />
+  <News />
+  <Partners />
+  <Support slot="footer" />
+</Base>

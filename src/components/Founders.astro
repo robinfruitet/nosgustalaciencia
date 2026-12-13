@@ -1,28 +1,44 @@
 ---
+import { getLang, tr, type Tr } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "title": "Las fundadoras",
+    "portrait": "Retrato de"
+  },
+  "en": {
+    "title": "The founders",
+    "portrait": "Portrait of"
+  },
+  "fr": {
+    "title": "Les fondatrices",
+    "portrait": "Portrait de"
+  }
+})[lang];
 import Wave from './Wave.astro';
 import Photo from './Photo.astro';
 import founders from '../data/founders.json';
-type F = { name: string; role: string; title: string; bio: string; photo: string | null };
+type F = { name: string; role: Tr; title: Tr; bio: Tr; photo: string | null };
 const list = founders as F[];
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
 <section id="nosotras" class="founders" aria-labelledby="fundadoras-t">
   <Wave variant={2} fill="var(--cream)" />
   <div class="container inner">
-    <h2 id="fundadoras-t" class="section-title" data-reveal>Las fundadoras</h2>
+    <h2 id="fundadoras-t" class="section-title" data-reveal>{t.title}</h2>
     <ul class="cards">
       {list.map((f, i) => (
         <li data-reveal style={`--i:${i}`}>
           <article class="card lift">
             <div class:list={['avatar', `a${i}`]}>
               {f.photo
-                ? <Photo src={f.photo} alt={`Retrato de ${f.name}`} sizes="160px" widths={[160, 320, 480]} />
+                ? <Photo src={f.photo} alt={`${t.portrait} ${f.name}`} sizes="160px" widths={[160, 320, 480]} />
                 : <span aria-hidden="true">{initials(f.name)}</span>}
             </div>
             <div class="body">
               <h3>{f.name}</h3>
-              <p class="title">{f.role}</p>
-              <p>{f.bio}</p>
+              <p class="title">{tr(f.role, lang)}</p>
+              <p>{tr(f.bio, lang)}</p>
             </div>
           </article>
         </li>

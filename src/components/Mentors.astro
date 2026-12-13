@@ -1,4 +1,26 @@
 ---
+import { getLang } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "alt": "Ilustración del equipo de mentores de Nos gusta la Ciencia con la polera del programa, en una terraza de la ciudad",
+    "eyebrow": "Nuestros mentores · El valor de compartir",
+    "title": "El conocimiento crece cuando <span class=\"hl hl--mint\">se comparte</span>.",
+    "lead": "Detrás de cada experiencia hay personas dispuestas a compartir lo que saben: estudiantes, científicos y profesionales que ponen su conocimiento y su experiencia al servicio de quienes están descubriendo su camino."
+  },
+  "en": {
+    "alt": "Illustration of the Nos gusta la Ciencia mentor team wearing the program T-shirt on a city terrace",
+    "eyebrow": "Our mentors · The value of sharing",
+    "title": "Knowledge grows when <span class=\"hl hl--mint\">it is shared</span>.",
+    "lead": "Behind every experience are people willing to share what they know: students, scientists and professionals who put their knowledge and experience at the service of those who are discovering their path."
+  },
+  "fr": {
+    "alt": "Illustration de l'équipe de mentors de Nos gusta la Ciencia avec le t-shirt du programme, sur une terrasse en ville",
+    "eyebrow": "Nos mentors · La valeur du partage",
+    "title": "Le savoir grandit quand <span class=\"hl hl--mint\">on le partage</span>.",
+    "lead": "Derrière chaque expérience, il y a des personnes prêtes à partager ce qu'elles savent : des étudiants, des scientifiques et des professionnels qui mettent leurs connaissances et leur expérience au service de celles et ceux qui découvrent leur chemin."
+  }
+})[lang];
 import { Picture } from 'astro:assets';
 import team from '../assets/team.webp';
 import Wave from './Wave.astro';
@@ -10,13 +32,13 @@ import Wave from './Wave.astro';
     <div class="b1 morph" aria-hidden="true"></div>
     <div class="b2 morph" aria-hidden="true"></div>
     <Picture src={team} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 1024]} sizes="(max-width: 960px) 92vw, 620px"
-      alt="Ilustración del equipo de mentores de Nos gusta la Ciencia con la polera del programa, en una terraza de la ciudad" class="team" />
+      alt={t.alt} class="team" />
   </div>
   <div class="text" data-reveal="right">
-    <p class="eyebrow">Nuestros mentores · El valor de compartir</p>
-    <h2 id="mentores-t" class="section-title">El conocimiento crece cuando <span class="hl hl--mint">se comparte</span>.</h2>
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2 id="mentores-t" class="section-title" set:html={t.title} />
     <span class="underline-bar" aria-hidden="true"></span>
-    <p class="lead">Detrás de cada experiencia hay personas dispuestas a compartir lo que saben: estudiantes, científicos y profesionales que ponen su conocimiento y su experiencia al servicio de quienes están descubriendo su camino.</p>
+    <p class="lead">{t.lead}</p>
   </div>
   </div>
 </section>

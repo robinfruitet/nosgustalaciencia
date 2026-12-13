@@ -1,4 +1,29 @@
 ---
+import { getLang, SITE } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "sub": "Una aventura científica",
+    "intro": "Desde <span class=\"hl\">2019</span>, acercamos la ciencia y la tecnología a jóvenes de <span class=\"bo\">Bolivia</span> mediante <strong class=\"hl hl--mint\">talleres gratuitos</strong> y experiencias prácticas.",
+    "cta1": "Conócenos",
+    "cta2": "Descubre nuestros proyectos",
+    "alt": "Mascota de Nos gusta la Ciencia: un planeta sonriente con lentes y órbitas de átomo"
+  },
+  "en": {
+    "sub": "A scientific adventure",
+    "intro": "Since <span class=\"hl\">2019</span>, we have been bringing science and technology closer to young people in <span class=\"bo\">Bolivia</span> through <strong class=\"hl hl--mint\">free workshops</strong> and hands-on experiences.",
+    "cta1": "Get to know us",
+    "cta2": "Discover our projects",
+    "alt": "Nos gusta la Ciencia mascot: a smiling planet with glasses and atom orbits"
+  },
+  "fr": {
+    "sub": "Une aventure scientifique",
+    "intro": "Depuis <span class=\"hl\">2019</span>, nous rapprochons la science et la technologie des jeunes de <span class=\"bo\">Bolivie</span> grâce à des <strong class=\"hl hl--mint\">ateliers gratuits</strong> et des expériences pratiques.",
+    "cta1": "Faisons connaissance",
+    "cta2": "Découvrez nos projets",
+    "alt": "Mascotte de Nos gusta la Ciencia : une planète souriante avec des lunettes et des orbites d'atome"
+  }
+})[lang];
 import Icon from './Icon.astro';
 import { Picture } from 'astro:assets';
 import globe from '../assets/globe.png';
@@ -33,13 +58,13 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
 <section id="inicio" class="hero container">
   <div class="copy">
     <h1>Nos gusta<br />la Ciencia</h1>
-    <p class="tagline">STEM para todos</p>
+    <p class="tagline">{SITE[lang].tagline}</p>
     <svg class="swoosh" width="150" height="16" viewBox="0 0 150 16" aria-hidden="true" focusable="false"><path d="M4 11C40 3 100 3 146 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg>
-    <p class="sub">Una aventura científica</p>
-    <p class="intro">Desde <span class="hl">2019</span>, acercamos la ciencia y la tecnología a jóvenes de <span class="bo">Bolivia</span> mediante <strong class="hl hl--mint">talleres gratuitos</strong> y experiencias prácticas.</p>
+    <p class="sub">{t.sub}</p>
+    <p class="intro" set:html={t.intro} />
     <div class="actions">
-      <a class="btn btn--primary" href="#nosotras">Conócenos <Icon name="arrow" size={16} /></a>
-      <a class="btn btn--ghost" href="#proyectos">Descubre nuestros proyectos</a>
+      <a class="btn btn--primary" href="#nosotras">{t.cta1} <Icon name="arrow" size={16} /></a>
+      <a class="btn btn--ghost" href="#proyectos">{t.cta2}</a>
     </div>
   </div>
   <div class="art">
@@ -88,7 +113,7 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
       </g></g>
     </svg>
     <Picture src={globe} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 80vw, 480px"
-      alt="Mascota de Nos gusta la Ciencia: un planeta sonriente con lentes y órbitas de átomo" class="globe" loading="eager" fetchpriority="high" />
+      alt={t.alt} class="globe" loading="eager" fetchpriority="high" />
   </div>
 </section>
 

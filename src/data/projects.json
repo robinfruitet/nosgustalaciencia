@@ -2,35 +2,67 @@
   {
     "id": "club-chicas-programadoras",
     "title": "Club de Chicas Programadoras",
-    "tag": "3 meses · solo chicas",
+    "tag": {
+      "es": "3 meses · solo chicas",
+      "en": "3 months · girls only",
+      "fr": "3 mois · filles uniquement"
+    },
     "color": "violet",
     "icon": "code",
     "images": [
       {
         "src": "club.jpg",
-        "alt": "Chicas del Club de Chicas Programadoras en una sala de computadoras",
+        "alt": {
+          "es": "Chicas del Club de Chicas Programadoras en una sala de computadoras",
+          "en": "Girls from the Club de Chicas Programadoras in a computer lab",
+          "fr": "Des filles du Club de Chicas Programadoras dans une salle informatique"
+        },
         "pos": "50% 62%"
       }
     ],
-    "hook": "De usuarias a creadoras de tecnología.",
+    "hook": {
+      "es": "De usuarias a creadoras de tecnología.",
+      "en": "From users to creators of technology.",
+      "fr": "D'utilisatrices à créatrices de technologie."
+    },
     "text": [
-      "Un espacio para que las chicas exploren la programación desde cero y, al final, creen proyectos que ayuden a su entorno o comunidad. Así se convierten en creadoras de tecnología."
+      {
+        "es": "Un espacio para que las chicas exploren la programación desde cero y, al final, creen proyectos que ayuden a su entorno o comunidad. Así se convierten en creadoras de tecnología.",
+        "en": "A space where girls explore programming from scratch and, by the end, create projects that help their surroundings or community. That's how they become creators of technology.",
+        "fr": "Un espace où les filles explorent la programmation en partant de zéro et, à la fin, créent des projets qui aident leur entourage ou leur communauté. C'est ainsi qu'elles deviennent créatrices de technologie."
+      }
     ]
   },
   {
     "id": "roboweek",
     "title": "ROBOweek",
-    "tag": "Fin de semana · robótica",
+    "tag": {
+      "es": "Fin de semana · robótica",
+      "en": "Weekend · robotics",
+      "fr": "Week-end · robotique"
+    },
     "color": "teal",
     "icon": "robot",
-    "hook": "Construir, experimentar y programar.",
+    "hook": {
+      "es": "Construir, experimentar y programar.",
+      "en": "Build, experiment and program.",
+      "fr": "Construire, expérimenter et programmer."
+    },
     "text": [
-      "Un espacio de aprendizaje práctico donde los estudiantes descubren los fundamentos de la robótica, desarrollan sus habilidades tecnológicas y experimentan con sus propias creaciones."
+      {
+        "es": "Un espacio de aprendizaje práctico donde los estudiantes descubren los fundamentos de la robótica, desarrollan sus habilidades tecnológicas y experimentan con sus propias creaciones.",
+        "en": "A hands-on learning space where students discover the fundamentals of robotics, develop their tech skills and experiment with their own creations.",
+        "fr": "Un espace d'apprentissage pratique où les élèves découvrent les bases de la robotique, développent leurs compétences technologiques et expérimentent avec leurs propres créations."
+      }
     ],
     "images": [
       {
         "src": "robotica.jpg",
-        "alt": "Estudiantes armando y programando un robot con ruedas",
+        "alt": {
+          "es": "Estudiantes armando y programando un robot con ruedas",
+          "en": "Students building and programming a wheeled robot",
+          "fr": "Des élèves qui assemblent et programment un robot à roues"
+        },
         "pos": "45% 55%"
       }
     ]
@@ -38,17 +70,33 @@
   {
     "id": "bioweek",
     "title": "BIOweek",
-    "tag": "Fin de semana · biología",
+    "tag": {
+      "es": "Fin de semana · biología",
+      "en": "Weekend · biology",
+      "fr": "Week-end · biologie"
+    },
     "color": "green",
     "icon": "flask",
-    "hook": "Una experiencia de inmersión en el mundo de la biología.",
+    "hook": {
+      "es": "Una experiencia de inmersión en el mundo de la biología.",
+      "en": "An immersive experience in the world of biology.",
+      "fr": "Une immersion dans le monde de la biologie."
+    },
     "text": [
-      "Durante un fin de semana, los estudiantes se acercan al trabajo científico mediante experimentos, prácticas de laboratorio, observación microscópica y actividades que les permiten descubrir la biología desde una perspectiva diferente."
+      {
+        "es": "Durante un fin de semana, los estudiantes se acercan al trabajo científico mediante experimentos, prácticas de laboratorio, observación microscópica y actividades que les permiten descubrir la biología desde una perspectiva diferente.",
+        "en": "Over a weekend, students get a taste of scientific work through experiments, lab practicals, microscope observation and activities that let them discover biology from a different perspective.",
+        "fr": "Le temps d'un week-end, les élèves découvrent le travail scientifique grâce à des expériences, des travaux pratiques en laboratoire, l'observation au microscope et des activités qui leur font voir la biologie sous un autre angle."
+      }
     ],
     "images": [
       {
         "src": "bioweek.jpg",
-        "alt": "Estudiantes de BIOweek con batas de laboratorio alrededor de una mesa de laboratorio",
+        "alt": {
+          "es": "Estudiantes de BIOweek con batas de laboratorio alrededor de una mesa de laboratorio",
+          "en": "BIOweek students in lab coats around a laboratory bench",
+          "fr": "Des élèves de BIOweek en blouse autour d'une paillasse de laboratoire"
+        },
         "pos": "50% 52%"
       }
     ]
@@ -56,37 +104,69 @@
   {
     "id": "ciencia-en-ciudadela",
     "title": "Ciencia en Ciudadela",
-    "tag": "3 días intensivos",
+    "tag": {
+      "es": "3 días intensivos",
+      "en": "3 intensive days",
+      "fr": "3 jours intensifs"
+    },
     "color": "coral",
     "icon": "flask",
     "images": [
       {
         "src": "ensenando.jpg",
-        "alt": "Un mentor de Nos gusta la Ciencia explica una guía de biología a un grupo de estudiantes en Ciencia en Ciudadela",
+        "alt": {
+          "es": "Un mentor de Nos gusta la Ciencia explica una guía de biología a un grupo de estudiantes en Ciencia en Ciudadela",
+          "en": "A Nos gusta la Ciencia mentor explaining a biology worksheet to a group of students at Ciencia en Ciudadela",
+          "fr": "Un mentor de Nos gusta la Ciencia explique une fiche de biologie à un groupe d'élèves lors de Ciencia en Ciudadela"
+        },
         "pos": "40% 40%"
       }
     ],
-    "hook": "Tres días para experimentar y descubrir diferentes áreas del conocimiento científico.",
+    "hook": {
+      "es": "Tres días para experimentar y descubrir diferentes áreas del conocimiento científico.",
+      "en": "Three days to experiment and discover different areas of science.",
+      "fr": "Trois jours pour expérimenter et découvrir différents domaines scientifiques."
+    },
     "text": [
-      "Los participantes exploran la biología, la robótica y la programación mediante actividades prácticas y tienen la oportunidad de conocer la trayectoria de científicos invitados, sus experiencias académicas y sus caminos profesionales."
+      {
+        "es": "Los participantes exploran la biología, la robótica y la programación mediante actividades prácticas y tienen la oportunidad de conocer la trayectoria de científicos invitados, sus experiencias académicas y sus caminos profesionales.",
+        "en": "Participants explore biology, robotics and programming through hands-on activities and get to know the journeys of guest scientists, their academic experiences and career paths.",
+        "fr": "Les participants explorent la biologie, la robotique et la programmation grâce à des activités pratiques et découvrent le parcours de scientifiques invités, leurs expériences universitaires et leurs chemins professionnels."
+      }
     ]
   },
   {
     "id": "ciencia-en-casa",
     "title": "Ciencia en Casa",
-    "tag": "Virtual · 2022",
+    "tag": {
+      "es": "Virtual · 2022",
+      "en": "Online · 2022",
+      "fr": "En ligne · 2022"
+    },
     "color": "amber",
     "icon": "home",
     "images": [
       {
         "src": "casa.jpg",
-        "alt": "Videollamada de un taller virtual de Ciencia en Casa con decenas de estudiantes sonriendo",
+        "alt": {
+          "es": "Videollamada de un taller virtual de Ciencia en Casa con decenas de estudiantes sonriendo",
+          "en": "Video call of a Ciencia en Casa online workshop with dozens of smiling students",
+          "fr": "Appel vidéo d'un atelier en ligne de Ciencia en Casa avec des dizaines d'élèves souriants"
+        },
         "pos": "50% 40%"
       }
     ],
-    "hook": "La ciencia también puede llegar a casa.",
+    "hook": {
+      "es": "La ciencia también puede llegar a casa.",
+      "en": "Science can come home too.",
+      "fr": "La science peut aussi venir à la maison."
+    },
     "text": [
-      "En 2022, durante la pandemia, desarrollamos esta iniciativa para mantener el acceso a la educación científica mediante kits de materiales y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia."
+      {
+        "es": "En 2022, durante la pandemia, desarrollamos esta iniciativa para mantener el acceso a la educación científica mediante kits de materiales y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia.",
+        "en": "In 2022, during the pandemic, we created this initiative to keep science education accessible through material kits and online workshops in biology, technology and astronomy, with support from WWF Bolivia.",
+        "fr": "En 2022, pendant la pandémie, nous avons lancé cette initiative pour maintenir l'accès à l'éducation scientifique grâce à des kits de matériel et des ateliers en ligne de biologie, de technologie et d'astronomie, avec le soutien du WWF Bolivie."
+      }
     ]
   }
 ]

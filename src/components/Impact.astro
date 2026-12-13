@@ -1,16 +1,47 @@
 ---
+import { getLang, fmtNumber } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "eyebrow": "Nuestro impacto",
+    "title": "Desde <span class=\"hl\">2019</span>, llevando la ciencia a más jóvenes en <span class=\"bo\">Bolivia</span>.",
+    "students": "estudiantes participantes",
+    "cities": "ciudades",
+    "years": "años",
+    "track": "de trayectoria",
+    "free": "talleres gratuitos"
+  },
+  "en": {
+    "eyebrow": "Our impact",
+    "title": "Since <span class=\"hl\">2019</span>, bringing science to more young people in <span class=\"bo\">Bolivia</span>.",
+    "students": "participating students",
+    "cities": "cities",
+    "years": "years",
+    "track": "of experience",
+    "free": "free workshops"
+  },
+  "fr": {
+    "eyebrow": "Notre impact",
+    "title": "Depuis <span class=\"hl\">2019</span>, nous apportons la science à toujours plus de jeunes en <span class=\"bo\">Bolivie</span>.",
+    "students": "élèves participants",
+    "cities": "villes",
+    "years": "ans",
+    "track": "de parcours",
+    "free": "ateliers gratuits"
+  }
+})[lang];
 import Wave from './Wave.astro';
 import Mascot from './Mascot.astro';
 import BoliviaMap from './BoliviaMap.astro';
 import stats from '../data/stats.json';
 const total = Object.values(stats.studentsByYear).reduce((a, b) => a + b, 0);
-const totalLabel = `${Math.floor(total / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '+';
+const totalLabel = fmtNumber(Math.floor(total / 100) * 100, lang) + '+';
 const years = new Date().getFullYear() - 2019;
 const figures = [
-  { n: totalLabel, label: 'estudiantes participantes', count: Math.floor(total / 100) * 100, suffix: '+' },
-  { n: '5', count: 5, suffix: '', label: 'ciudades' },
-  { n: `${years} años`, count: years, suffix: ' años', label: 'de trayectoria' },
-  { n: '100%', count: 100, suffix: '%', label: 'talleres gratuitos' },
+  { n: totalLabel, label: t.students, count: Math.floor(total / 100) * 100, suffix: '+' },
+  { n: '5', count: 5, suffix: '', label: t.cities },
+  { n: `${years} ${t.years}`, count: years, suffix: ` ${t.years}`, label: t.track },
+  { n: '100%', count: 100, suffix: '%', label: t.free },
 ];
 ---
 <section id="impacto" class="impact" aria-labelledby="impacto-t">
@@ -18,8 +49,8 @@ const figures = [
   <div class="container inner">
     <div class="head">
     <div>
-    <p class="eyebrow" data-reveal>Nuestro impacto</p>
-    <h2 id="impacto-t" class="section-title" data-reveal>Desde <span class="hl">2019</span>, llevando la ciencia a más jóvenes en <span class="bo">Bolivia</span>.</h2>
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 id="impacto-t" class="section-title" data-reveal set:html={t.title} />
     </div>
     <div class="scene" data-reveal="zoom"><Mascot variant="code" size={190} /></div>
     </div>

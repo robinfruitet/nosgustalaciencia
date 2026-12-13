@@ -1,4 +1,7 @@
 ---
+import { getLang } from '../i18n';
+const lang = getLang(Astro);
+const t = (n: string) => ({ es: `${n} de Nos gusta la Ciencia (se abre en una pestaña nueva)`, en: `Nos gusta la Ciencia on ${n} (opens in a new tab)`, fr: `${n} de Nos gusta la Ciencia (s’ouvre dans un nouvel onglet)` })[lang];
 import Icon from './Icon.astro';
 import site from '../data/site.json';
 interface Props { size?: 'md' | 'lg' }
@@ -7,7 +10,7 @@ const { size = 'lg' } = Astro.props;
 <ul class:list={['socials', size]}>
   {site.socials.map((s) => (
     <li>
-      <a href={s.url} target="_blank" rel="noopener" aria-label={`${s.name} de Nos gusta la Ciencia (se abre en una pestaña nueva)`}>
+      <a href={s.url} target="_blank" rel="noopener" aria-label={t(s.name)}>
         <Icon name={s.name.toLowerCase()} size={size === 'lg' ? 24 : 20} />
       </a>
     </li>

@@ -31,7 +31,8 @@
   }
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
   const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-  const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const sep = ({ en: ',', fr: '\u202f' } as Record<string, string>)[document.documentElement.lang] ?? '.';
+  const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 
   const count = (el: HTMLElement) => {
     const target = Number(el.dataset.count);

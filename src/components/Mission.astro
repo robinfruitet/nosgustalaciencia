@@ -1,13 +1,62 @@
 ---
+import { getLang, SITE } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "eyebrow": "Nuestra misión",
+    "title": "La curiosidad y generar preguntas puede ser el comienzo de <span class=\"hl hl--mint\">un gran camino</span>.",
+    "lead": "A través de talleres gratuitos y experiencias de aprendizaje práctico, buscamos despertar vocaciones, compartir conocimientos y acercar a los estudiantes a personas que han convertido su pasión por la ciencia en una profesión.",
+    "watch": "Ver video",
+    "path": "El camino Nos gusta la Ciencia",
+    "s1": "Descubre",
+    "s1d": "Todo comienza con una pregunta, un experimento o una idea.",
+    "s2": "Elige",
+    "s2d": "Conocen disciplinas y oportunidades que quizás nunca habían imaginado.",
+    "s3": "Vuela",
+    "s3d": "La curiosidad se convierte en motivación para seguir estudiando.",
+    "s4": "Comparte",
+    "s4d": "Quienes fueron estudiantes regresan como mentores."
+  },
+  "en": {
+    "eyebrow": "Our mission",
+    "title": "Curiosity and asking questions can be the start of <span class=\"hl hl--mint\">a great journey</span>.",
+    "lead": "Through free workshops and hands-on learning experiences, we aim to awaken vocations, share knowledge and connect students with people who have turned their passion for science into a profession.",
+    "watch": "Watch video",
+    "path": "The Nos gusta la Ciencia journey",
+    "s1": "Discover",
+    "s1d": "It all starts with a question, an experiment or an idea.",
+    "s2": "Choose",
+    "s2d": "They discover fields and opportunities they may never have imagined.",
+    "s3": "Fly",
+    "s3d": "Curiosity becomes the motivation to keep studying.",
+    "s4": "Share",
+    "s4d": "Former students come back as mentors."
+  },
+  "fr": {
+    "eyebrow": "Notre mission",
+    "title": "La curiosité et l'envie de se poser des questions peuvent être le début d'<span class=\"hl hl--mint\">un grand chemin</span>.",
+    "lead": "Grâce à des ateliers gratuits et à des expériences d'apprentissage pratique, nous cherchons à éveiller des vocations, à partager des connaissances et à rapprocher les élèves de personnes qui ont fait de leur passion pour la science un métier.",
+    "watch": "Voir la vidéo",
+    "path": "Le chemin Nos gusta la Ciencia",
+    "s1": "Découvre",
+    "s1d": "Tout commence par une question, une expérience ou une idée.",
+    "s2": "Choisis",
+    "s2d": "Ils découvrent des disciplines et des opportunités qu'ils n'avaient peut-être jamais imaginées.",
+    "s3": "Envole-toi",
+    "s3d": "La curiosité devient la motivation pour continuer à étudier.",
+    "s4": "Partage",
+    "s4d": "Les anciens élèves reviennent comme mentors."
+  }
+})[lang];
 import Icon from './Icon.astro';
 import Wave from './Wave.astro';
 import Photo from './Photo.astro';
 import site from '../data/site.json';
 const steps = [
-  { t: 'Descubre', icon: 'microscope', d: 'Todo comienza con una pregunta, un experimento o una idea.' },
-  { t: 'Elige', icon: 'flask', d: 'Conocen disciplinas y oportunidades que quizás nunca habían imaginado.' },
-  { t: 'Vuela', icon: 'rocket', d: 'La curiosidad se convierte en motivación para seguir estudiando.' },
-  { t: 'Comparte', icon: 'heart', d: 'Quienes fueron estudiantes regresan como mentores.' },
+  { t: t.s1, icon: 'microscope', d: t.s1d },
+  { t: t.s2, icon: 'flask', d: t.s2d },
+  { t: t.s3, icon: 'rocket', d: t.s3d },
+  { t: t.s4, icon: 'heart', d: t.s4d },
 ];
 ---
 <section id="mision" class="mission" aria-labelledby="mision-t">
@@ -15,25 +64,25 @@ const steps = [
   <div class="container">
     <div class="top">
       <div class="text" data-reveal="left">
-        <p class="eyebrow">Nuestra misión</p>
-        <h2 id="mision-t" class="section-title">La curiosidad y generar preguntas puede ser el comienzo de <span class="hl hl--mint">un gran camino</span>.</h2>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 id="mision-t" class="section-title" set:html={t.title} />
         <span class="underline-bar" aria-hidden="true"></span>
-        <p class="lead">A través de talleres gratuitos y experiencias de aprendizaje práctico, buscamos despertar vocaciones, compartir conocimientos y acercar a los estudiantes a personas que han convertido su pasión por la ciencia en una profesión.</p>
+        <p class="lead">{t.lead}</p>
       </div>
       <div class="visual" data-reveal="zoom">
         <div class="blob-accent morph" aria-hidden="true"></div>
-        <div class="video" data-yt={site.video.youtubeId} data-title={site.video.title}>
-          <button type="button" class="play" aria-label={`Ver video: ${site.video.title}`}>
+        <div class="video" data-yt={site.video.youtubeId} data-title={SITE[lang].videoTitle}>
+          <button type="button" class="play" aria-label={`${t.watch}: ${SITE[lang].videoTitle}`}>
             <Photo src="ciudadela.jpg" alt="" pos="50% 55%" sizes="(max-width: 860px) 92vw, 540px" />
             <span class="play-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
-            <span class="play-label" aria-hidden="true">Ver video</span>
+            <span class="play-label" aria-hidden="true">{t.watch}</span>
           </button>
         </div>
         <svg class="bulb" width="70" height="90" viewBox="0 0 24 30" fill="none" stroke="#0F2C3A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 20a7 7 0 1 1 8 0v3H8z" fill="#FBEFB8" /><path d="M9 26h6M10 29h4M12 1v2M3 5l1.5 1.5M21 5l-1.5 1.5" /></svg>
       </div>
     </div>
 
-    <h3 class="path-title" data-reveal>El camino Nos gusta la Ciencia</h3>
+    <h3 class="path-title" data-reveal>{t.path}</h3>
     <ol class="path">
       <svg class="road" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M20 60 C 150 0, 250 120, 375 60 S 600 0, 625 60 S 850 120, 980 60" fill="none" stroke="#3FAE7C" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" /></svg>
       {steps.map((s, i) => (

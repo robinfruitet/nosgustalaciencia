@@ -1,14 +1,45 @@
 ---
 import Icon from './Icon.astro';
 import Mascot from './Mascot.astro';
+import { getLang } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "title": "Nuestras áreas",
+    "bio": "Biología",
+    "bioT": "Del laboratorio a la experiencia: descubrimos todo lo que podemos ver a través del microscopio.",
+    "rob": "Robótica",
+    "robT": "Construir, programar y descubrir el mundo de la tecnología.",
+    "code": "Programación",
+    "codeT": "Transformar ideas en proyectos digitales que ayuden a resolver problemáticas de nuestra comunidad."
+  },
+  "en": {
+    "title": "Our areas",
+    "bio": "Biology",
+    "bioT": "From the lab to hands-on experience: we discover everything we can see through a microscope.",
+    "rob": "Robotics",
+    "robT": "Build, program and discover the world of technology.",
+    "code": "Programming",
+    "codeT": "Turning ideas into digital projects that help solve problems in our community."
+  },
+  "fr": {
+    "title": "Nos domaines",
+    "bio": "Biologie",
+    "bioT": "Du laboratoire à l'expérience : nous découvrons tout ce que l'on peut voir au microscope.",
+    "rob": "Robotique",
+    "robT": "Construire, programmer et découvrir le monde de la technologie.",
+    "code": "Programmation",
+    "codeT": "Transformer des idées en projets numériques qui aident à résoudre des problèmes de notre communauté."
+  }
+})[lang];
 const pillars = [
-  { mascot: 'bio', icon: 'flask', title: 'Biología', text: 'Del laboratorio a la experiencia: descubrimos todo lo que podemos ver a través del microscopio.', bg: '#CDEFD9', fg: '#0F5D4A' },
-  { mascot: 'robot', icon: 'robot', title: 'Robótica', text: 'Construir, programar y descubrir el mundo de la tecnología.', bg: '#BFE6EA', fg: '#0E5F68' },
-  { mascot: 'code', icon: 'code', title: 'Programación', text: 'Transformar ideas en proyectos digitales que ayuden a resolver problemáticas de nuestra comunidad.', bg: '#D9D3F3', fg: '#4B3C99' },
+  { mascot: 'bio', icon: 'flask', title: t.bio, text: t.bioT, bg: '#CDEFD9', fg: '#0F5D4A' },
+  { mascot: 'robot', icon: 'robot', title: t.rob, text: t.robT, bg: '#BFE6EA', fg: '#0E5F68' },
+  { mascot: 'code', icon: 'code', title: t.code, text: t.codeT, bg: '#D9D3F3', fg: '#4B3C99' },
 ];
 ---
 <section aria-labelledby="pilares-t" class="container pillars-wrap">
-  <h2 id="pilares-t" class="section-title">Nuestras áreas</h2>
+  <h2 id="pilares-t" class="section-title">{t.title}</h2>
   <ul class="pillars">
     {pillars.map((p, i) => (
       <li data-reveal style={`--i:${i}`}>

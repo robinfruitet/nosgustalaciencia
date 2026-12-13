@@ -1,16 +1,40 @@
 [
   {
     "name": "Solimar Colque",
-    "role": "Fundadora",
-    "title": "Bióloga",
-    "bio": "Bióloga boliviana que se preguntó cómo acercar la ciencia a jóvenes que pocas veces tenían la oportunidad de conocerla, experimentar con ella o imaginarse trabajando en ese campo. En 2019 convirtió esa inquietud en Nos gusta la Ciencia, una iniciativa para despertar la curiosidad y abrir nuevas posibilidades a través de la ciencia y la tecnología.",
-    "photo": null
+    "role": {
+      "es": "Fundadora",
+      "en": "Founder",
+      "fr": "Fondatrice"
+    },
+    "title": {
+      "es": "Bióloga",
+      "en": "Biologist",
+      "fr": "Biologiste"
+    },
+    "bio": {
+      "es": "Bióloga boliviana que se preguntó cómo acercar la ciencia a jóvenes que pocas veces tenían la oportunidad de conocerla, experimentar con ella o imaginarse trabajando en ese campo. En 2019 convirtió esa inquietud en Nos gusta la Ciencia, una iniciativa para despertar la curiosidad y abrir nuevas posibilidades a través de la ciencia y la tecnología.",
+      "en": "A Bolivian biologist who wondered how to bring science closer to young people who rarely had the chance to discover it, experiment with it or imagine themselves working in the field. In 2019 she turned that question into Nos gusta la Ciencia, an initiative to spark curiosity and open up new possibilities through science and technology.",
+      "fr": "Biologiste bolivienne qui s'est demandé comment rapprocher la science des jeunes qui avaient rarement l'occasion de la découvrir, d'expérimenter ou de s'imaginer travailler dans ce domaine. En 2019, elle a transformé cette question en Nos gusta la Ciencia, une initiative pour éveiller la curiosité et ouvrir de nouvelles possibilités grâce à la science et à la technologie."
+    },
+    "photo": "solimar.jpg"
   },
   {
     "name": "Daniela Ramírez",
-    "role": "Cofundadora",
-    "title": "Bióloga",
-    "bio": "Bióloga boliviana que creyó en la idea desde el comienzo. Su apoyo fue fundamental para darle forma a la iniciativa, reunir a las primeras personas del equipo y convertir una idea en un proyecto compartido.",
+    "role": {
+      "es": "Cofundadora",
+      "en": "Co-founder",
+      "fr": "Cofondatrice"
+    },
+    "title": {
+      "es": "Bióloga",
+      "en": "Biologist",
+      "fr": "Biologiste"
+    },
+    "bio": {
+      "es": "Bióloga boliviana que creyó en la idea desde el comienzo. Su apoyo fue fundamental para darle forma a la iniciativa, reunir a las primeras personas del equipo y convertir una idea en un proyecto compartido.",
+      "en": "A Bolivian biologist who believed in the idea from the very beginning. Her support was key to shaping the initiative, bringing together the first team members and turning an idea into a shared project.",
+      "fr": "Biologiste bolivienne qui a cru en l'idée dès le début. Son soutien a été essentiel pour donner forme à l'initiative, réunir les premières personnes de l'équipe et transformer une idée en projet commun."
+    },
     "photo": null
   }
 ]

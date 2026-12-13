@@ -1,4 +1,39 @@
 ---
+import { getLang, SITE } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "title": "Súmate a llevar la ciencia <span class=\"hl hl--mint\">más lejos</span>.",
+    "lead": "Tu apoyo nos permite llegar a más jóvenes en <span class=\"bo\">Bolivia</span> con talleres gratuitos, experiencias de laboratorio y actividades de ciencia y tecnología.",
+    "together": "Juntos podemos abrir nuevas oportunidades para que descubran, experimenten y se conviertan en protagonistas de la ciencia.",
+    "company": "Soy una empresa",
+    "scientist": "Soy científico/a",
+    "other": "Otro motivo",
+    "follow": "Síguenos",
+    "country": "Bolivia"
+  },
+  "en": {
+    "title": "Help us take science <span class=\"hl hl--mint\">further</span>.",
+    "lead": "Your support helps us reach more young people in <span class=\"bo\">Bolivia</span> with free workshops, lab experiences and science and technology activities.",
+    "together": "Together we can open up new opportunities for them to discover, experiment and become the protagonists of science.",
+    "company": "I'm a company",
+    "scientist": "I'm a scientist",
+    "other": "Something else",
+    "follow": "Follow us",
+    "country": "Bolivia"
+  },
+  "fr": {
+    "title": "Aidez-nous à porter la science <span class=\"hl hl--mint\">plus loin</span>.",
+    "lead": "Votre soutien nous permet de toucher davantage de jeunes en <span class=\"bo\">Bolivie</span> avec des ateliers gratuits, des expériences en laboratoire et des activités de science et de technologie.",
+    "together": "Ensemble, nous pouvons leur ouvrir de nouvelles opportunités pour découvrir, expérimenter et devenir les acteurs de la science.",
+    "company": "Je suis une entreprise",
+    "scientist": "Je suis scientifique",
+    "other": "Autre motif",
+    "follow": "Suivez-nous",
+    "country": "Bolivie"
+  }
+})[lang];
 import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
 import SocialLinks from './SocialLinks.astro';
@@ -9,26 +44,22 @@ const year = new Date().getFullYear();
   <Wave variant={3} fill="var(--cream)" />
   <section id="apoyar" class="container support" aria-labelledby="apoyar-t">
     <div class="text" data-reveal>
-      <h2 id="apoyar-t" class="section-title">Súmate a llevar la ciencia <span class="hl hl--mint">más lejos</span>.</h2>
-      <p class="lead">Tu apoyo nos permite llegar a más jóvenes en <span class="bo">Bolivia</span> con talleres gratuitos, experiencias de laboratorio y actividades de ciencia y tecnología.</p>
-      <p class="lead strong">Juntos podemos abrir nuevas oportunidades para que descubran, experimenten y se conviertan en protagonistas de la ciencia.</p>
+      <h2 id="apoyar-t" class="section-title" set:html={t.title} />
+      <p class="lead" set:html={t.lead} />
+      <p class="lead strong">{t.together}</p>
       <div class="actions">
-        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">Soy una empresa</a>
-        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">Soy científico/a</a>
-        <a class="btn btn--outline-mint" href={site.contactUrl} target="_blank" rel="noopener">Otro motivo</a>
+        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">{t.company}</a>
+        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">{t.scientist}</a>
+        <a class="btn btn--outline-mint" href={site.contactUrl} target="_blank" rel="noopener">{t.other}</a>
       </div>
     </div>
     <div class="hello" data-reveal="zoom"><Mascot variant="wave" size={220} /></div>
   </section>
   <footer class="footer">
     <div class="container row">
-      <div class="follow"><span>Síguenos</span><SocialLinks /></div>
-      <p class="copy">© {year} Nos gusta la Ciencia · STEM para todos · Bolivia</p>
-      <ul class="langs" aria-label="Idioma">
-        <li><a href="/" aria-current="true" lang="es">ES</a></li>
-        <li><span title="Próximamente" lang="en">EN</span></li>
-        <li><span title="Bientôt" lang="fr">FR</span></li>
-      </ul>
+      <div class="follow"><span>{t.follow}</span><SocialLinks /></div>
+      <p class="copy">© {year} Nos gusta la Ciencia · {SITE[lang].tagline} · {t.country}</p>
+      <LangSwitch dark />
     </div>
   </footer>
 </div>
@@ -47,8 +78,5 @@ const year = new Date().getFullYear();
   .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-block: 32px; }
   .follow { display: flex; align-items: center; gap: 14px; font-weight: 600; color: var(--white); }
   .copy { font-size: .9rem; color: #b9ccc6; }
-  .langs { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; font-size: .9rem; }
-  .langs a, .langs span { display: inline-block; padding: 10px; color: #b9ccc6; }
-  .langs a[aria-current] { color: var(--white); font-weight: 700; }
   @media (max-width: 700px) { .hello :global(svg) { width: 160px; height: 160px; } }
 </style>

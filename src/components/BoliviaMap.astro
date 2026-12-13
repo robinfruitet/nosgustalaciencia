@@ -1,10 +1,29 @@
 ---
+import { getLang, tr, fmtNumber, type Tr } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "title": "Presentes en <span class=\"hl hl--mint\">5 ciudades</span> de <span class=\"bo\">Bolivia</span>",
+    "hint": "Toca una ciudad para viajar con nuestra mascota.",
+    "students": "estudiantes"
+  },
+  "en": {
+    "title": "Present in <span class=\"hl hl--mint\">5 cities</span> across <span class=\"bo\">Bolivia</span>",
+    "hint": "Tap a city to travel with our mascot.",
+    "students": "students"
+  },
+  "fr": {
+    "title": "Présents dans <span class=\"hl hl--mint\">5 villes</span> de <span class=\"bo\">Bolivie</span>",
+    "hint": "Touchez une ville pour voyager avec notre mascotte.",
+    "students": "élèves"
+  }
+})[lang];
 import Mascot from './Mascot.astro';
 import cities from '../data/cities.json';
 import shape from '../data/bolivia-shape.json';
-type City = { name: string; students: number | null; text: string; x: number; y: number; label: string };
+type City = { name: string; students: number | null; text: Tr; x: number; y: number; label: string };
 const list = cities as City[];
-const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const fmt = (n: number) => fmtNumber(n, lang);
 const start = list.findIndex((c) => c.name === 'Santa Cruz');
 ---
 <div class="map-wrap" data-map data-start={start}>
@@ -23,14 +42,14 @@ const start = list.findIndex((c) => c.name === 'Santa Cruz');
     </div>
   </div>
   <div class="panel">
-    <h3 class="map-title">Presentes en <span class="hl hl--mint">5 ciudades</span> de <span class="bo">Bolivia</span></h3>
-    <p class="map-hint">Toca una ciudad para viajar con nuestra mascota.</p>
+    <h3 class="map-title" set:html={t.title} />
+    <p class="map-hint">{t.hint}</p>
     <div id="map-card" class="card" aria-live="polite">
       {list.map((c, i) => (
         <div class="city" data-card={i} hidden={i !== start}>
           <p class="city-name">{c.name}</p>
-          {c.students !== null && <p class="city-n"><strong>{fmt(c.students)}</strong> estudiantes</p>}
-          <p>{c.text}</p>
+          {c.students !== null && <p class="city-n"><strong>{fmt(c.students)}</strong> {t.students}</p>}
+          <p>{tr(c.text, lang)}</p>
         </div>
       ))}
     </div>

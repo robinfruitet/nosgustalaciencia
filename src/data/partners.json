@@ -1,16 +1,17 @@
 [
   {
     "name": "Fondo de Mujeres Bolivia",
-    "detail": "Subvención",
+    "detail": {
+      "es": "Subvención",
+      "en": "Grant",
+      "fr": "Subvention"
+    },
     "logo": "fondo-mujeres-bolivia.png"
   },
   {
     "name": "WWF Bolivia",
-    "detail": "Ciencia en Casa, 2022"
-  },
-  {
-    "name": "Centro Boliviano Americano",
-    "detail": "Santa Cruz · Cochabamba · La Paz · Tarija"
+    "detail": "Ciencia en Casa, 2022",
+    "logo": "wwf.png"
   },
   {
     "name": "Universidad Católica Boliviana",
@@ -18,7 +19,8 @@
     "logo": "ucb.png"
   },
   {
-    "name": "UTEPSA",
-    "detail": "Santa Cruz"
+    "name": "Universidad Privada Boliviana",
+    "detail": "",
+    "logo": "upb.png"
   }
 ]

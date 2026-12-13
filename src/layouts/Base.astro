@@ -2,16 +2,19 @@
 import '../styles/global.css';
 import site from '../data/site.json';
 import Motion from '../components/Motion.astro';
+import { getLang, SITE, OG_LOCALE, LOCALES, homePath } from '../i18n';
 interface Props { title?: string; description?: string }
-const { title = `${site.name} · ${site.tagline}`, description = site.description } = Astro.props;
+const lang = getLang(Astro);
+const { title = `${site.name} · ${SITE[lang].tagline}`, description = SITE[lang].description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   name: site.name,
-  slogan: site.tagline,
-  description: site.description,
+  slogan: SITE[lang].tagline,
+  description,
+  inLanguage: lang,
   url: Astro.site?.toString(),
   logo: new URL('/icon-512.png', Astro.site).toString(),
   foundingDate: site.foundingDate,
@@ -21,7 +24,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add('js')</script>
@@ -29,12 +32,15 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <meta name="theme-color" content="#FBF6EC" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_BO" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -46,7 +52,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">{SITE[lang].skip}</a>
     <slot name="header" />
     <main id="contenido" tabindex="-1">
       <slot />

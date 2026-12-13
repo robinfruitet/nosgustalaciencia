@@ -1,4 +1,20 @@
 ---
+import { getLang, tr } from '../i18n';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "eyebrow": "Nuestros proyectos",
+    "title": "<span class=\"hl\">Cinco proyectos</span>, diferentes formas de descubrir la ciencia."
+  },
+  "en": {
+    "eyebrow": "Our projects",
+    "title": "<span class=\"hl\">Five projects</span>, different ways to discover science."
+  },
+  "fr": {
+    "eyebrow": "Nos projets",
+    "title": "<span class=\"hl\">Cinq projets</span>, différentes façons de découvrir la science."
+  }
+})[lang];
 import Photo from './Photo.astro';
 import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
@@ -16,8 +32,8 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
   <div class="container inner">
     <div class="head">
     <div>
-    <p class="eyebrow" data-reveal>Nuestros proyectos</p>
-    <h2 id="proyectos-t" class="section-title" data-reveal><span class="hl">Cinco proyectos</span>, diferentes formas de descubrir la ciencia.</h2>
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 id="proyectos-t" class="section-title" data-reveal set:html={t.title} />
     </div>
     <div class="scene" data-reveal="zoom"><Mascot variant="robot" size={180} /></div>
     </div>
@@ -28,13 +44,13 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
           <li data-reveal style={`--i:${i}`}>
             <article class="lift">
               <div class="cover" style={`background:${c.bg}`}>
-                {p.images.map((im) => <Photo src={im.src} alt={im.alt} pos={im.pos} sizes={i < 3 ? '(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 400px' : '(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 600px'} />)}
+                {p.images.map((im) => <Photo src={im.src} alt={tr(im.alt, lang)} pos={im.pos} sizes={i < 3 ? '(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 400px' : '(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 600px'} />)}
               </div>
               <div class="body">
-                <span class="tag" style={`background:${c.soft};color:${c.fg}`}>{p.tag}</span>
+                <span class="tag" style={`background:${c.soft};color:${c.fg}`}>{tr(p.tag, lang)}</span>
                 <h3>{p.title}</h3>
-                <p class="hook">{p.hook}</p>
-                {p.text.map((t) => <p>{t}</p>)}
+                <p class="hook">{tr(p.hook, lang)}</p>
+                {p.text.map((x) => <p>{tr(x, lang)}</p>)}
               </div>
             </article>
           </li>

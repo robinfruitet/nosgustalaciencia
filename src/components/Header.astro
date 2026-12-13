@@ -3,13 +3,54 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 import logo from '../assets/logo.png';
+import { getLang, SITE } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+const lang = getLang(Astro);
+const t = ({
+  "es": {
+    "home": "Inicio",
+    "about": "Nosotras",
+    "projects": "Proyectos",
+    "mentors": "Mentores",
+    "impact": "Impacto",
+    "news": "Noticias",
+    "support": "Apóyanos",
+    "nav": "Principal",
+    "open": "Abrir menú",
+    "close": "Cerrar menú"
+  },
+  "en": {
+    "home": "Home",
+    "about": "About us",
+    "projects": "Projects",
+    "mentors": "Mentors",
+    "impact": "Impact",
+    "news": "News",
+    "support": "Support us",
+    "nav": "Main",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "fr": {
+    "home": "Accueil",
+    "about": "Qui sommes-nous",
+    "projects": "Projets",
+    "mentors": "Mentors",
+    "impact": "Impact",
+    "news": "Actualités",
+    "support": "Soutenez-nous",
+    "nav": "Principale",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu"
+  }
+})[lang];
 const links = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#nosotras', label: 'Nosotras' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#mentores', label: 'Mentores' },
-  { href: '#impacto', label: 'Impacto' },
-  { href: '#noticias', label: 'Noticias' },
+  { href: '#inicio', label: t.home },
+  { href: '#nosotras', label: t.about },
+  { href: '#proyectos', label: t.projects },
+  { href: '#mentores', label: t.mentors },
+  { href: '#impacto', label: t.impact },
+  { href: '#noticias', label: t.news },
 ];
 ---
 <header class="site-header container">
@@ -17,12 +58,12 @@ const links = [
     <Image src={logo} alt="" width={64} height={64} densities={[1, 2, 3]} loading="eager" />
     <span class="brand-text">
       <span class="brand-name">NOS GUSTA<br />LA CIENCIA</span>
-      <span class="brand-tag">STEM PARA TODOS</span>
+      <span class="brand-tag">{SITE[lang].tagline.toUpperCase()}</span>
     </span>
   </a>
-  <nav aria-label="Principal" class="nav">
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="visually-hidden" data-menu-label>Abrir menú</span>
+  <nav aria-label={t.nav} class="nav">
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle data-open={t.open} data-close={t.close}>
+      <span class="visually-hidden" data-menu-label>{t.open}</span>
       <Icon name="menu" class="i-open" />
       <Icon name="close" class="i-close" />
     </button>
@@ -31,12 +72,16 @@ const links = [
         {links.map((l, i) => <li><a href={l.href} aria-current={i === 0 ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
       <div class="menu-extra">
-        <a class="btn btn--mint" href="#apoyar">Apóyanos <Icon name="arrow" size={16} /></a>
+        <a class="btn btn--mint" href="#apoyar">{t.support} <Icon name="arrow" size={16} /></a>
         <SocialLinks size="md" />
+        <LangSwitch />
       </div>
     </div>
   </nav>
-  <a class="btn btn--mint cta" href="#apoyar">Apóyanos <Icon name="arrow" size={16} /></a>
+  <div class="right">
+    <LangSwitch class="desk" />
+    <a class="btn btn--mint cta" href="#apoyar">{t.support} <Icon name="arrow" size={16} /></a>
+  </div>
 </header>
 
 <script>
@@ -46,7 +91,7 @@ const links = [
   if (btn && menu && label) {
     const set = (open: boolean) => {
       btn.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      label.textContent = (open ? btn.dataset.close : btn.dataset.open) ?? '';
       menu.classList.toggle('is-open', open);
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
@@ -72,6 +117,10 @@ const links = [
   .burger :global(.i-close), .burger[aria-expanded='true'] :global(.i-open) { display: none; }
   .burger[aria-expanded='true'] :global(.i-close) { display: block; }
   .menu-extra { display: none; }
+  .right { display: flex; align-items: center; gap: 10px; }
+  .right :global(.desk) { display: none; }
+  @media (min-width: 1200px) { .right :global(.desk) { display: flex; } }
+  @media (max-width: 960px) and (min-width: 600px) { .right :global(.desk) { display: flex; } }
 
   @media (max-width: 960px) {
     .nav { order: 3; }
@@ -82,7 +131,7 @@ const links = [
     .links a { display: block; padding: 12px 4px; font-size: 1.1rem; border-bottom: 1px solid #eee5d3; }
     .links a[aria-current='page'] { border-bottom-color: #eee5d3; }
     .menu-extra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
-    .cta { margin-left: auto; }
+    .right { margin-left: auto; }
   }
   @media (max-width: 520px) {
     .cta { display: none; }
