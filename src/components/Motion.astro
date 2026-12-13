@@ -6,6 +6,29 @@
   // Electrones de las mascotas: todos arrancan juntos (misma hora del documento) para que la copia
   // de adelante y la de atrás de cada uno vayan sincronizadas.
   if (!reduce) document.querySelectorAll<SVGAnimationElement>('.orbit-motion').forEach((a) => a.beginElement());
+
+  // Los ojos de las mascotas siguen al ratón (solo con puntero fino y sin "reducir movimiento").
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    const mascots = Array.from(document.querySelectorAll<SVGSVGElement>('svg.mascot'));
+    let mx = 0, my = 0, queued = false;
+    const MAX = 4; // desplazamiento máximo de las pupilas, en unidades del dibujo (viewBox 200)
+    const update = () => {
+      queued = false;
+      for (const m of mascots) {
+        const r = m.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight || r.width === 0) continue;
+        const ex = r.left + r.width / 2, ey = r.top + r.height * 0.44;
+        const dx = mx - ex, dy = my - ey, d = Math.hypot(dx, dy) || 1;
+        const k = Math.min(1, d / (r.width * 1.5)) * MAX / d;
+        m.style.setProperty('--lx', `${(dx * k).toFixed(2)}px`);
+        m.style.setProperty('--ly', `${(dy * k).toFixed(2)}px`);
+      }
+    };
+    window.addEventListener('pointermove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  }
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
   const counters = document.querySelectorAll<HTMLElement>('[data-count]');
   const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');

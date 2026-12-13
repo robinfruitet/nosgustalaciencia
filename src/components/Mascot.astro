@@ -11,12 +11,13 @@ const uid = `m${Math.random().toString(36).slice(2, 8)}`;
 const ink = '#22333B';
 const lookDown = variant === 'code';
 const eyeDy = lookDown ? 5 : 0;
-// Electrones: cada uno recorre su órbita (elipse rx 88, ry 26) en el mismo sentido, desfasados media vuelta.
+// Electrones: cada uno recorre su órbita (elipse rx 73, ry 17, como en el logo) en el mismo sentido, desfasados media vuelta.
 // La animación (SMIL) arranca por JavaScript solo si no se pidió "reducir movimiento" (ver Motion.astro).
 const orbits = [
-  { rot: 14, cx: 12, path: 'M0 0a88 26 0 1 0 176 0a88 26 0 1 0 -176 0' },
-  { rot: -14, cx: 188, path: 'M0 0a88 26 0 1 0 -176 0a88 26 0 1 0 176 0' },
+  { id: 'a', cx: 103, rot: 10, start: 30, path: 'M0 0a73 17 0 1 0 146 0a73 17 0 1 0 -146 0' },
+  { id: 'b', cx: 97, rot: -10, start: 170, path: 'M0 0a73 17 0 1 0 -146 0a73 17 0 1 0 146 0' },
 ];
+const OCY = 121;
 const codeLines = [
   { w: 58, c: '#9BDDB0', x: 0 },
   { w: 40, c: '#F2C14E', x: 10 },
@@ -28,7 +29,7 @@ const codeLines = [
 <svg class:list={['mascot', `mascot--${variant}`, cls]} width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
   <defs>
     <clipPath id={`${uid}-planet`}><circle cx="100" cy="104" r="56" /></clipPath>
-    <clipPath id={`${uid}-front`}><rect x="0" y="104" width="200" height="96" /></clipPath>
+    {orbits.map((o) => <clipPath id={`${uid}-front-${o.id}`}><rect x="0" y={OCY} width="200" height="60" /></clipPath>)}
   </defs>
 
   <g class="m-body">
@@ -46,14 +47,13 @@ const codeLines = [
       </g>
     )}
 
-    <!-- órbitas (parte de atrás) -->
-    <g fill="none" stroke={ink} stroke-width="5">
-      <ellipse cx="100" cy="118" rx="88" ry="26" transform="rotate(14 100 118)" />
-      <ellipse cx="100" cy="118" rx="88" ry="26" transform="rotate(-14 100 118)" />
-    </g>
-
-    <!-- electrones que giran por las órbitas (copia de atrás) -->
-    <g fill={ink}>{orbits.map((o) => <g transform={`rotate(${o.rot} 100 118)`}><circle cx={o.cx} cy="118" r="6"><animateMotion class="orbit-motion" dur="8s" repeatCount="indefinite" begin="indefinite" path={o.path} /></circle></g>)}</g>
+    <!-- órbitas y electrones (parte de atrás, detrás del planeta) -->
+    {orbits.map((o) => (
+      <g transform={`rotate(${o.rot} ${o.cx} ${OCY})`}>
+        <ellipse cx={o.cx} cy={OCY} rx="73" ry="17" fill="none" stroke={ink} stroke-width="5" />
+        <circle cx={o.start} cy={OCY} r="6.5" fill={ink}><animateMotion class="orbit-motion" dur="8s" repeatCount="indefinite" begin="indefinite" path={o.path} /></circle>
+      </g>
+    ))}
 
     <!-- planeta -->
     <circle cx="100" cy="104" r="56" fill="#5DA39C" />
@@ -63,24 +63,25 @@ const codeLines = [
       <rect x="112" y="122" width="50" height="14" rx="7" />
       <rect x="40" y="132" width="46" height="13" rx="6.5" />
       <rect x="88" y="150" width="40" height="12" rx="6" />
-      <rect x="84" y="112" width="34" height="11" rx="5.5" />
+      <rect x="70" y="98" width="62" height="14" rx="7" />
       <path d="M128 50 a56 56 0 0 1 28 54 a56 56 0 0 1 -6 26 c -6 -30 -14 -60 -22 -80Z" fill="#B9C98A" opacity=".55" />
     </g>
     <circle cx="100" cy="104" r="56" fill="none" stroke={ink} stroke-width="6" />
 
-    <!-- órbitas (parte de adelante) -->
-    <g fill="none" stroke={ink} stroke-width="5" clip-path={`url(#${uid}-front)`}>
-      <ellipse cx="100" cy="118" rx="88" ry="26" transform="rotate(14 100 118)" />
-      <ellipse cx="100" cy="118" rx="88" ry="26" transform="rotate(-14 100 118)" />
-    </g>
-    <g fill={ink} clip-path={`url(#${uid}-front)`}>{orbits.map((o) => <g transform={`rotate(${o.rot} 100 118)`}><circle cx={o.cx} cy="118" r="6"><animateMotion class="orbit-motion" dur="8s" repeatCount="indefinite" begin="indefinite" path={o.path} /></circle></g>)}</g>
-    
+    <!-- órbitas y electrones (parte de adelante: la mitad inferior de cada elipse) -->
+    {orbits.map((o) => (
+      <g transform={`rotate(${o.rot} ${o.cx} ${OCY})`}><g clip-path={`url(#${uid}-front-${o.id})`}>
+        <ellipse cx={o.cx} cy={OCY} rx="73" ry="17" fill="none" stroke={ink} stroke-width="5" />
+        <circle cx={o.start} cy={OCY} r="6.5" fill={ink}><animateMotion class="orbit-motion" dur="8s" repeatCount="indefinite" begin="indefinite" path={o.path} /></circle>
+      </g></g>
+    ))}
+
     {variant === 'robot' && (
       <g>
         <path d="M58 64 a56 56 0 0 1 84 0" fill="none" stroke="#B8C4CC" stroke-width="10" stroke-linecap="round" />
         <circle cx="70" cy="60" r="2.5" fill={ink} /><circle cx="100" cy="51" r="2.5" fill={ink} /><circle cx="130" cy="60" r="2.5" fill={ink} />
-        <rect x="34" y="96" width="14" height="22" rx="4" fill="#B8C4CC" stroke={ink} stroke-width="4" />
-        <rect x="152" y="96" width="14" height="22" rx="4" fill="#B8C4CC" stroke={ink} stroke-width="4" />
+        <rect x="38" y="118" width="12" height="18" rx="4" fill="#B8C4CC" stroke={ink} stroke-width="4" />
+        <rect x="150" y="118" width="12" height="18" rx="4" fill="#B8C4CC" stroke={ink} stroke-width="4" />
         <rect x="80" y="134" width="40" height="16" rx="5" fill="#E8EEF1" stroke={ink} stroke-width="4" />
         <circle class="m-blink1" cx="90" cy="142" r="3.5" fill="#E2574C" />
         <circle class="m-blink2" cx="100" cy="142" r="3.5" fill="#F2C14E" />
@@ -88,27 +89,28 @@ const codeLines = [
       </g>
     )}
 
-    <!-- lentes y cara -->
+    <!-- lentes y cara (como en el logo: barra superior recta, lentes grandes y opacos, ojos grandes) -->
     <g class="m-face">
-      <rect x="44" y="72" width="52" height="44" rx="13" fill="#CFE3E3" fill-opacity=".85" stroke={ink} stroke-width="7" />
-      <rect x="104" y="72" width="52" height="44" rx="13" fill="#EEF2CF" fill-opacity=".85" stroke={ink} stroke-width="7" />
-      <path d="M96 88 h8" stroke={ink} stroke-width="7" />
-      <path d="M44 82 h-8 M156 82 h8" stroke={ink} stroke-width="6" stroke-linecap="round" />
-      <g class="m-eyes" fill={ink}>
-        <circle cx="70" cy={94 + eyeDy} r="14" />
-        <circle cx="130" cy={94 + eyeDy} r="14" />
+      <rect x="30" y="66" width="60" height="50" rx="17" fill="#C9DFE0" stroke={ink} stroke-width="7" />
+      <rect x="110" y="66" width="60" height="50" rx="17" fill="#EEF0CF" stroke={ink} stroke-width="7" />
+      <path d="M39 80c-2 9 0 19 5 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" />
+      <rect x="26" y="62" width="148" height="9" rx="4" fill={ink} />
+      <path d="M88 68h24" stroke={ink} stroke-width="8" />
+      <g class="m-look">
+        <g class="m-eyes" fill={ink}>
+          <circle cx="76" cy={88 + eyeDy} r="12.5" />
+          <circle cx="124" cy={88 + eyeDy} r="12.5" />
+        </g>
       </g>
-      <circle cx="64" cy={88 + eyeDy} r="3.5" fill="#fff" />
-      <circle cx="124" cy={88 + eyeDy} r="3.5" fill="#fff" />
-      <path d="M92 122 q8 7 16 0" fill="none" stroke={ink} stroke-width="4" stroke-linecap="round" />
+      <path d="M95 101q5 5 10 0" fill="none" stroke={ink} stroke-width="3.5" stroke-linecap="round" />
     </g>
 
   </g>
 
   {variant === 'wave' && (
     <g class="m-hand">
-      <path d="M178 100 C 186 84 188 70 184 58" fill="none" stroke={ink} stroke-width="5" stroke-linecap="round" />
-      <circle cx="184" cy="52" r="10" fill="#F2C14E" stroke={ink} stroke-width="4" />
+      <path d="M174 66 C 182 56 186 46 184 38" fill="none" stroke={ink} stroke-width="5" stroke-linecap="round" />
+      <circle cx="184" cy="32" r="10" fill="#F2C14E" stroke={ink} stroke-width="4" />
     </g>
   )}
 
@@ -139,6 +141,7 @@ const codeLines = [
 
 <style>
   .mascot { display: block; overflow: visible; }
+  .m-look { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform .25s ease-out; }
   .m-body, .m-eyes, .m-sprout, .m-hand, .m-bub, .m-code, .m-cursor { transform-box: fill-box; }
   @media (prefers-reduced-motion: no-preference) {
     .m-body { animation: m-float 6s ease-in-out infinite; transform-origin: center; }
