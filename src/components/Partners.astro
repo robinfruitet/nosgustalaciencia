@@ -1,46 +1,100 @@
 ---
+// Alianzas en tres categorías, presentadas como tarjetas que se apilan al hacer scroll (como los proyectos).
 import { getLang, tr, type Tr } from '../i18n';
 const lang = getLang(Astro);
 const t = ({
-  "es": {
-    "title": "Con el apoyo de"
+  es: {
+    title: 'Con el apoyo de',
+    grant: { name: 'Subvención institucional', text: 'Apoyo recibido para el desarrollo de Nos gusta la Ciencia · 2025–2026' },
+    institution: { name: 'Instituciones aliadas', text: 'Instituciones que nos brindan espacios y facilidades para desarrollar nuestras actividades.' },
+    project: { name: 'Proyectos con apoyo financiero', text: 'Apoyo destinado a iniciativas específicas que ya se realizaron.' },
   },
-  "en": {
-    "title": "With the support of"
+  en: {
+    title: 'With the support of',
+    grant: { name: 'Institutional grant', text: 'Support received for the development of Nos gusta la Ciencia · 2025–2026' },
+    institution: { name: 'Partner institutions', text: 'Institutions that provide us with spaces and facilities to carry out our activities.' },
+    project: { name: 'Projects with financial support', text: 'Support for specific initiatives that have already taken place.' },
   },
-  "fr": {
-    "title": "Avec le soutien de"
-  }
+  fr: {
+    title: 'Avec le soutien de',
+    grant: { name: 'Subvention institutionnelle', text: 'Soutien reçu pour le développement de Nos gusta la Ciencia · 2025–2026' },
+    institution: { name: 'Institutions partenaires', text: 'Des institutions qui nous offrent des espaces et des facilités pour mener nos activités.' },
+    project: { name: 'Projets avec soutien financier', text: 'Un soutien destiné à des initiatives précises déjà réalisées.' },
+  },
 })[lang];
 import { Image } from 'astro:assets';
 import partners from '../data/partners.json';
-type P = { name: string; detail: string | Tr; logo?: string };
+type P = { name: string; detail: string | Tr; logo?: string; type: 'grant' | 'institution' | 'project' };
 const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/partners/*', { eager: true });
 const logoOf = (f?: string) => (f ? logos[`../assets/partners/${f}`]?.default : undefined);
+const groups = (['grant', 'institution', 'project'] as const).map((type) => ({
+  type,
+  ...t[type],
+  items: (partners as P[]).filter((p) => p.type === type),
+}));
 ---
-<section class="container partners" aria-labelledby="aliados-t">
-  <h2 id="aliados-t" class="section-title" data-reveal>{t.title}</h2>
-  <ul>
-    {(partners as P[]).map((p, i) => {
-      const logo = logoOf(p.logo);
-      return (
-        <li data-reveal class="lift" style={`--i:${i}`}>
-          {logo
-            ? <Image src={logo} alt={p.name} height={84} densities={[1, 2]} class="logo" />
-            : <span class="name">{p.name}</span>}
-          {tr(p.detail, lang) && <span class="detail">{tr(p.detail, lang)}</span>}
+<section class="partners" aria-labelledby="aliados-t">
+  <div class="container">
+    <h2 id="aliados-t" class="section-title" data-reveal>{t.title}</h2>
+    <ol class="stack">
+      {groups.map((g, i) => (
+        <li style={`--i:${i}`} class:list={['group', `g-${g.type}`]}>
+          <article>
+            <div class:list={['logos', { many: g.items.length > 1 }]}>
+              {g.items.map((p) => {
+                const logo = logoOf(p.logo);
+                return (
+                  <span class="logo-box">
+                    {logo ? <Image src={logo} alt={p.name} height={g.items.length > 1 ? 72 : 120} densities={[1, 2]} class="logo" /> : <span class="name">{p.name}</span>}
+                  </span>
+                );
+              })}
+            </div>
+            <div class="body">
+              <p class="count">0{i + 1} / 0{groups.length}</p>
+              <h3>{g.name}</h3>
+              <p class="text">{g.text}</p>
+              {g.type !== 'institution' && g.items.map((p) => (
+                <p class="who">{p.name}{tr(p.detail, lang) && p.type === 'project' ? ` · ${tr(p.detail, lang)}` : ''}</p>
+              ))}
+            </div>
+          </article>
         </li>
-      );
-    })}
-  </ul>
+      ))}
+    </ol>
+  </div>
 </section>
 <style>
-  .partners { text-align: center; padding-bottom: 80px; }
-  .section-title { font-size: clamp(1.75rem, 3vw, 2.4rem); }
-  .sub { margin: 10px auto 0; max-width: 620px; }
-  ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
-  li { min-height: 104px; background: var(--white); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-  .name { font-weight: 600; color: var(--navy); }
-  .logo { display: block; height: 84px; width: auto; max-width: min(100%, 170px); object-fit: contain; }
-  .detail { font-size: .85rem; color: var(--muted); }
+  .partners { padding: clamp(56px, 7vw, 96px) 0 140px; border-top: 1px solid var(--line, #e2ebe7); }
+  .stack { list-style: none; margin: 36px 0 0; padding: 0; }
+  .group { position: sticky; top: calc(96px + var(--i) * 16px); margin-bottom: 24px; }
+  .group:last-child { margin-bottom: 0; }
+  article {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 340px; overflow: hidden;
+    background: #fff; border: 1px solid var(--line, #e2ebe7); border-radius: 28px;
+    box-shadow: 0 -10px 40px -20px rgba(15, 44, 58, .25), 0 14px 34px -14px rgba(15, 44, 58, .16);
+  }
+  .logos { display: flex; align-items: center; justify-content: center; padding: 32px; background: var(--sand); }
+  .logos.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; align-content: center; }
+  .logo-box { display: flex; align-items: center; justify-content: center; min-height: 104px; padding: 14px; background: #fff; border-radius: 18px; border: 1px solid var(--line, #e2ebe7); }
+  .logos:not(.many) .logo-box { padding: 28px 36px; border-radius: 24px; }
+  .logo { display: block; width: auto; max-width: 100%; height: auto; max-height: 120px; object-fit: contain; }
+  .many .logo { max-height: 72px; }
+  .name { font-weight: 600; color: var(--navy); text-align: center; }
+  .body { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 52px); }
+  .count { font-family: var(--font-head, inherit); font-weight: 600; font-size: .9rem; color: #5b7069; }
+  h3 { margin-top: 12px; font-family: var(--font-head, inherit); font-weight: 650; font-size: clamp(1.5rem, 2.4vw, 2.1rem); letter-spacing: -0.03em; }
+  .text { margin-top: 12px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.12rem); }
+  .who { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line, #e2ebe7); font-weight: 600; color: var(--green-ink); }
+  .g-grant .logos { background: #fdf3d8; }
+  .g-project .logos { background: #e6f5ec; }
+  @media (max-width: 760px) {
+    .group { top: calc(78px + var(--i) * 10px); margin-bottom: 18px; }
+    article { grid-template-columns: 1fr; min-height: 0; }
+    .logos { padding: 20px; }
+    .logos.many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .logo-box { min-height: 84px; }
+    .many .logo { max-height: 56px; }
+    .body { padding: 20px 22px 24px; }
+  }
 </style>

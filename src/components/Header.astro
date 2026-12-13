@@ -5,7 +5,6 @@ import SocialLinks from './SocialLinks.astro';
 import logo from '../assets/logo.png';
 import { getLang, SITE } from '../i18n';
 import LangSwitch from './LangSwitch.astro';
-import ThemeSwitch from './ThemeSwitch.astro';
 const lang = getLang(Astro);
 const t = ({
   "es": {
@@ -54,7 +53,6 @@ const links = [
   { href: '#noticias', label: t.news },
 ];
 ---
-<ThemeSwitch />
 <header class="site-header container">
   <a href="#inicio" class="brand">
     <Image src={logo} alt="" width={64} height={64} densities={[1, 2, 3]} loading="eager" />

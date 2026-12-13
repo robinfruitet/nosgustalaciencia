@@ -1,41 +1,48 @@
 [
   {
-    "name": "Fondo de Mujeres Bolivia",
+    "name": "Fondo de Mujeres Bolivia – Apthapi Jopueti",
     "detail": {
       "es": "Subvención",
       "en": "Grant",
       "fr": "Subvention"
     },
-    "logo": "fondo-mujeres-bolivia.png"
+    "logo": "fondo-mujeres-bolivia.png",
+    "type": "grant"
   },
   {
     "name": "WWF Bolivia",
     "detail": "Ciencia en Casa, 2022",
-    "logo": "wwf.png"
+    "logo": "wwf.png",
+    "type": "project"
   },
   {
     "name": "Universidad Católica Boliviana",
     "detail": "Santa Cruz · La Paz · Cochabamba",
-    "logo": "ucb.png"
+    "logo": "ucb.png",
+    "type": "institution"
   },
   {
     "name": "Universidad Privada Boliviana",
     "detail": "",
-    "logo": "upb.png"
+    "logo": "upb.png",
+    "type": "institution"
   },
   {
     "name": "Centro Boliviano Americano La Paz",
     "detail": "La Paz",
-    "logo": "cba-la-paz.png"
+    "logo": "cba-la-paz.png",
+    "type": "institution"
   },
   {
     "name": "Universidad Autónoma Juan Misael Saracho",
     "detail": "Tarija",
-    "logo": "uajms.png"
+    "logo": "uajms.png",
+    "type": "institution"
   },
   {
     "name": "UNICEF Bolivia",
     "detail": "",
-    "logo": "unicef.png"
+    "logo": "unicef.png",
+    "type": "institution"
   }
 ]

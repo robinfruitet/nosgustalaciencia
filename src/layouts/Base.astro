@@ -26,18 +26,11 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="nova">
   <head>
     <meta charset="utf-8" />
     <script is:inline>
-      (function () {
-        var d = document.documentElement; d.classList.add('js');
-        try {
-          var q = new URLSearchParams(location.search).get('design');
-          if (q === 'nova' || q === 'classic') localStorage.setItem('ngc-design', q);
-          if (localStorage.getItem('ngc-design') === 'nova') d.dataset.theme = 'nova';
-        } catch (e) {}
-      })();
+      document.documentElement.classList.add('js');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -45,7 +38,7 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
-    <meta name="theme-color" content="#FBF6EC" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />

@@ -116,7 +116,7 @@
 :root[data-theme='nova'] .pillars h3 { font-weight: 600; font-size: 1.3rem; }
 
 /* ---------- Tarjetas con borde fino ---------- */
-:root[data-theme='nova'] :is(.founders .card, .partners li, .news .list li, .news .empty) {
+:root[data-theme='nova'] :is(.founders .card, .news .list li, .news .empty) {
   border: 1px solid var(--line); box-shadow: var(--shadow);
 }
 :root[data-theme='nova'] .founders { border-block: 1px solid var(--line); }
@@ -255,17 +255,9 @@
   :root[data-theme='nova'] .bg-photo.is-on img { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { :root[data-theme='nova'] .bg-photo { transition: none; } }
-:root[data-theme='nova'] .map { position: relative; z-index: 2; flex: 0 1 auto; height: 100%; max-height: 640px; width: auto; max-width: 52%; margin: 0; aspect-ratio: 600 / 679; overflow: hidden; border-radius: 24px; }
+:root[data-theme='nova'] .map { position: relative; z-index: 2; flex: 0 1 auto; height: 100%; max-height: 640px; width: auto; max-width: 52%; margin: 0; aspect-ratio: 600 / 679; overflow: visible; border-radius: 24px; }
 :root[data-theme='nova'] .shape path:nth-of-type(2) { fill: rgba(255, 255, 255, .8); stroke: var(--mint); stroke-width: 4; }
 :root[data-theme='nova'] .shape path:nth-of-type(1) { fill: #000; opacity: .25; }
-:root[data-theme='nova'] .zoom { transition: transform .9s cubic-bezier(.5, 0, .3, 1); }
-:root[data-theme='nova'] .map:not(.is-zoomed) { overflow: visible; }
-:root[data-theme='nova'] .map.is-zoomed .zoom { transform: scale(1.9) translate(calc(50% - var(--ox)), calc(50% - var(--oy))); }
-:root[data-theme='nova'] .zoom-btn {
-  position: absolute; z-index: 3; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
-  border: 0; border-radius: 999px; background: rgba(255, 255, 255, .95); color: var(--navy); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
-}
-:root[data-theme='nova'] .zoom-btn[aria-pressed='true'] { background: var(--mint); }
 :root[data-theme='nova'] .panel {
   position: relative; z-index: 2; flex: 1 1 0; min-width: 0; max-width: 460px; margin-left: auto; padding: clamp(20px, 2.6vw, 32px);
   border-radius: 24px; color: #fff; background: rgba(15, 44, 58, .78);
@@ -279,11 +271,14 @@
 :root[data-theme='nova'] .city-name { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
 :root[data-theme='nova'] .panel .card .city p { color: #e8f1ee; }
 :root[data-theme='nova'] .landmark { border-radius: 16px; width: 56px; height: 56px; }
-@media (prefers-reduced-motion: reduce) { :root[data-theme='nova'] .zoom { transition: none; } }
 @media (max-width: 760px) {
   :root[data-theme='nova'] .map-track { margin-top: -64px; height: calc(100svh - 96px + 5 * 50svh); }
   :root[data-theme='nova'] .map-wrap { top: 80px; height: calc(100svh - 96px); min-height: 0; max-height: none; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px; border-radius: 24px; }
-  :root[data-theme='nova'] .map { height: auto; width: min(100%, 38svh * 600 / 679); max-width: none; flex: none; }
+  :root[data-theme='nova'] .map-wrap { padding-top: 34px; }
+  :root[data-theme='nova'] .map { height: auto; width: min(90%, 40svh * 600 / 679); max-width: none; flex: none; }
+  :root[data-theme='nova'] .traveler svg { width: 64px; }
+  :root[data-theme='nova'] .bg-photo img { transform: none !important; transition: none !important; }
+  :root[data-theme='nova'] .panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(15, 44, 58, .88); }
   :root[data-theme='nova'] .panel { flex: none; margin: 0; max-width: none; width: 100%; padding: 16px 18px; }
   :root[data-theme='nova'] .map-hint { display: none; }
   :root[data-theme='nova'] .card { margin-top: 10px; }
@@ -297,9 +292,6 @@
 :root[data-theme='nova'] .news .news-in { padding-top: clamp(64px, 8vw, 104px); }
 :root[data-theme='nova'] .news .list li, :root[data-theme='nova'] .news .empty { background: #fff; border-radius: var(--radius); }
 :root[data-theme='nova'] .news .date { font-family: var(--font-head); border-radius: 14px; }
-:root[data-theme='nova'] .partners { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 140px; }
-:root[data-theme='nova'] .partners li { border-radius: var(--radius); transition: transform .3s; }
-:root[data-theme='nova'] .partners li:hover { transform: translateY(-3px); }
 
 /* ---------- Apóyanos: la mascota se superpone al borde de la sección ---------- */
 :root[data-theme='nova'] .dark.on-dark {

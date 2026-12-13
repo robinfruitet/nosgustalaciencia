@@ -1,28 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Interruptor de diseño: «clásico» por defecto, «Nova» como alternativa.
-test('el botón cambia al diseño Nova y la elección se recuerda', async ({ page }) => {
-  await page.goto('/');
-  const html = page.locator('html');
-  const sw = page.locator('[data-theme-switch]');
-  await expect(html).not.toHaveAttribute('data-theme', 'nova');
-  await expect(sw).toHaveAttribute('aria-pressed', 'false');
-  await sw.click();
-  await expect(html).toHaveAttribute('data-theme', 'nova');
-  await expect(sw).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  await expect(html).toHaveAttribute('data-theme', 'nova');
-  await page.locator('[data-theme-switch]').click();
-  await expect(html).not.toHaveAttribute('data-theme', 'nova');
-});
-
+// Diseño único (Nova): accesible y sin desbordes en los tres idiomas, en móvil y escritorio.
 for (const path of ['/', '/en/', '/fr/']) {
   for (const width of [1280, 390]) {
-    test(`Nova ${path} ${width}px: accesible y sin desbordes`, async ({ page }) => {
+    test(`${path} ${width}px: accesible y sin desbordes`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto(`${path}?design=nova`);
+      await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'nova');
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
@@ -34,13 +19,20 @@ for (const path of ['/', '/en/', '/fr/']) {
   }
 }
 
-test('Nova: el mapa se acerca y el botón «volver arriba» funciona', async ({ page }) => {
-  await page.goto('/?design=nova');
-  const zoom = page.locator('[data-zoom]');
-  await zoom.scrollIntoViewIfNeeded();
-  await zoom.click();
-  await expect(zoom).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.map')).toHaveClass(/is-zoomed/);
+test('al bajar por el mapa se viaja de ciudad en ciudad', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const track = page.locator('[data-map-track]');
+  const { top, run } = await track.evaluate((t) => ({ top: t.getBoundingClientRect().top + scrollY, run: t.offsetHeight - document.querySelector<HTMLElement>('[data-map]')!.offsetHeight }));
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(top + run * 0.9));
+  await expect(page.locator('[data-city]').last()).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(top + run * 0.1));
+  await expect(page.locator('[data-city]').first()).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('el botón «volver arriba» aparece y sube al inicio', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, 3000));
   const top = page.locator('[data-to-top]');
   await expect(top).toHaveClass(/is-shown/);
   await top.click();
