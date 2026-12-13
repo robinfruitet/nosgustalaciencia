@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
+import Mascot from './Mascot.astro';
 const pillars = [
-  { icon: 'flask', title: 'Biología', text: 'Laboratorio de verdad: microscopios, microbiología y extracción de ADN vegetal.', bg: '#CDEFD9', fg: '#0F5D4A' },
-  { icon: 'robot', title: 'Robótica', text: 'Desde cero, sin experiencia previa: armamos y programamos nuestros propios robots.', bg: '#BFE6EA', fg: '#0E5F68' },
-  { icon: 'code', title: 'Programación', text: 'Web, videojuegos, Python e inteligencia artificial.', bg: '#D9D3F3', fg: '#4B3C99' },
+  { mascot: 'bio', icon: 'flask', title: 'Biología', text: 'Laboratorio de verdad: microscopios, microbiología y extracción de ADN vegetal.', bg: '#CDEFD9', fg: '#0F5D4A' },
+  { mascot: 'robot', icon: 'robot', title: 'Robótica', text: 'Desde cero, sin experiencia previa: armamos y programamos nuestros propios robots.', bg: '#BFE6EA', fg: '#0E5F68' },
+  { mascot: 'code', icon: 'code', title: 'Programación', text: 'Web, videojuegos, Python e inteligencia artificial.', bg: '#D9D3F3', fg: '#4B3C99' },
   { icon: 'people', title: 'Mentores', text: 'Científicos jóvenes que inspiran a la próxima generación.', bg: '#F8DFA6', fg: '#7A4E00' },
 ];
 ---
@@ -12,7 +13,9 @@ const pillars = [
   <ul class="pillars">
     {pillars.map((p, i) => (
       <li data-reveal style={`--i:${i}`}>
-        <span class="badge" style={`background:${p.bg};color:${p.fg}`}><Icon name={p.icon} size={36} /></span>
+        {p.mascot
+          ? <span class="badge badge--mascot" style={`background:${p.bg}`}><Mascot variant={p.mascot as 'bio'} size={104} /></span>
+          : <span class="badge" style={`background:${p.bg};color:${p.fg}`}><Icon name={p.icon} size={44} /></span>}
         <h3>{p.title}</h3>
         <p>{p.text}</p>
       </li>
@@ -24,7 +27,8 @@ const pillars = [
   .pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 0; }
   li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 0 16px; }
   li + li { border-left: 1px solid #e5dcc8; }
-  .badge { width: 76px; height: 76px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+  .badge { width: 120px; height: 120px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+  .badge--mascot { overflow: visible; }
   h3 { font-weight: 600; font-size: 1.125rem; }
   p { font-size: .95rem; line-height: 1.5; max-width: 230px; }
   @media (max-width: 860px) {

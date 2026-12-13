@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import Mascot from './Mascot.astro';
 import SocialLinks from './SocialLinks.astro';
 import news from '../data/news.json';
 type Item = { date: string; title: string; summary: string; url?: string };
@@ -19,7 +19,7 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
     </ul>
   ) : (
     <div class="empty" data-reveal>
-      <span class="cal" aria-hidden="true"><Icon name="calendar" size={32} /></span>
+      <span class="cal"><Mascot variant="bio" size={110} /></span>
       <div>
         <p class="empty-title">Muy pronto anunciaremos los próximos talleres.</p>
         <p>Síguenos en redes para enterarte primero de las fechas e inscripciones.</p>
@@ -37,5 +37,5 @@ const fmt = new Intl.DateTimeFormat('es-BO', { day: 'numeric', month: 'short', t
   .empty { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; background: var(--white); border-radius: var(--radius); padding: 24px; }
   .empty > div { flex: 1 1 300px; }
   .empty-title { font-weight: 600; color: var(--navy); font-size: 1.1rem; }
-  .cal { width: 64px; height: 64px; border-radius: 16px; background: #e3f6ea; color: #0f5d4a; display: flex; align-items: center; justify-content: center; }
+  .cal { flex: none; }
 </style>

@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
 import SocialLinks from './SocialLinks.astro';
 import site from '../data/site.json';
@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
         <a class="btn btn--outline-mint" href={site.contactUrl} target="_blank" rel="noopener">Otro motivo</a>
       </div>
     </div>
-    <svg class="atom spin-slow" width="200" height="200" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#C9E8B5" stroke-width="3"><ellipse cx="50" cy="50" rx="44" ry="17" /><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(-60 50 50)" /></g><circle cx="50" cy="50" r="9" fill="#9BDDB0" /><circle cx="86" cy="12" r="3" fill="#F2C14E" /></svg>
+    <div class="hello" data-reveal="zoom"><Mascot variant="wave" size={220} /></div>
   </section>
   <footer class="footer">
     <div class="container row">
@@ -38,7 +38,9 @@ const year = new Date().getFullYear();
   .section-title { color: var(--white); max-width: 760px; font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
   .lead { margin-top: 14px; max-width: 600px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .atom { flex: none; margin: 0 auto; }
+  .hello { flex: none; margin: 0 auto; }
+  .hello { width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, #FBF6EC 0 58%, rgba(251,246,236,0) 59%); display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 700px) { .hello { width: 190px; height: 190px; } }
   .footer { border-top: 1px solid var(--navy-2); }
   .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-block: 32px; }
   .follow { display: flex; align-items: center; gap: 14px; font-weight: 600; color: var(--white); }
@@ -46,7 +48,5 @@ const year = new Date().getFullYear();
   .langs { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; font-size: .9rem; }
   .langs a, .langs span { display: inline-block; padding: 10px; color: #b9ccc6; }
   .langs a[aria-current] { color: var(--white); font-weight: 700; }
-  @media (max-width: 700px) { .atom { display: none; } }
-  @media (prefers-reduced-motion: no-preference) { .spin-slow { animation: spin 24s linear infinite; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 700px) { .hello :global(svg) { width: 160px; height: 160px; } }
 </style>

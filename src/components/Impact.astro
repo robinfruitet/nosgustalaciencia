@@ -1,5 +1,6 @@
 ---
 import Wave from './Wave.astro';
+import Mascot from './Mascot.astro';
 import stats from '../data/stats.json';
 const total = Object.values(stats.studentsByYear).reduce((a, b) => a + b, 0);
 const totalLabel = `${Math.floor(total / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '+';
@@ -14,8 +15,13 @@ const figures = [
 <section id="impacto" class="impact" aria-labelledby="impacto-t">
   <Wave variant={1} fill="var(--cream)" />
   <div class="container inner">
+    <div class="head">
+    <div>
     <h2 id="impacto-t" class="section-title" data-reveal>Nuestro impacto</h2>
     <p class="lead intro" data-reveal>Cada taller enciende una vocación. Quienes ayer descubrieron la ciencia con nosotras hoy son biotecnólogos, ingenieros y becarios en el extranjero… <strong>y los profes de la nueva generación.</strong></p>
+    </div>
+    <div class="scene" data-reveal="zoom"><Mascot variant="code" size={190} /></div>
+    </div>
     <ul class="figures">
       {figures.map((f, i) => <li data-reveal class="lift" style={`--i:${i}`}><span class="n" {...(f.count ? { 'data-count': f.count, 'data-suffix': f.suffix } : {})}>{f.n}</span><span class="l">{f.label}</span></li>)}
     </ul>
@@ -25,6 +31,9 @@ const figures = [
 <style>
   .impact { background: var(--sand); padding-bottom: 96px; }
   .inner { padding-top: 32px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .scene { flex: none; }
+  @media (max-width: 640px) { .head { flex-direction: column-reverse; align-items: flex-start; } .scene :global(svg) { width: 150px; height: 150px; } }
   .intro { margin-top: 12px; max-width: 780px; }
   .intro strong { color: var(--teal); }
   .figures { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

@@ -1,5 +1,6 @@
 ---
 import Photo from './Photo.astro';
+import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
 import projects from '../data/projects.json';
 const palette: Record<string, { bg: string; soft: string; fg: string }> = {
@@ -12,8 +13,13 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
 <section id="proyectos" class="projects" aria-labelledby="proyectos-t">
   <Wave variant={2} fill="var(--sand)" />
   <div class="container inner">
+    <div class="head">
+    <div>
     <h2 id="proyectos-t" class="section-title" data-reveal>Nuestros proyectos</h2>
     <p class="free" data-reveal><strong>Los estudiantes no pagan nada.</strong> Materiales, talleres y refrigerios corren por nuestra cuenta, gracias a aliados que creen en la ciencia. Solo tienen que venir.</p>
+    </div>
+    <div class="scene" data-reveal="zoom"><Mascot variant="robot" size={180} /></div>
+    </div>
     <ul class="grid">
       {projects.map((p, i) => {
         const c = palette[p.color];
@@ -37,6 +43,9 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
 </section>
 <style>
   .inner { padding-top: 32px; padding-bottom: 88px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .scene { flex: none; }
+  @media (max-width: 640px) { .head { flex-direction: column-reverse; align-items: flex-start; } .scene :global(svg) { width: 140px; height: 140px; } }
   .free { margin-top: 16px; display: inline-block; background: #e3f6ea; border-radius: 18px; padding: 12px 18px; max-width: 860px; }
   .free strong { color: #0f5d4a; }
   .grid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
