@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import Wave from './Wave.astro';
 import Photo from './Photo.astro';
+import site from '../data/site.json';
 const steps = [
   { t: 'Descubre', icon: 'microscope', d: 'Todo comienza con una pregunta, un experimento o una idea.' },
   { t: 'Elige', icon: 'flask', d: 'Conocen disciplinas y oportunidades que quizás nunca habían imaginado.' },
@@ -21,8 +22,12 @@ const steps = [
       </div>
       <div class="visual" data-reveal="zoom">
         <div class="blob-accent morph" aria-hidden="true"></div>
-        <div class="photo morph">
-          <Photo src="ciudadela.jpg" alt="Grupo de estudiantes de Ciencia en Ciudadela mostrando sus certificados junto a los mentores" pos="50% 55%" sizes="(max-width: 860px) 92vw, 520px" />
+        <div class="video" data-yt={site.video.youtubeId} data-title={site.video.title}>
+          <button type="button" class="play" aria-label={`Reproducir: ${site.video.title}`}>
+            <Photo src="ciudadela.jpg" alt="" pos="50% 55%" sizes="(max-width: 860px) 92vw, 540px" />
+            <span class="play-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+            <span class="play-label" aria-hidden="true">Ver video</span>
+          </button>
         </div>
         <svg class="bulb" width="70" height="90" viewBox="0 0 24 30" fill="none" stroke="#0F2C3A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 20a7 7 0 1 1 8 0v3H8z" fill="#FBEFB8" /><path d="M9 26h6M10 29h4M12 1v2M3 5l1.5 1.5M21 5l-1.5 1.5" /></svg>
       </div>
@@ -50,8 +55,15 @@ const steps = [
   .text .quote { margin-top: 14px; max-width: 520px; font-weight: 600; color: var(--green-ink); }
   .text .btn { margin-top: 28px; }
   .visual { flex: 1 1 380px; min-width: 0; position: relative; max-width: 540px; margin: 0 auto; }
-  .photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; background: #d8e9df; }
-  .photo :global(picture), .photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 28px; background: var(--navy); box-shadow: 0 0 0 8px var(--white); }
+  .play { all: unset; position: absolute; inset: 0; cursor: pointer; display: block; }
+  .play:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+  .play :global(picture), .play :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,44,58,0) 40%, rgba(15,44,58,.55)); }
+  .play-ico { position: absolute; z-index: 1; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 999px; background: var(--mint); color: var(--navy); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(15,44,58,.35); transition: transform .2s; }
+  .play:hover .play-ico { transform: scale(1.08); }
+  .play-label { position: absolute; z-index: 1; left: 20px; bottom: 16px; color: var(--white); font-weight: 700; }
+  .video :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .blob-accent { position: absolute; right: -16px; top: -20px; width: 150px; height: 150px; border-radius: 60% 40% 55% 45%; background: var(--mint); opacity: .7; }
   .bulb { position: absolute; right: -6px; top: -10px; }
   .path-title { margin-top: 72px; font-size: 1.5rem; text-align: center; }
@@ -74,3 +86,17 @@ const steps = [
     .path p { max-width: none; }
   }
 </style>
+<script>
+  // Video de YouTube "ligero": solo se carga el reproductor cuando la persona hace clic.
+  document.querySelectorAll<HTMLElement>('.video[data-yt]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      f.title = box.dataset.title ?? 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>
