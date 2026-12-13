@@ -3,6 +3,9 @@
 ---
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Electrones de las mascotas: todos arrancan juntos (misma hora del documento) para que la copia
+  // de adelante y la de atrás de cada uno vayan sincronizadas.
+  if (!reduce) document.querySelectorAll<SVGAnimationElement>('.orbit-motion').forEach((a) => a.beginElement());
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
   const counters = document.querySelectorAll<HTMLElement>('[data-count]');
   const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
