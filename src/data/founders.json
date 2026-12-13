@@ -36,5 +36,24 @@
       "fr": "Biologiste bolivienne qui a participé à Nos gusta la Ciencia dès ses débuts, en apportant des idées, de l'initiative et du travail pour donner forme au projet. Elle a joué un rôle essentiel dans la constitution de la première équipe et dans la construction d'une communauté qui voulait rapprocher la science de davantage de jeunes en Bolivie."
     },
     "photo": "daniela.jpg"
+  },
+  {
+    "name": "Emily",
+    "role": {
+      "es": "Directora",
+      "en": "Director",
+      "fr": "Directrice"
+    },
+    "title": {
+      "es": "Ingeniería Química",
+      "en": "Chemical Engineering",
+      "fr": "Génie chimique"
+    },
+    "bio": {
+      "es": "Estudiante de Ingeniería Química que hoy dirige Nos gusta la Ciencia.",
+      "en": "A Chemical Engineering student who now leads Nos gusta la Ciencia.",
+      "fr": "Étudiante en génie chimique, elle dirige aujourd'hui Nos gusta la Ciencia."
+    },
+    "photo": null
   }
 ]

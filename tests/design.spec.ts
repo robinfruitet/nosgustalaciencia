@@ -66,3 +66,22 @@ test('el menú sigue la sección visible al hacer scroll (escritorio)', async ({
   await page.evaluate(() => { const el = document.getElementById('proyectos')!; window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); });
   await expect(page.locator('.links a[href="#proyectos"]')).toHaveAttribute('aria-current', 'location');
 });
+
+test('mapa: el panel de la ciudad se ve entero en escritorios bajos (zoom 110–150 %)', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'solo escritorio');
+  for (const [w, h] of [[1280, 700], [1152, 640], [960, 600], [1280, 520]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/');
+    await page.evaluate(() => { const el = document.querySelector('[data-map-track]')!; window.scrollTo(0, el.getBoundingClientRect().top + scrollY); });
+    for (let i = 0; i < 5; i++) {
+      await page.locator('[data-map] .pin').nth(i).click();
+      await page.waitForTimeout(900);
+      const over = await page.evaluate(() => {
+        const wrap = document.querySelector('.map-wrap')!.getBoundingClientRect();
+        const city = [...document.querySelectorAll<HTMLElement>('.card .city')].find((x) => !x.hidden)!.getBoundingClientRect();
+        return city.bottom - wrap.bottom;
+      });
+      expect(over, `${w}x${h} ciudad ${i}`).toBeLessThanOrEqual(0);
+    }
+  }
+});
