@@ -9,8 +9,8 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <section id="fundadoras" class="founders" aria-labelledby="fundadoras-t">
   <Wave variant={2} fill="var(--sand)" />
   <div class="container inner">
+    <p class="eyebrow" data-reveal>Quiénes somos</p>
     <h2 id="fundadoras-t" class="section-title" data-reveal>Las fundadoras</h2>
-    <p class="lead sub" data-reveal>Dos biólogas que decidieron abrir a otros jóvenes las puertas que a ellas les costó encontrar.</p>
     <ul class="cards">
       {list.map((f, i) => (
         <li data-reveal style={`--i:${i}`}>

@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import team from '../assets/team.webp';
+import site from '../data/site.json';
 ---
 <section id="mentores" class="container mentors" aria-labelledby="mentores-t">
   <div class="visual" data-reveal="left">
@@ -11,13 +12,18 @@ import team from '../assets/team.webp';
       alt="Ilustración del equipo de mentores de Nos gusta la Ciencia con la polera del programa, en una terraza de la ciudad" class="team" />
   </div>
   <div class="text" data-reveal="right">
-    <h2 id="mentores-t" class="section-title">Nuestros mentores</h2>
+    <p class="eyebrow">Nuestros mentores</p>
+    <h2 id="mentores-t" class="section-title">La ciencia se comparte. El conocimiento se multiplica.</h2>
     <span class="underline-bar" aria-hidden="true"></span>
-    <p class="lead">Un día estuvieron sentados del otro lado del aula. Hoy son biólogos, ingenieros y programadores, algunos becados en el extranjero, y dedican sus sábados a que otros descubran lo mismo que ellos.</p>
-    <ul class="points">
-      <li><span class="tick"><Icon name="check" size={16} /></span><span><strong>Voluntarios</strong> en Santa Cruz, Cochabamba, La Paz, Sucre y Tarija</span></li>
-      <li><span class="tick"><Icon name="check" size={16} /></span><span><strong>Ayer alumnos, hoy mentores:</strong> la ciencia se multiplica</span></li>
-    </ul>
+    <p class="lead">Detrás de Nos gusta la Ciencia existe una comunidad de personas que creen en el valor de compartir lo que saben.</p>
+    <p>Nuestros mentores son estudiantes universitarios, científicos y profesionales de distintas disciplinas que dedican parte de su tiempo a acompañar a las nuevas generaciones.</p>
+    <p>Muchos de ellos conocen NGC <strong>desde el otro lado del aula</strong>: participaron en nuestros talleres y, con el tiempo, decidieron regresar para compartir sus conocimientos y experiencias.</p>
+    <p>Hoy contribuyen a construir nuevas oportunidades para otros jóvenes en Bolivia.</p>
+    <div class="join">
+      <p class="join-title">¿Quieres formar parte de nuestra comunidad?</p>
+      <p>Si eres estudiante universitario, científico o profesional y te gustaría compartir tus conocimientos, tu experiencia puede inspirar a alguien más.</p>
+      <a class="btn btn--primary" href={site.contactUrl} target="_blank" rel="noopener">Quiero ser mentor <Icon name="arrow" size={16} /></a>
+    </div>
   </div>
 </section>
 <style>
@@ -27,9 +33,12 @@ import team from '../assets/team.webp';
   .b2 { position: absolute; right: -16px; top: -20px; width: 130px; height: 130px; border-radius: 45% 55% 40% 60%; background: var(--mint); opacity: .8; }
   .visual :global(.team) { position: relative; width: 100%; height: auto; border-radius: 48px 140px 64px 160px / 48px 100px 64px 120px; box-shadow: 0 0 0 10px var(--cream); }
   .text { flex: 1 1 340px; min-width: 0; }
-  .lead { margin-top: 22px; }
-  .points { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-  .points li { display: flex; gap: 12px; align-items: center; }
-  .tick { flex: none; width: 32px; height: 32px; border-radius: 999px; background: #cdefd9; color: #0f5d4a; display: flex; align-items: center; justify-content: center; }
+  .lead { margin-top: 22px; font-weight: 500; color: var(--navy); }
+  .text > p:not(.eyebrow) + p { margin-top: 12px; }
+  .text strong { color: var(--teal); }
+  .join { margin-top: 26px; background: var(--white); border-radius: 24px; padding: 22px 24px; border-left: 6px solid var(--green); }
+  .join-title { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+  .join p + p { margin-top: 6px; }
+  .join .btn { margin-top: 16px; }
   @media (max-width: 600px) { .b1, .b2 { display: none; } }
 </style>

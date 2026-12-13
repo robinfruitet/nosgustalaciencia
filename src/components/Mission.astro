@@ -3,10 +3,10 @@ import Icon from './Icon.astro';
 import Wave from './Wave.astro';
 import Photo from './Photo.astro';
 const steps = [
-  { t: 'Descubre', icon: 'microscope', d: 'En talleres gratuitos, cada joven descubre la ciencia y la tecnología con sus propias manos.' },
-  { t: 'Elige', icon: 'flask', d: 'Con información y referentes cercanos, elige si estudiar una carrera científica y no convencional.' },
-  { t: 'Vuela', icon: 'rocket', d: 'Estudia una carrera científica, en Bolivia o con una beca en el extranjero.' },
-  { t: 'Vuelve', icon: 'heart', d: 'Regresa para compartir lo aprendido y abrir el camino a la nueva generación.' },
+  { t: 'Descubre', icon: 'microscope', d: 'Todo comienza con una pregunta, un experimento o una idea. En nuestros talleres, los estudiantes exploran la ciencia y la tecnología de manera práctica y participativa.' },
+  { t: 'Elige', icon: 'flask', d: 'Conocen nuevas disciplinas, intercambian experiencias con científicos y descubren oportunidades académicas y profesionales que quizás nunca habían imaginado.' },
+  { t: 'Vuela', icon: 'rocket', d: 'La curiosidad se convierte en motivación para continuar aprendiendo, acceder a estudios superiores y construir su propio camino en el mundo científico y tecnológico.' },
+  { t: 'Comparte', icon: 'heart', d: 'Quienes un día participaron como estudiantes pueden regresar como mentores, compartir sus experiencias e inspirar a quienes comienzan.' },
 ];
 ---
 <section id="nosotras" class="mission" aria-labelledby="mision-t">
@@ -14,10 +14,13 @@ const steps = [
   <div class="container">
     <div class="top">
       <div class="text" data-reveal="left">
-        <h2 id="mision-t" class="section-title">Nuestra misión</h2>
+        <p class="eyebrow">Nuestra misión</p>
+        <h2 id="mision-t" class="section-title">La curiosidad puede ser el comienzo de un gran camino.</h2>
         <span class="underline-bar" aria-hidden="true"></span>
-        <p class="lead">Abrir a cada joven un camino hacia la ciencia: desde el primer experimento hasta el día en que vuelve para enseñar.</p>
-        <a class="btn btn--outline" href="#fundadoras">Conoce a las fundadoras <Icon name="arrow" size={16} /></a>
+        <p class="lead">Queremos que más jóvenes en Bolivia tengan la oportunidad de descubrir la ciencia, acercarse a la tecnología y explorar posibilidades para su futuro.</p>
+        <p class="body">A través de talleres gratuitos y experiencias de aprendizaje práctico, buscamos despertar vocaciones, compartir conocimientos y acercar a los estudiantes a personas que han convertido su pasión por la ciencia en una profesión.</p>
+        <p class="quote">Porque descubrir algo nuevo puede cambiar la manera en que un joven imagina su futuro.</p>
+        <a class="btn btn--outline" href="#fundadoras">Conoce a nuestras fundadoras <Icon name="arrow" size={16} /></a>
       </div>
       <div class="visual" data-reveal="zoom">
         <div class="blob-accent morph" aria-hidden="true"></div>
@@ -29,6 +32,7 @@ const steps = [
     </div>
 
     <h3 class="path-title" data-reveal>El camino Nos gusta la Ciencia</h3>
+    <p class="path-intro" data-reveal>No se trata solamente de aprender ciencia durante un taller. Se trata de descubrir nuevas posibilidades, encontrar inspiración y compartir lo aprendido con los demás.</p>
     <ol class="path">
       <svg class="road" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M20 60 C 150 0, 250 120, 375 60 S 600 0, 625 60 S 850 120, 980 60" fill="none" stroke="#3FAE7C" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" /></svg>
       {steps.map((s, i) => (
@@ -46,6 +50,8 @@ const steps = [
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; }
   .text { flex: 1 1 380px; min-width: 0; }
   .text .lead { margin-top: 18px; max-width: 520px; font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 500; color: var(--navy); }
+  .text .body { margin-top: 14px; max-width: 520px; }
+  .text .quote { margin-top: 14px; max-width: 520px; font-weight: 600; color: var(--green-ink); }
   .text .btn { margin-top: 28px; }
   .visual { flex: 1 1 380px; min-width: 0; position: relative; max-width: 540px; margin: 0 auto; }
   .photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; background: #d8e9df; }
@@ -53,7 +59,8 @@ const steps = [
   .blob-accent { position: absolute; right: -16px; top: -20px; width: 150px; height: 150px; border-radius: 60% 40% 55% 45%; background: var(--mint); opacity: .7; }
   .bulb { position: absolute; right: -6px; top: -10px; }
   .path-title { margin-top: 72px; font-size: 1.5rem; text-align: center; }
-  .path { position: relative; list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .path-intro { margin: 12px auto 0; max-width: 640px; text-align: center; }
+  .path { position: relative; list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .road { position: absolute; left: 6%; right: 6%; top: 0; width: 88%; height: 76px; }
   .path li { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
   .node { position: relative; width: 76px; height: 76px; border-radius: 999px; background: var(--navy); color: var(--mint); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--sand); }

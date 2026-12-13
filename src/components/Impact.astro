@@ -6,10 +6,12 @@ import stats from '../data/stats.json';
 const total = Object.values(stats.studentsByYear).reduce((a, b) => a + b, 0);
 const totalLabel = `${Math.floor(total / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '+';
 const years = new Date().getFullYear() - 2019;
+const WORDS: Record<number, string> = { 7: 'Siete', 8: 'Ocho', 9: 'Nueve', 10: 'Diez', 11: 'Once', 12: 'Doce' };
+const yearsWord = WORDS[years] ?? `${years}`;
 const figures = [
-  { n: totalLabel, label: 'estudiantes formados', count: Math.floor(total / 100) * 100, suffix: '+' },
+  { n: totalLabel, label: 'estudiantes participantes', count: Math.floor(total / 100) * 100, suffix: '+' },
   { n: '5', count: 5, suffix: '', label: 'ciudades: Santa Cruz, Cochabamba, La Paz, Sucre y Tarija' },
-  { n: `${years} años`, count: years, suffix: ' años', label: 'sin parar, desde julio de 2019' },
+  { n: `${years} años`, count: years, suffix: ' años', label: 'de trayectoria, desde julio de 2019' },
   { n: '100%', count: 100, suffix: '%', label: 'gratuito para los estudiantes' },
 ];
 ---
@@ -18,8 +20,10 @@ const figures = [
   <div class="container inner">
     <div class="head">
     <div>
-    <h2 id="impacto-t" class="section-title" data-reveal>Nuestro impacto</h2>
-    <p class="lead intro" data-reveal>Cada taller enciende una vocación. Quienes ayer descubrieron la ciencia con nosotras hoy son biotecnólogos, ingenieros y becarios en el extranjero… <strong>y los profes de la nueva generación.</strong></p>
+    <p class="eyebrow" data-reveal>Nuestro impacto</p>
+    <h2 id="impacto-t" class="section-title" data-reveal>{yearsWord} años acercando la ciencia a nuevas generaciones.</h2>
+    <p class="lead intro" data-reveal>Detrás de cada cifra hay estudiantes que descubrieron una nueva disciplina, participaron en su primer experimento, construyeron un robot o encontraron inspiración para continuar sus estudios.</p>
+    <p class="intro" data-reveal>Desde Santa Cruz hasta otras ciudades de Bolivia, Nos gusta la Ciencia ha construido una comunidad que demuestra que el interés por aprender y compartir conocimientos no tiene fronteras.</p>
     </div>
     <div class="scene" data-reveal="zoom"><Mascot variant="code" size={190} /></div>
     </div>
@@ -27,6 +31,7 @@ const figures = [
       {figures.map((f, i) => <li data-reveal class="lift" style={`--i:${i}`}><span class="n" {...(f.count ? { 'data-count': f.count, 'data-suffix': f.suffix } : {})}>{f.n}</span><span class="l">{f.label}</span></li>)}
     </ul>
     <BoliviaMap />
+    <p class="closing" data-reveal>Nuestro mayor impacto no está solamente en los talleres que realizamos, sino también en lo que sucede después: <strong>estudiantes que continúan su formación, jóvenes que se convierten en profesionales y antiguos participantes que regresan para compartir sus conocimientos.</strong></p>
 
   </div>
 </section>
@@ -37,7 +42,8 @@ const figures = [
   .scene { flex: none; }
   @media (max-width: 640px) { .head { flex-direction: column-reverse; align-items: flex-start; } .scene :global(svg) { width: 150px; height: 150px; } }
   .intro { margin-top: 12px; max-width: 780px; }
-  .intro strong { color: var(--teal); }
+  .closing { margin: 48px auto 0; max-width: 820px; text-align: center; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; }
+  .closing strong { color: var(--teal); }
   .figures { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .figures li { background: var(--white); border-radius: var(--radius); padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; }
   .n { font-weight: 800; font-size: clamp(2rem, 3.6vw, 3rem); color: var(--teal); line-height: 1; }

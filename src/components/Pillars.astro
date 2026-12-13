@@ -2,10 +2,10 @@
 import Icon from './Icon.astro';
 import Mascot from './Mascot.astro';
 const pillars = [
-  { mascot: 'bio', icon: 'flask', title: 'Biología', text: 'Laboratorio de verdad: microscopios, microbiología y extracción de ADN vegetal.', bg: '#CDEFD9', fg: '#0F5D4A' },
-  { mascot: 'robot', icon: 'robot', title: 'Robótica', text: 'Desde cero, sin experiencia previa: armamos y programamos nuestros propios robots.', bg: '#BFE6EA', fg: '#0E5F68' },
-  { mascot: 'code', icon: 'code', title: 'Programación', text: 'Web, videojuegos, Python e inteligencia artificial.', bg: '#D9D3F3', fg: '#4B3C99' },
-  { icon: 'people', title: 'Mentores', text: 'Científicos jóvenes que inspiran a la próxima generación.', bg: '#F8DFA6', fg: '#7A4E00' },
+  { mascot: 'bio', icon: 'flask', title: 'Biología', text: 'De la teoría a la práctica: experimentamos en un laboratorio, conocemos a través de la observación microscópica, microbiología y extracción de ADN vegetal. La ciencia se descubre experimentando.', bg: '#CDEFD9', fg: '#0F5D4A' },
+  { mascot: 'robot', icon: 'robot', title: 'Robótica', text: 'Imaginar, construir y programar. Acercamos la robótica a los jóvenes mediante experiencias prácticas en las que pueden desarrollar sus propias creaciones, incluso sin conocimientos previos.', bg: '#BFE6EA', fg: '#0E5F68' },
+  { mascot: 'code', icon: 'code', title: 'Programación', text: 'De una idea a una creación digital. Los estudiantes descubren la programación, el desarrollo web, los videojuegos, Python y nuevas herramientas tecnológicas.', bg: '#D9D3F3', fg: '#4B3C99' },
+  { icon: 'people', title: 'Mentores', text: 'Detrás de cada experiencia hay personas que comparten lo que saben. Nuestros mentores son jóvenes científicos y profesionales que dedican su tiempo a inspirar y acompañar a las nuevas generaciones.', bg: '#F8DFA6', fg: '#7A4E00' },
 ];
 ---
 <section aria-labelledby="pilares-t" class="container pillars-wrap">
@@ -30,9 +30,13 @@ const pillars = [
   .badge { width: 120px; height: 120px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
   .badge--mascot { overflow: visible; }
   h3 { font-weight: 600; font-size: 1.125rem; }
-  p { font-size: .95rem; line-height: 1.5; max-width: 230px; }
+  p { font-size: .95rem; line-height: 1.5; max-width: 260px; }
   @media (max-width: 860px) {
     .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     li + li { border-left: 0; }
+  }
+  @media (max-width: 560px) {
+    .pillars { grid-template-columns: 1fr; }
+    p { max-width: 340px; }
   }
 </style>

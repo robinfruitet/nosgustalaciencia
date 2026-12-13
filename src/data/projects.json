@@ -5,43 +5,48 @@
     "tag": "3 meses · solo chicas",
     "color": "violet",
     "icon": "code",
-    "description": "Tres meses de sábados para pasar de cero a crear tecnología: páginas web, videojuegos, Python e inteligencia artificial. Se gradúan presentando una solución real para un problema de su comunidad.",
     "images": [
       {
         "src": "club.jpg",
         "alt": "Chicas del Club de Chicas Programadoras en una sala de computadoras",
         "pos": "50% 62%"
       }
+    ],
+    "hook": "Tres meses para descubrir el mundo de la tecnología y pasar de ser usuarias a creadoras.",
+    "text": [
+      "A través de talleres prácticos, las participantes aprenden a desarrollar páginas web, videojuegos y programas utilizando herramientas como Python e inteligencia artificial.",
+      "El programa culmina con la presentación de soluciones tecnológicas a problemas identificados en sus propias comunidades."
     ]
   },
   {
-    "id": "ciencia-en-ciudadela",
-    "title": "Ciencia en Ciudadela",
-    "tag": "3 días intensivos",
+    "id": "bioweek",
+    "title": "BIOweek",
+    "tag": "Fin de semana · biología",
     "color": "green",
     "icon": "flask",
-    "description": "Tres días con las manos en la ciencia: biología, robótica y programación. Cierra con un científico invitado que cuenta su camino, sus becas y lo que hace hoy.",
+    "hook": "Una experiencia de inmersión en el mundo de la biología.",
+    "text": [
+      "Durante un fin de semana, los estudiantes se acercan al trabajo científico mediante experimentos, prácticas de laboratorio, observación microscópica y actividades que les permiten descubrir la biología desde una perspectiva diferente."
+    ],
     "images": [
       {
-        "src": "ciudadela.jpg",
-        "alt": "Grupo de estudiantes de Ciencia en Ciudadela mostrando sus certificados junto a los mentores",
-        "pos": "50% 55%"
+        "src": "bioweek.jpg",
+        "alt": "Estudiantes de BIOweek con batas de laboratorio alrededor de una mesa de laboratorio",
+        "pos": "50% 52%"
       }
     ]
   },
   {
-    "id": "bio-week-robo-week",
-    "title": "Bio Week y Robo Week",
-    "tag": "Fin de semana",
+    "id": "roboweek",
+    "title": "ROBOweek",
+    "tag": "Fin de semana · robótica",
     "color": "teal",
     "icon": "robot",
-    "description": "Un fin de semana de inmersión total en biología o en robótica. El nombre lo eligieron los propios estudiantes de Santa Cruz.",
+    "hook": "Construir, experimentar y programar.",
+    "text": [
+      "Un espacio de aprendizaje práctico donde los estudiantes descubren los fundamentos de la robótica, desarrollan sus habilidades tecnológicas y experimentan con sus propias creaciones."
+    ],
     "images": [
-      {
-        "src": "bioweek.jpg",
-        "alt": "Estudiantes de Bio Week con batas de laboratorio alrededor de una mesa de laboratorio",
-        "pos": "50% 52%"
-      },
       {
         "src": "robotica.jpg",
         "alt": "Estudiantes armando y programando un robot con ruedas",
@@ -55,13 +60,34 @@
     "tag": "Virtual · 2022",
     "color": "amber",
     "icon": "home",
-    "description": "Cuando la pandemia cerró las aulas, la ciencia llegó a casa: kits de materiales para cada estudiante y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia.",
     "images": [
       {
         "src": "casa.jpg",
         "alt": "Videollamada de un taller virtual de Ciencia en Casa con decenas de estudiantes sonriendo",
         "pos": "50% 40%"
       }
+    ],
+    "hook": "La ciencia también puede llegar a casa.",
+    "text": [
+      "En 2022, durante la pandemia, desarrollamos esta iniciativa para mantener el acceso a la educación científica mediante kits de materiales y talleres virtuales de biología, tecnología y astronomía, con el apoyo de WWF Bolivia."
+    ]
+  },
+  {
+    "id": "ciencia-en-ciudadela",
+    "title": "Ciencia en Ciudadela",
+    "tag": "3 días intensivos",
+    "color": "coral",
+    "icon": "flask",
+    "images": [
+      {
+        "src": "ciudadela.jpg",
+        "alt": "Grupo de estudiantes de Ciencia en Ciudadela mostrando sus certificados junto a los mentores",
+        "pos": "50% 55%"
+      }
+    ],
+    "hook": "Tres días para experimentar y descubrir diferentes áreas del conocimiento científico.",
+    "text": [
+      "Los participantes exploran la biología, la robótica y la programación mediante actividades prácticas y tienen la oportunidad de conocer la trayectoria de científicos invitados, sus experiencias académicas y sus caminos profesionales."
     ]
   }
 ]

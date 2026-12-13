@@ -54,7 +54,8 @@ section[id] { scroll-margin-top: 16px; }
 .btn--outline-mint:hover { color: var(--white); }
 .btn--ghost { color: var(--navy); padding-inline: 12px; }
 
-.section-title { font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.9rem); letter-spacing: -0.02em; }
+.section-title { font-weight: 800; font-size: clamp(1.85rem, 3.2vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.eyebrow { font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--green-ink); margin-bottom: 8px; }
 .underline-bar { display: block; width: 140px; height: 4px; border-radius: 4px; background: var(--green); margin-top: 12px; }
 .lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; }
 

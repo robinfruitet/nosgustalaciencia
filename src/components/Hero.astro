@@ -3,46 +3,111 @@ import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import globe from '../assets/globe.png';
 
-// Doble hélice de ADN: dos hebras sinusoidales desfasadas y pares de bases entre ellas.
-const H = 150, AMP = 20, TURNS = 1.6, STEPS = 60;
-const pt = (t: number, sign: number) => [(sign * AMP * Math.sin(t * TURNS * 2 * Math.PI)).toFixed(1), (t * H).toFixed(1)].join(' ');
-const strand = (sign: number) => 'M' + Array.from({ length: STEPS + 1 }, (_, i) => pt(i / STEPS, sign)).join(' L');
-const rungs = Array.from({ length: 11 }, (_, i) => {
-  const t = (i + 0.5) / 11;
-  const x = AMP * Math.sin(t * TURNS * 2 * Math.PI);
-  return { x1: (x * 0.82).toFixed(1), x2: (-x * 0.82).toFixed(1), y: (t * H).toFixed(1), c: i % 2 ? '#F2C14E' : '#9BDDB0' };
-}).filter((r) => Math.abs(+r.x1) > 4);
-const dna = { a: strand(1), b: strand(-1), rungs };
+// Doble hélice de ADN con profundidad: los tramos de atrás se dibujan primero (más claros),
+// luego los pares de bases (dos mitades de color) y al final los tramos de adelante.
+const H = 230, AMP = 26, TURNS = 2, STEPS = 96, PAIRS = 22;
+const theta = (t: number) => t * TURNS * 2 * Math.PI;
+const f = (n: number) => n.toFixed(1);
+function segments(phase: number) {
+  const out: { d: string; front: boolean }[] = [];
+  let cur: string[] = [], front: boolean | null = null;
+  for (let i = 0; i <= STEPS; i++) {
+    const t = i / STEPS, a = theta(t) + phase;
+    const isFront = Math.cos(a) >= 0;
+    const p = `${f(AMP * Math.sin(a))} ${f(t * H)}`;
+    if (front !== null && isFront !== front) { cur.push(p); out.push({ d: 'M' + cur.join(' L'), front }); cur = []; }
+    cur.push(p); front = isFront;
+  }
+  out.push({ d: 'M' + cur.join(' L'), front: !!front });
+  return out;
+}
+const strandA = segments(0), strandB = segments(Math.PI);
+const PAIR_COLORS = [['#F2C14E', '#3FAE7C'], ['#EF7D57', '#5FC2A8'], ['#3FAE7C', '#F2C14E'], ['#5FC2A8', '#EF7D57']];
+const rungs = Array.from({ length: PAIRS }, (_, i) => {
+  const t = (i + 0.5) / PAIRS, a = theta(t), x = AMP * Math.sin(a);
+  const [c1, c2] = PAIR_COLORS[(i * 7) % 4];
+  return { x: f(x), y: f(t * H), c1, c2 };
+}).filter((r) => Math.abs(+r.x) > 3);
+const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) => !s.front)], front: [...strandA.filter((s) => s.front), ...strandB.filter((s) => s.front)], rungs };
+// Engranaje (robótica)
+const gearTeeth = Array.from({ length: 8 }, (_, i) => i * 45);
 ---
 <section id="inicio" class="hero container">
   <div class="copy">
     <h1>Nos gusta<br />la Ciencia</h1>
     <p class="tagline">STEM para todos</p>
     <svg class="swoosh" width="150" height="16" viewBox="0 0 150 16" aria-hidden="true" focusable="false"><path d="M4 11C40 3 100 3 146 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg>
-    <p class="intro">
-      Talleres <strong>gratuitos</strong> de biología, robótica y programación para estudiantes de colegio de 15 a 18 años en Bolivia. Desde 2019, impulsados por científicos voluntarios.
-    </p>
+    <p class="sub">La ciencia despierta ideas. Las oportunidades transforman futuros.</p>
+    <p class="intro">Desde 2019, acercamos la ciencia y la tecnología a jóvenes de Bolivia a través de <strong>talleres gratuitos</strong>, experiencias prácticas y actividades educativas.</p>
+    <p class="intro">Creemos en el poder de la curiosidad y en el talento de las nuevas generaciones. Por eso, creamos espacios donde los estudiantes pueden experimentar, descubrir nuevas disciplinas y explorar su potencial en el mundo científico y tecnológico.</p>
     <div class="actions">
-      <a class="btn btn--primary" href="#nosotras">Conócenos <Icon name="arrow" size={16} /></a>
-      <a class="btn btn--ghost" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn--primary" href="#nosotras">Conoce nuestra historia <Icon name="arrow" size={16} /></a>
+      <a class="btn btn--ghost" href="#proyectos">Descubre nuestros proyectos</a>
     </div>
   </div>
   <div class="art">
     <svg class="decor" viewBox="0 0 600 552" aria-hidden="true" focusable="false">
       <path class="blob blob-1" d="M340 36C470 26 578 120 580 260C582 400 500 520 360 534C230 546 96 474 74 336C52 196 200 46 340 36Z" fill="#9BDDB0" opacity=".45" />
       <path class="blob blob-2" d="M572 320C600 420 540 530 420 544C330 554 250 530 228 492C330 480 470 440 572 320Z" fill="#9BDDB0" opacity=".9" />
-      <g class="sparks" stroke-linecap="round" stroke-width="10"><path d="M270 30l12 30" stroke="#F2C14E" /><path d="M360 22l-6 30" stroke="#F2C14E" /><path d="M480 70l-14 20" stroke="#7DCB98" /><path d="M180 120l18 14" stroke="#F2C14E" /></g>
-      <ellipse class="dot dot-1" cx="120" cy="250" rx="16" ry="10" fill="#7DBF94" /><circle class="dot dot-2" cx="565" cy="160" r="7" fill="#F2C14E" />
+      <g class="sparks" stroke-linecap="round" stroke-width="10"><path d="M270 30l12 30" stroke="#F2C14E" /><path d="M360 22l-6 30" stroke="#F2C14E" /><path d="M200 118l18 14" stroke="#7DCB98" /></g>
+      <ellipse class="dot dot-1" cx="120" cy="250" rx="16" ry="10" fill="#7DBF94" /><circle class="dot dot-2" cx="300" cy="540" r="7" fill="#F2C14E" />
+
+      <!-- Robótica: engranajes -->
+      <g transform="translate(66 78)"><g class="gear gear-a">
+        {gearTeeth.map((r) => <rect x="-7" y="-36" width="14" height="16" rx="3" fill="#2A5F6E" transform={`rotate(${r})`} />)}
+        <circle r="26" fill="#2A5F6E" /><circle r="10" fill="#FBF6EC" />
+      </g></g>
+      <g transform="translate(112 34)"><g class="gear gear-b">
+        {gearTeeth.map((r) => <rect x="-4" y="-21" width="8" height="10" rx="2" fill="#3FAE7C" transform={`rotate(${r})`} />)}
+        <circle r="14" fill="#3FAE7C" /><circle r="5" fill="#FBF6EC" />
+      </g></g>
+
+      <!-- Tecnología: burbuja de código -->
+      <g transform="translate(486 8)"><g class="code-bubble">
+        <path d="M14 0h70a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H40l-16 14 2-14H14A14 14 0 0 1 0 48V14A14 14 0 0 1 14 0Z" fill="#0F2C3A" />
+        <path d="M32 19 20 31l12 12M66 19l12 12-12 12M55 15 43 47" fill="none" stroke="#9BDDB0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g></g>
+
+      <!-- Tecnología: chip -->
+      <g transform="translate(14 318)">
+        <g stroke="#2A5F6E" stroke-width="4" stroke-linecap="round"><path d="M16 0v10M30 0v10M44 0v10M16 50v10M30 50v10M44 50v10M0 16h10M0 30h10M0 44h10M50 16h10M50 30h10M50 44h10" /></g>
+        <rect x="8" y="8" width="44" height="44" rx="8" fill="#0E6670" /><rect x="19" y="19" width="22" height="22" rx="4" fill="#9BDDB0" />
+        <circle class="led" cx="30" cy="30" r="5" fill="#F2C14E" />
+      </g>
+
+      <!-- Biología de campo: huellas de jaguar -->
+      <g fill="#C98A2B" opacity=".85">
+        {[[34, 168, -18], [70, 212, 8], [32, 262, -14]].map(([x, y, r]) => (
+          <g transform={`translate(${x} ${y}) rotate(${r})`}><ellipse cx="0" cy="6" rx="9" ry="7.5" /><circle cx="-10" cy="-6" r="3.6" /><circle cx="-3.5" cy="-11" r="3.6" /><circle cx="3.5" cy="-11" r="3.6" /><circle cx="10" cy="-6" r="3.6" /></g>
+        ))}
+      </g>
+
       <g class="flask" transform="translate(110 380)" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 76h68l12 24a10 10 0 0 1-9 14H9a10 10 0 0 1-9-14Z" fill="#5FC2A8" />
         <circle class="bubble b1" cx="34" cy="100" r="5" fill="#E8FFF6" /><circle class="bubble b2" cx="52" cy="104" r="4" fill="#E8FFF6" /><circle class="bubble b3" cx="62" cy="96" r="3" fill="#E8FFF6" />
         <path d="M28 0v42L0 100a10 10 0 0 0 9 14h74a10 10 0 0 0 9-14L64 42V0M20 0h52" fill="none" stroke="#0F2C3A" stroke-width="5" />
       </g>
-      <g transform="translate(300 410)"><g class="atom" fill="none" stroke="#2A5F6E" stroke-width="5"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="100" cy="50" r="6" fill="#F2C14E" stroke="none" /><circle cx="75" cy="6.7" r="5" fill="#3FAE7C" stroke="none" /></g><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
-      <g transform="translate(500 340) rotate(-20)"><g class="dna">
-        {dna.rungs.map((r) => <line x1={r.x1} y1={r.y} x2={r.x2} y2={r.y} stroke={r.c} stroke-width="4" stroke-linecap="round" />)}
-        <path d={dna.a} fill="none" stroke="#0E6670" stroke-width="5" stroke-linecap="round" />
-        <path d={dna.b} fill="none" stroke="#3FAE7C" stroke-width="5" stroke-linecap="round" />
+      <g transform="translate(270 410)"><g class="atom" fill="none" stroke="#2A5F6E" stroke-width="5"><ellipse cx="50" cy="50" rx="50" ry="20" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="50" ry="20" transform="rotate(-60 50 50)" /><circle cx="100" cy="50" r="6" fill="#F2C14E" stroke="none" /><circle cx="75" cy="6.7" r="5" fill="#3FAE7C" stroke="none" /></g><circle cx="50" cy="50" r="8" fill="#2A5F6E" /></g>
+
+      <!-- Biología: doble hélice de ADN -->
+      <g transform="translate(556 112) rotate(10)"><g class="dna" stroke-linecap="round">
+        {dna.back.map((s) => <path d={s.d} fill="none" stroke="#7FB8BE" stroke-width="7" />)}
+        {dna.rungs.map((r) => <g stroke-width="4.5"><line x1={r.x} y1={r.y} x2="0" y2={r.y} stroke={r.c1} /><line x1="0" y1={r.y} x2={`${-+r.x}`} y2={r.y} stroke={r.c2} /></g>)}
+        {dna.front.map((s) => <path d={s.d} fill="none" stroke="#0E6670" stroke-width="8" />)}
+      </g></g>
+
+      <!-- Biología de campo: jaguar -->
+      <g transform="translate(432 404)"><g class="jaguar">
+        <path d="M14 44C8 24 16 10 30 12c8 1 14 8 16 16Z" fill="#E3A23B" stroke="#0F2C3A" stroke-width="4" stroke-linejoin="round" /><path d="M21 36c-2-10 2-16 9-15" fill="none" stroke="#6B3E12" stroke-width="5" stroke-linecap="round" />
+        <path d="M106 44c6-20-2-34-16-32-8 1-14 8-16 16Z" fill="#E3A23B" stroke="#0F2C3A" stroke-width="4" stroke-linejoin="round" /><path d="M99 36c2-10-2-16-9-15" fill="none" stroke="#6B3E12" stroke-width="5" stroke-linecap="round" />
+        <path d="M60 22c30 0 52 22 52 52 0 32-24 52-52 52S8 106 8 74c0-30 22-52 52-52Z" fill="#F2B84B" stroke="#0F2C3A" stroke-width="4" />
+        <g fill="none" stroke="#6B3E12" stroke-width="3.5"><circle cx="44" cy="40" r="5" /><circle cx="76" cy="40" r="5" /><circle cx="60" cy="33" r="3.5" /><circle cx="24" cy="66" r="5" /><circle cx="96" cy="66" r="5" /><circle cx="26" cy="88" r="3.5" /><circle cx="94" cy="88" r="3.5" /><circle cx="32" cy="48" r="4" /><circle cx="88" cy="48" r="4" /><circle cx="18" cy="80" r="3" /><circle cx="102" cy="80" r="3" /></g>
+        <g fill="#6B3E12"><circle cx="44" cy="40" r="1.6" /><circle cx="76" cy="40" r="1.6" /><circle cx="24" cy="66" r="1.6" /><circle cx="96" cy="66" r="1.6" /></g>
+        <ellipse cx="60" cy="98" rx="26" ry="20" fill="#FFF3D6" />
+        <g class="jag-eyes"><ellipse cx="42" cy="64" rx="6.5" ry="7.5" fill="#0F2C3A" /><ellipse cx="78" cy="64" rx="6.5" ry="7.5" fill="#0F2C3A" /><circle cx="44" cy="61" r="2.2" fill="#fff" /><circle cx="80" cy="61" r="2.2" fill="#fff" /></g>
+        <path d="M51 86h18l-9 10Z" fill="#0F2C3A" stroke="#0F2C3A" stroke-width="3" stroke-linejoin="round" />
+        <path d="M60 96v6m0 0c-3 6-10 7-14 3m14-3c3 6 10 7 14 3" fill="none" stroke="#0F2C3A" stroke-width="3.5" stroke-linecap="round" />
+        <g fill="#6B3E12"><circle cx="44" cy="100" r="1.8" /><circle cx="39" cy="94" r="1.8" /><circle cx="76" cy="100" r="1.8" /><circle cx="81" cy="94" r="1.8" /></g>
       </g></g>
     </svg>
     <Picture src={globe} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 70vw, 440px"
@@ -56,7 +121,8 @@ const dna = { a: strand(1), b: strand(-1), rungs };
   h1 { font-weight: 800; font-size: clamp(2.75rem, 6.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.03em; }
   .tagline { margin-top: 14px; font-family: var(--font-hand); font-weight: 700; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.1; color: var(--green-ink); }
   .swoosh { display: block; margin: 6px 0 0 120px; color: var(--green-ink); }
-  .intro { margin-top: 24px; max-width: 470px; font-size: 1.125rem; }
+  .sub { margin-top: 22px; max-width: 500px; font-weight: 700; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.3; color: var(--navy); }
+  .intro { margin-top: 14px; max-width: 500px; font-size: 1.0625rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .art { flex: 1 1 420px; min-width: 0; position: relative; aspect-ratio: 1 / .92; max-width: 600px; margin: 0 auto; width: 100%; }
   .decor { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -66,7 +132,7 @@ const dna = { a: strand(1), b: strand(-1), rungs };
   /* Animaciones ligeras (solo transform/opacity, sin JavaScript) */
   @media (prefers-reduced-motion: no-preference) {
     .art :global(.globe) { animation: float 6s ease-in-out infinite; }
-    .blob, .sparks path, .dot, .atom, .dna, .bubble { transform-box: fill-box; transform-origin: center; }
+    .blob, .sparks path, .dot, .atom, .dna, .bubble, .gear, .code-bubble, .jaguar, .jag-eyes, .led { transform-box: fill-box; transform-origin: center; }
     .blob-1 { animation: breathe 9s ease-in-out infinite; }
     .blob-2 { animation: breathe 7s ease-in-out infinite reverse; }
     .sparks path { animation: twinkle 2.4s ease-in-out infinite; }
@@ -77,6 +143,12 @@ const dna = { a: strand(1), b: strand(-1), rungs };
     .dot-2 { animation: bob 4s ease-in-out infinite reverse; }
     .atom { animation: spin 18s linear infinite; }
     .dna { animation: sway 7s ease-in-out infinite; }
+    .gear-a { animation: spin 10s linear infinite; }
+    .gear-b { animation: spin 5s linear infinite reverse; }
+    .code-bubble { animation: bob 4.5s ease-in-out infinite; }
+    .jaguar { animation: tilt 6s ease-in-out infinite; }
+    .jag-eyes { animation: blink 5s infinite; }
+    .led { animation: twinkle 1.6s ease-in-out infinite; }
     .bubble { animation: rise 2.8s ease-in infinite; opacity: 0; }
     .b2 { animation-delay: .9s; }
     .b3 { animation-delay: 1.7s; }
@@ -85,6 +157,7 @@ const dna = { a: strand(1), b: strand(-1), rungs };
     .copy > :nth-child(3) { animation-delay: .25s; }
     .copy > :nth-child(4) { animation-delay: .2s; }
     .copy > :nth-child(5) { animation-delay: .3s; }
+    .copy > :nth-child(n+6) { animation-delay: .35s; }
     .swoosh path { stroke-dasharray: 150; animation: draw 1.2s .5s ease-out both; }
   }
   @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
@@ -93,6 +166,8 @@ const dna = { a: strand(1), b: strand(-1), rungs };
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes sway { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(4deg); } }
+  @keyframes tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg) translateY(-4px); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
   @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-46px); } }
   @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes draw { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }

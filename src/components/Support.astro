@@ -3,21 +3,42 @@ import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
 import SocialLinks from './SocialLinks.astro';
 import site from '../data/site.json';
+import Icon from './Icon.astro';
+const profiles = [
+  { icon: 'flask', title: 'Soy una empresa', text: 'Contribuye al desarrollo de la educación científica en Bolivia. Podemos construir alianzas para apoyar talleres, financiar materiales y desarrollar proyectos educativos con impacto social.', cta: 'Quiero apoyar a NGC' },
+  { icon: 'microscope', title: 'Soy científico/a', text: 'Comparte tus conocimientos, tu experiencia y tu pasión por la ciencia. Conviértete en mentor y ayuda a despertar nuevas vocaciones.', cta: 'Quiero ser mentor' },
+  { icon: 'heart', title: 'Quiero colaborar', text: '¿Tienes una idea, una propuesta o simplemente quieres formar parte de nuestra comunidad? Nos encantará conocerte.', cta: 'Contactar con NGC' },
+];
 const year = new Date().getFullYear();
 ---
 <div class="dark on-dark">
   <Wave variant={3} fill="var(--cream)" />
   <section id="apoyar" class="container support" aria-labelledby="apoyar-t">
-    <div class="text" data-reveal>
-      <h2 id="apoyar-t" class="section-title">Ayúdanos a encender a la próxima generación de científicos</h2>
-      <p class="lead">Cada aporte se convierte en microscopios, kits de robótica y talleres gratuitos para jóvenes de toda Bolivia. Empresa, científico o curioso: aquí hay un lugar para ti.</p>
-      <div class="actions">
-        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">Soy una empresa</a>
-        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">Soy científico/a</a>
-        <a class="btn btn--outline-mint" href={site.contactUrl} target="_blank" rel="noopener">Otro motivo</a>
+    <div class="top">
+      <div class="text" data-reveal>
+        <p class="eyebrow">Apóyanos</p>
+        <h2 id="apoyar-t" class="section-title">Ayúdanos a acercar la ciencia a más jóvenes en Bolivia.</h2>
+        <p class="lead">Detrás de cada taller hay materiales, conocimientos, tiempo y personas comprometidas con la educación.</p>
+        <p>Desde 2019, Nos gusta la Ciencia trabaja para ofrecer experiencias educativas gratuitas que permitan a los jóvenes descubrir la biología, la robótica y la programación.</p>
+        <p>Pero para llegar a más estudiantes necesitamos seguir construyendo alianzas con empresas, universidades, científicos y personas que compartan esta visión.</p>
+        <p>Tu participación puede ayudarnos a desarrollar nuevos talleres, adquirir materiales científicos, fortalecer nuestros proyectos y abrir más oportunidades para las nuevas generaciones.</p>
       </div>
+      <div class="hello" data-reveal="zoom"><Mascot variant="wave" size={220} /></div>
     </div>
-    <div class="hello" data-reveal="zoom"><Mascot variant="wave" size={220} /></div>
+    <ul class="profiles">
+      {profiles.map((p, i) => (
+        <li data-reveal class="lift" style={`--i:${i}`}>
+          <span class="ico" aria-hidden="true"><Icon name={p.icon} size={26} /></span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+          <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">{p.cta}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="final" data-reveal>
+      <p class="final-big">La ciencia necesita curiosidad. El futuro necesita oportunidades.</p>
+      <p class="final-sign"><strong>Nos gusta la Ciencia</strong> · Desde Bolivia, construyendo nuevas oportunidades para las generaciones que vienen.</p>
+    </div>
   </section>
   <footer class="footer">
     <div class="container row">
@@ -33,8 +54,21 @@ const year = new Date().getFullYear();
 </div>
 <style>
   .dark { background: var(--navy); color: #e8f1ee; }
-  .support { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding-top: 32px; padding-bottom: 64px; }
+  .support { padding-top: 32px; padding-bottom: 64px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
   .text { flex: 1 1 520px; min-width: 0; }
+  .text .eyebrow { color: var(--mint); }
+  .text p:not(.eyebrow):not(.lead) { margin-top: 10px; max-width: 640px; color: #d4e3de; }
+  .profiles { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .profiles li { background: var(--navy-2); border-radius: 24px; padding: 26px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .profiles h3 { color: var(--white); font-size: 1.25rem; }
+  .profiles p { flex: 1; color: #d4e3de; font-size: .97rem; line-height: 1.55; }
+  .ico { width: 52px; height: 52px; border-radius: 16px; background: var(--mint); color: var(--navy); display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 900px) { .profiles { grid-template-columns: 1fr; } }
+  .final { margin-top: 56px; text-align: center; }
+  .final-big { font-family: var(--font-hand); font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.2; color: var(--mint); text-wrap: balance; }
+  .final-sign { margin: 12px auto 0; max-width: 620px; color: #d4e3de; }
+  .final-sign strong { color: var(--white); }
   .section-title { color: var(--white); max-width: 760px; font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
   .lead { margin-top: 14px; max-width: 600px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
