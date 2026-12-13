@@ -38,3 +38,19 @@ test('el botón «volver arriba» aparece y sube al inicio', async ({ page }) =>
   await top.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
 });
+
+test('un clic en una ciudad sincroniza el scroll: al seguir bajando no salta a otra ciudad', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 860 });
+  await page.goto('/');
+  const top = await page.locator('[data-map-track]').evaluate((t) => t.getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => window.scrollTo(0, y), top + 40);
+  const sucre = page.getByRole('button', { name: 'Sucre' });
+  await sucre.click();
+  await expect(sucre).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(1600);
+  await page.mouse.wheel(0, 40);
+  await page.waitForTimeout(400);
+  await expect(sucre).toHaveAttribute('aria-pressed', 'true');
+  // el escenario sigue fijado bajo la cabecera
+  expect(Math.round(await page.locator('[data-map]').evaluate((el) => el.getBoundingClientRect().top))).toBe(96);
+});

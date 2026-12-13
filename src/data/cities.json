@@ -77,7 +77,12 @@
     "color": "#4B3C99",
     "soft": "#ECE8FA",
     "landmark": "tower",
-    "photo": null
+    "photo": "sucre.jpg",
+    "photoAlt": {
+      "es": "La Catedral de Sucre y los techos de la ciudad blanca",
+      "en": "Sucre Cathedral and the rooftops of the white city",
+      "fr": "La cathédrale de Sucre et les toits de la ville blanche"
+    }
   },
   {
     "name": "Tarija",

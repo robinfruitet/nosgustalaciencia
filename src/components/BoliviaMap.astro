@@ -105,48 +105,58 @@ const LANDMARKS: Record<string, string> = {
 </div>
 
 <script>
+  // Mapa «viaje»: el escenario queda fijo (sticky) y la posición del scroll decide la ciudad.
+  // Un clic en una ciudad lleva el scroll a su tramo, así clic y scroll siempre coinciden.
   document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
     const pins = [...root.querySelectorAll<HTMLButtonElement>('[data-city]')];
     const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+    const bgs = [...root.querySelectorAll<HTMLElement>('[data-bg]')];
     const traveler = root.querySelector<HTMLElement>('[data-traveler]')!;
     const hop = root.querySelector<HTMLElement>('[data-hop]')!;
+    const track = root.closest<HTMLElement>('[data-map-track]');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const n = pins.length;
     let current = Number(root.dataset.start ?? 0);
-    let timer: number | undefined;
-    let userTook = false;
+    let lockUntil = 0;
+    let ticking = false;
 
-    const bgs = [...root.querySelectorAll<HTMLElement>('[data-bg]')];
     const go = (i: number) => {
       if (i === current) return;
       current = i;
-      bgs.forEach((b, j) => b.classList.toggle('is-on', j === i));
       const pin = pins[i];
       traveler.style.left = pin.style.left;
       traveler.style.top = pin.style.top;
+      bgs.forEach((b, j) => b.classList.toggle('is-on', j === i));
       pins.forEach((p, j) => p.setAttribute('aria-pressed', String(j === i)));
       cards.forEach((c, j) => (c.hidden = j !== i));
       if (!reduce) { hop.classList.remove('is-hopping'); void hop.offsetWidth; hop.classList.add('is-hopping'); }
     };
-    const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
-    const play = () => {
-      if (reduce || userTook || timer) return;
-      timer = window.setInterval(() => go((current + 1) % pins.length), 3200);
+    const metrics = () => {
+      if (!track) return null;
+      const stickyTop = parseFloat(getComputedStyle(root).top) || 0;
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const run = track.offsetHeight - root.offsetHeight;
+      return run > 0 ? { stickyTop, top, run } : null;
     };
-    pins.forEach((p, i) => p.addEventListener('click', () => { userTook = true; stop(); go(i); }));
-    // La visita automática solo corre cuando el mapa está en pantalla.
-    // Diseño Nova: el mapa queda fijo y el scroll hace viajar de ciudad en ciudad (sin visita automática).
-    const track = root.closest<HTMLElement>('[data-map-track]');
-    const nova = () => document.documentElement.dataset.theme === 'nova';
-    const onScroll = () => {
-      if (!nova() || !track) return;
-      const r = track.getBoundingClientRect();
-      const run = r.height - root.offsetHeight;
-      if (run <= 0) return;
-      const p = Math.min(0.999, Math.max(0, -r.top / run));
-      go(Math.floor(p * pins.length));
+    const fromScroll = () => {
+      ticking = false;
+      if (performance.now() < lockUntil) return;
+      const m = metrics();
+      if (!m) return;
+      const p = (window.scrollY + m.stickyTop - m.top) / m.run;
+      go(Math.min(n - 1, Math.max(0, Math.floor(p * n))));
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    new IntersectionObserver(([e]) => (e.isIntersecting && !nova() ? play() : stop()), { threshold: 0.4 }).observe(root);
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fromScroll); } }, { passive: true });
+    window.addEventListener('scrollend', () => { lockUntil = 0; fromScroll(); });
+    pins.forEach((p, i) => p.addEventListener('click', () => {
+      go(i);
+      const m = metrics();
+      if (!m) return;
+      const target = m.top - m.stickyTop + m.run * ((i + 0.5) / n);
+      lockUntil = performance.now() + 1500;
+      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    fromScroll();
   });
 </script>
 
@@ -188,9 +198,9 @@ const LANDMARKS: Record<string, string> = {
   .city-n strong { color: var(--c); font-size: 1.8rem; }
   .city p:last-child { margin-top: 8px; color: var(--navy); }
   @media (prefers-reduced-motion: no-preference) {
-    .traveler { transition: left 1.1s cubic-bezier(.5, 0, .3, 1), top 1.1s cubic-bezier(.5, 0, .3, 1); }
+    .traveler { transition: left .8s cubic-bezier(.5, 0, .3, 1), top .8s cubic-bezier(.5, 0, .3, 1); }
     .dot { transition: transform .2s; }
-    :global(.is-hopping) { animation: hop 1.1s ease-in-out; }
+    :global(.is-hopping) { animation: hop .8s ease-in-out; }
     .pin[aria-pressed='true'] .dot::after { content: ''; position: absolute; inset: -6px; border-radius: 999px; border: 3px solid var(--c); animation: ping 3s ease-out infinite; }
     .city:not([hidden]) { animation: card-in .5s cubic-bezier(.2, .7, .2, 1); }
   }
