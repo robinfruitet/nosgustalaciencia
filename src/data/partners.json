@@ -22,5 +22,20 @@
     "name": "Universidad Privada Boliviana",
     "detail": "",
     "logo": "upb.png"
+  },
+  {
+    "name": "Centro Boliviano Americano La Paz",
+    "detail": "La Paz",
+    "logo": "cba-la-paz.png"
+  },
+  {
+    "name": "Universidad Autónoma Juan Misael Saracho",
+    "detail": "Tarija",
+    "logo": "uajms.png"
+  },
+  {
+    "name": "UNICEF Bolivia",
+    "detail": "",
+    "logo": "unicef.png"
   }
 ]

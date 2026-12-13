@@ -5,23 +5,28 @@ const t = ({
   "es": {
     "title": "Presentes en <span class=\"hl hl--mint\">5 ciudades</span> de <span class=\"bo\">Bolivia</span>",
     "hint": "Toca una ciudad para viajar con nuestra mascota.",
-    "students": "estudiantes"
+    "students": "estudiantes",
+    "credit": "Foto:"
   },
   "en": {
     "title": "Present in <span class=\"hl hl--mint\">5 cities</span> across <span class=\"bo\">Bolivia</span>",
     "hint": "Tap a city to travel with our mascot.",
-    "students": "students"
+    "students": "students",
+    "credit": "Photo:"
   },
   "fr": {
     "title": "Présents dans <span class=\"hl hl--mint\">5 villes</span> de <span class=\"bo\">Bolivie</span>",
     "hint": "Touchez une ville pour voyager avec notre mascotte.",
-    "students": "élèves"
+    "students": "élèves",
+    "credit": "Photo :"
   }
 })[lang];
 import Mascot from './Mascot.astro';
+import { Picture } from 'astro:assets';
+const cityPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/cities/*.jpg', { eager: true });
 import cities from '../data/cities.json';
 import shape from '../data/bolivia-shape.json';
-type City = { name: string; students: number | null; text: Tr; x: number; y: number; label: string; color: string; soft: string; landmark: string };
+type City = { name: string; students: number | null; text: Tr; photo: string | null; photoAlt?: Tr; photoCredit?: string; x: number; y: number; label: string; color: string; soft: string; landmark: string };
 const list = cities as City[];
 const fmt = (n: number) => fmtNumber(n, lang);
 const start = list.findIndex((c) => c.name === 'Santa Cruz');
@@ -64,6 +69,13 @@ const LANDMARKS: Record<string, string> = {
     <div id="map-card" class="card" aria-live="polite">
       {list.map((c, i) => (
         <div class="city" data-card={i} hidden={i !== start} style={`--c:${c.color};--soft:${c.soft}`}>
+          {c.photo && (
+            <figure class="city-photo">
+              <Picture src={cityPhotos[`../assets/cities/${c.photo}`].default} alt={tr(c.photoAlt!, lang)} formats={['avif', 'webp']} fallbackFormat="jpg"
+                widths={[480, 720, 960]} sizes="(max-width: 700px) 92vw, 560px" loading="lazy" decoding="async" />
+              {c.photoCredit && <figcaption>{t.credit} {c.photoCredit}</figcaption>}
+            </figure>
+          )}
           <span class="landmark" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" set:html={LANDMARKS[c.landmark]} /></span>
           <div>
             <p class="city-name">{c.name}</p>
@@ -129,7 +141,14 @@ const LANDMARKS: Record<string, string> = {
   .map-hint { margin-top: 8px; color: var(--muted); }
   .card { margin-top: 20px; min-height: 170px; }
   .city { display: flex; gap: 18px; align-items: flex-start; background: var(--soft); border-radius: 24px; padding: 22px 24px; border-left: 8px solid var(--c); }
+  .city { flex-wrap: wrap; }
   .city[hidden] { display: none; }
+  .city > div { flex: 1 1 0; min-width: 0; }
+  .city-photo { position: relative; flex: 1 1 100%; margin: -8px -10px 4px -14px; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; }
+  .city-photo :global(picture), .city-photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .city-photo figcaption { position: absolute; right: 8px; bottom: 8px; font-size: .72rem; color: var(--white); background: rgba(15, 44, 58, .75); padding: 2px 8px; border-radius: 999px; }
+  @media (prefers-reduced-motion: no-preference) { .city:not([hidden]) .city-photo :global(img) { animation: city-zoom 8s ease-out both; } }
+  @keyframes city-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
   .landmark { flex: none; width: 64px; height: 64px; border-radius: 20px; background: var(--white); color: var(--c); display: flex; align-items: center; justify-content: center; }
   .city-name { font-weight: 800; font-size: 1.6rem; color: var(--c); }
   .city-n { margin-top: 4px; font-size: 1.1rem; }

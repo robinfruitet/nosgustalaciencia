@@ -12,7 +12,13 @@
     "label": "top",
     "color": "#0E6670",
     "soft": "#DDF0F1",
-    "landmark": "mountain"
+    "landmark": "mountain",
+    "photo": "la-paz.jpg",
+    "photoAlt": {
+      "es": "El Illimani sobre La Paz",
+      "en": "Mount Illimani above La Paz",
+      "fr": "L'Illimani au-dessus de La Paz"
+    }
   },
   {
     "name": "Cochabamba",
@@ -27,7 +33,13 @@
     "label": "bottom",
     "color": "#237A4B",
     "soft": "#E0F4E8",
-    "landmark": "cristo"
+    "landmark": "cristo",
+    "photo": "cochabamba.jpg",
+    "photoAlt": {
+      "es": "El Cristo de la Concordia, Cochabamba",
+      "en": "Cristo de la Concordia, Cochabamba",
+      "fr": "Le Cristo de la Concordia, Cochabamba"
+    }
   },
   {
     "name": "Santa Cruz",
@@ -42,7 +54,14 @@
     "label": "right",
     "color": "#946500",
     "soft": "#FCF0D2",
-    "landmark": "palm"
+    "landmark": "palm",
+    "photo": "santa-cruz.jpg",
+    "photoAlt": {
+      "es": "La Catedral de Santa Cruz entre toborochis en flor",
+      "en": "Santa Cruz Cathedral among flowering toborochi trees",
+      "fr": "La cathédrale de Santa Cruz parmi les toborochis en fleur"
+    },
+    "photoCredit": "Xavier Loza"
   },
   {
     "name": "Sucre",
@@ -57,7 +76,8 @@
     "label": "bottom",
     "color": "#4B3C99",
     "soft": "#ECE8FA",
-    "landmark": "tower"
+    "landmark": "tower",
+    "photo": null
   },
   {
     "name": "Tarija",
@@ -72,6 +92,12 @@
     "label": "bottom",
     "color": "#B4472A",
     "soft": "#FBE7DF",
-    "landmark": "grapes"
+    "landmark": "grapes",
+    "photo": "tarija.jpg",
+    "photoAlt": {
+      "es": "La Casa Dorada, Tarija",
+      "en": "Casa Dorada, Tarija",
+      "fr": "La Casa Dorada, Tarija"
+    }
   }
 ]
