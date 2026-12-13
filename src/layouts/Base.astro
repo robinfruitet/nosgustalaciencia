@@ -71,6 +71,7 @@ const jsonLd = {
         var id = document.body.dataset.section, el = id && document.getElementById(id);
         if (!el || location.hash) return;
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        el.querySelectorAll('img[loading="lazy"]').forEach(function (i, n) { if (n < 3) { i.loading = 'eager'; i.fetchPriority = 'high'; } });
         el.scrollIntoView({ behavior: 'instant', block: 'start' });
       })();
     </script>
