@@ -20,9 +20,9 @@
     "landmark": "mountain",
     "photo": "la-paz.jpg",
     "photoAlt": {
-      "es": "El Illimani sobre La Paz",
-      "en": "Mount Illimani above La Paz",
-      "fr": "L'Illimani au-dessus de La Paz"
+      "es": "La Paz entre montañas",
+      "en": "La Paz among the mountains",
+      "fr": "La Paz au milieu des montagnes"
     }
   },
   {
@@ -46,9 +46,9 @@
     "landmark": "cristo",
     "photo": "cochabamba.jpg",
     "photoAlt": {
-      "es": "El Cristo de la Concordia, Cochabamba",
-      "en": "Cristo de la Concordia, Cochabamba",
-      "fr": "Le Cristo de la Concordia, Cochabamba"
+      "es": "El Cristo de la Concordia frente a Cochabamba",
+      "en": "Cristo de la Concordia overlooking Cochabamba",
+      "fr": "Le Cristo de la Concordia face à Cochabamba"
     }
   },
   {
