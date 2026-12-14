@@ -42,6 +42,7 @@ const t = ({
 import Mascot from './Mascot.astro';
 import Icon from './Icon.astro';
 import CityTeam from './CityTeam.astro';
+import { FEATURES } from '../features';
 import { Picture } from 'astro:assets';
 const cityPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/cities/*.jpg', { eager: true });
 import cities from '../data/cities.json';
@@ -100,7 +101,7 @@ const route = 'M' + order.map(pt).join(' L');
                 {c.lead && <p class="city-lead">{tr(c.lead, lang)}</p>}
                 <p>{tr(c.text, lang)}</p>
               </div>
-              {c.team && (
+              {FEATURES.cityTeams && c.team && (
                 <button type="button" class="team-btn" data-team-open={i} aria-haspopup="dialog" aria-controls={`equipo-${slug(c.name)}`}>
                   {t.seeTeam}<span class="visually-hidden"> {t.seeTeamOf} {c.name}</span> <Icon name="arrow" size={16} />
                 </button>
@@ -115,7 +116,7 @@ const route = 'M' + order.map(pt).join(' L');
   </div>
 </div>
 </div>
-{list.map((c, i) => c.team && (
+{FEATURES.cityTeams && list.map((c, i) => c.team && (
   <dialog class="sheet team-sheet" id={`equipo-${slug(c.name)}`} data-team-sheet={i} aria-labelledby={`equipo-${slug(c.name)}-t`} style={`--c:${c.color}`}>
     <div class="sheet-scroll" data-sheet-scroll>
       <header class="sheet-head" data-sheet-grab>

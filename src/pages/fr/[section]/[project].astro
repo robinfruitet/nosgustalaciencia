@@ -2,9 +2,11 @@
 // Ficha de un proyecto con URL propia (SEO): la página única con el panel del proyecto abierto.
 import Home from '../../../components/Home.astro';
 import { SECTIONS } from '../../../i18n/sections';
+import { FEATURES } from '../../../features';
 import projects from '../../../data/projects.json';
 export function getStaticPaths() {
   const section = SECTIONS.find((s) => s.id === 'proyectos')!.slug['fr'];
+  if (!FEATURES.projectSheets) return [];
   return projects.map((p) => ({ params: { section, project: p.id }, props: { id: p.id } }));
 }
 const { id } = Astro.props;

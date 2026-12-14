@@ -1,11 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { FEATURES } from '../src/features';
 
 const axe = (page: import('@playwright/test').Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
 
 // Fichas de proyecto: «Ver más» abre el panel, la URL cambia, Escape cierra y vuelve a /proyectos/
 test('ficha de proyecto: se abre con «Ver más», tiene URL propia y se cierra con Escape', async ({ page }) => {
+  test.skip(!FEATURES.projectSheets, 'fichas desactivadas en src/features.ts');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/proyectos/');
   await page.locator('a.more[data-project-open="roboweek"]').click();
@@ -21,6 +23,7 @@ test('ficha de proyecto: se abre con «Ver más», tiene URL propia y se cierra 
 });
 
 test('URL directa de un proyecto: abre su ficha, con metadatos propios', async ({ page }) => {
+  test.skip(!FEATURES.projectSheets, 'fichas desactivadas en src/features.ts');
   await page.goto('/en/projects/bioweek/');
   await expect(page.locator('#ficha-bioweek')).toBeVisible();
   await expect(page).toHaveTitle(/^BIOweek · Nos gusta la Ciencia$/);
@@ -33,6 +36,7 @@ test('URL directa de un proyecto: abre su ficha, con metadatos propios', async (
 
 // Equipo por ciudad: el botón abre un panel (ventana en PC, panel que sube en móvil) que se cierra con ✕ y Escape
 test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y se cierra', async ({ page }) => {
+  test.skip(!FEATURES.cityTeams, 'equipos por ciudad desactivados en src/features.ts');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/impacto/');
   await page.locator('#mapa').scrollIntoViewIfNeeded();
@@ -62,3 +66,17 @@ test('testimonios ocultos: sin sección, sin página y fuera del sitemap', async
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('testimon');
 });
 
+
+// Contenido aún no listo (Robin, 14/12): oculto sin borrar los componentes
+test('contenido oculto: sin «Ver más», sin «Ver el equipo», sin Emily, sin URLs de fichas', async ({ page, request }) => {
+  test.skip(FEATURES.projectSheets || FEATURES.cityTeams, 'interruptores activados');
+  await page.goto('/');
+  await expect(page.locator('#proyectos a.more')).toHaveCount(0);
+  await expect(page.locator('dialog.project-sheet')).toHaveCount(0);
+  await expect(page.locator('[data-team-open]')).toHaveCount(0);
+  await expect(page.locator('dialog.team-sheet')).toHaveCount(0);
+  await expect(page.locator('#nosotras .cards > li')).toHaveCount(2);
+  await expect(page.locator('#nosotras')).not.toContainText('Emily');
+  expect((await request.get('/proyectos/roboweek/')).status()).toBe(404);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/proyectos/roboweek/');
+});

@@ -3,13 +3,14 @@ import type { APIRoute } from 'astro';
 import { LOCALES, type Lang } from '../i18n';
 import { SECTIONS, sectionPath, projectPath } from '../i18n/sections';
 import projects from '../data/projects.json';
+import { FEATURES } from '../features';
 
 export const GET: APIRoute = ({ site }) => {
   const abs = (p: string) => new URL(p, site).toString();
   const pages: { path: (l: Lang) => string; priority: string }[] = [
     { path: (l) => sectionPath('inicio', l), priority: '1.0' },
     ...SECTIONS.map((s) => ({ path: (l: Lang) => sectionPath(s.id, l), priority: '0.8' })),
-    ...projects.map((p) => ({ path: (l: Lang) => projectPath(p.id, l), priority: '0.7' })),
+    ...(FEATURES.projectSheets ? projects : []).map((p) => ({ path: (l: Lang) => projectPath(p.id, l), priority: '0.7' })),
   ];
   const lastmod = new Date().toISOString().slice(0, 10);
   const urls = pages.flatMap((pg) =>

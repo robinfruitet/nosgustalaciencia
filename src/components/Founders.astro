@@ -21,8 +21,9 @@ const t = ({
 import Wave from './Wave.astro';
 import Photo from './Photo.astro';
 import founders from '../data/founders.json';
-type F = { name: string; role: Tr; title: Tr; bio: Tr; photo: string | null };
-const list = founders as F[];
+type F = { name: string; role: Tr; title: Tr; bio: Tr; photo: string | null; hidden?: boolean };
+// «hidden»: tarjeta oculta hasta tener su texto (Emily, 14/12)
+const list = (founders as F[]).filter((f) => !f.hidden);
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
 <section id="nosotras" class="founders" aria-labelledby="fundadoras-t">

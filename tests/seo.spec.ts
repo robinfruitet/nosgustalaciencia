@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { FEATURES } from '../src/features';
 
 // SEO: cada sección tiene su URL (una sola página que baja hasta la sección), con metadatos propios.
 const cases = [
@@ -33,7 +34,7 @@ test('el menú usa URLs reales y la dirección sigue al scroll', async ({ page }
 
 test('sitemap.xml lista todas las URLs con sus equivalentes', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
-  expect((xml.match(/<loc>/g) ?? []).length).toBe(42);
+  expect((xml.match(/<loc>/g) ?? []).length).toBe(FEATURES.projectSheets ? 42 : 27);
   expect(xml).toContain('/en/our-team/</loc>');
   expect(xml).toContain('hreflang="x-default"');
   const robots = await (await request.get('/robots.txt')).text();

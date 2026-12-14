@@ -157,7 +157,7 @@
 :root[data-theme='nova'] .founders .avatar.a2 { --bubble: #FCF0D2; background: #F8DFA6; color: #6B4500; font-family: var(--font-head); font-size: 3rem; }
 /* Equipo de tres: tres columnas en pantallas anchas, burbuja algo más pequeña */
 @media (min-width: 1101px) {
-  :root[data-theme='nova'] .founders .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :root[data-theme='nova'] .founders .cards:has(> li:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   :root[data-theme='nova'] .founders .avatar { width: 120px; height: 120px; margin-left: 18px; }
 }
 @media (max-width: 1100px) and (min-width: 641px) {

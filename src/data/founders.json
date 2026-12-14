@@ -54,6 +54,7 @@
       "en": "A Chemical Engineering student who now leads Nos gusta la Ciencia.",
       "fr": "Étudiante en génie chimique, elle dirige aujourd'hui Nos gusta la Ciencia."
     },
-    "photo": null
+    "photo": null,
+    "hidden": true
   }
 ]

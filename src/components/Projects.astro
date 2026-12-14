@@ -34,6 +34,7 @@ import Photo from './Photo.astro';
 import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
 import Icon from './Icon.astro';
+import { FEATURES } from '../features';
 import projects from '../data/projects.json';
 import { LOCALES } from '../i18n';
 import { projectPath } from '../i18n/sections';
@@ -70,7 +71,7 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
                 <h3>{p.title}</h3>
                 <p class="hook">{tr(p.hook, lang)}</p>
                 {p.text.map((x) => <p>{tr(x, lang)}</p>)}
-                <a class="more" href={projectPath(p.id, lang)} data-project-open={p.id} aria-haspopup="dialog">{t.more}<span class="visually-hidden">: {p.title}</span> <Icon name="arrow" size={16} /></a>
+                {FEATURES.projectSheets && <a class="more" href={projectPath(p.id, lang)} data-project-open={p.id} aria-haspopup="dialog">{t.more}<span class="visually-hidden">: {p.title}</span> <Icon name="arrow" size={16} /></a>}
               </div>
             </article>
           </li>
@@ -78,7 +79,7 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
       })}
     </ul>
   </div>
-  {projects.map((p) => {
+  {FEATURES.projectSheets && projects.map((p) => {
     const c = palette[p.color];
     const d = p.details;
     return (
