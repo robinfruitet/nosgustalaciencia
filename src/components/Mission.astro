@@ -50,6 +50,7 @@ const t = ({
 })[lang];
 import Icon from './Icon.astro';
 import Wave from './Wave.astro';
+import Photo from './Photo.astro';
 import site from '../data/site.json';
 const steps = [
   { t: t.s1, icon: 'microscope', d: t.s1d },
@@ -70,7 +71,11 @@ const steps = [
       <div class="visual" data-reveal="zoom">
         <div class="blob-accent morph" aria-hidden="true"></div>
         <div class="video" data-yt={site.video.youtubeId} data-start={site.video.start} data-title={SITE[lang].videoTitle}>
-          <a class="yt-link" href={`https://www.youtube.com/watch?v=${site.video.youtubeId}&t=${site.video.start}s`}>{t.watch}: {SITE[lang].videoTitle}</a>
+          <a class="play" href={`https://www.youtube.com/watch?v=${site.video.youtubeId}&t=${site.video.start}s`} data-play>
+            <Photo src="club.jpg" alt="" sizes="(max-width: 760px) 92vw, 540px" widths={[480, 720, 1080]} />
+            <span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+            <span class="play-label">{t.watch}<span class="visually-hidden">: {SITE[lang].videoTitle}</span></span>
+          </a>
         </div>
         <svg class="bulb" width="70" height="90" viewBox="0 0 24 30" fill="none" stroke="#0F2C3A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 20a7 7 0 1 1 8 0v3H8z" fill="#FBEFB8" /><path d="M9 26h6M10 29h4M12 1v2M3 5l1.5 1.5M21 5l-1.5 1.5" /></svg>
       </div>
@@ -133,18 +138,23 @@ const steps = [
 <script>
   // El video de YouTube se reproduce solo (sin sonido, como exigen los navegadores), desde el momento
   // en que una de las chicas empieza a hablar. Se carga cuando la sección se acerca a la pantalla.
+  // En PC: se carga cuando la sección se acerca a la pantalla. En móvil (Robin): no se lanza sola,
+  // para no gastar datos; una foto con botón de lectura carga el video al tocarla.
   document.querySelectorAll<HTMLElement>('.video[data-yt]').forEach((box) => {
-    const load = () => {
+    const load = (withSound: boolean) => {
       const f = document.createElement('iframe');
       const start = box.dataset.start ?? '0';
-      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&mute=1&start=${start}&playsinline=1&rel=0&modestbranding=1`;
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&mute=${withSound ? 0 : 1}&start=${start}&playsinline=1&rel=0&modestbranding=1`;
       f.title = box.dataset.title ?? 'Video';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       box.replaceChildren(f);
+      if (withSound) f.focus();
     };
+    box.querySelector('[data-play]')?.addEventListener('click', (e) => { e.preventDefault(); load(true); });
+    if (window.matchMedia('(max-width: 760px)').matches) return;
     new IntersectionObserver((entries, io) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(false); }
     }, { rootMargin: '300px' }).observe(box);
   });
 </script>

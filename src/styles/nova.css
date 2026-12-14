@@ -250,7 +250,7 @@
 :root[data-theme='nova'] .impact .range { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8rem; color: #b9ccc6; }
 :root[data-theme='nova'] .impact .city-dots { display: flex; gap: 6px; }
 :root[data-theme='nova'] .impact .city-dots span { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
-:root[data-theme='nova'] .impact .to-map { display: inline-block; margin-top: 12px; color: var(--mint); font-weight: 600; font-size: .9rem; }
+:root[data-theme='nova'] .impact .to-map { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--mint); font-weight: 600; font-size: .9rem; }
 :root[data-theme='nova'] .impact .to-map:hover { color: #fff; }
 :root[data-theme='nova'] .impact .ticks { display: flex; gap: 4px; }
 :root[data-theme='nova'] .impact .ticks span { flex: 1; height: 26px; border-radius: 4px; background: var(--mint); opacity: calc(.35 + var(--j) * .09); }
@@ -342,14 +342,22 @@
   :root[data-theme='nova'] .panel .card .city p:not(.city-name, .city-lead) { font-size: .9rem; line-height: 1.45; }
   :root[data-theme='nova'] .panel .card .city p.city-lead { font-size: 1rem; }
 }
+/* Móvil: sin «viaje» por scroll (Robin). El mapa y la postal ocupan una sola pantalla;
+   se cambia de ciudad tocando el mapa o deslizando la postal. */
+:root[data-theme='nova'] .map-hint-touch { display: none; }
 @media (max-width: 760px) {
-  :root[data-theme='nova'] .map-track { margin-top: 20px; height: calc(100svh - 96px + 5 * 45svh); }
-  :root[data-theme='nova'] .map-wrap { top: 80px; height: calc(100svh - 96px); min-height: 0; max-height: none; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px; border-radius: 22px; }
+  :root[data-theme='nova'] .map-track { margin-top: 20px; height: auto; }
+  :root[data-theme='nova'] .map-wrap { position: relative; top: auto; height: auto; min-height: 0; max-height: none; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 14px; border-radius: 22px; }
   :root[data-theme='nova'] .map-wrap { padding-top: 34px; }
-  :root[data-theme='nova'] .map { height: auto; width: min(86%, 36svh * 600 / 679); max-width: none; flex: none; }
+  /* Mapa recortado arriba (el norte, sin ciudades) para verlo más grande: mapa + postal en una sola pantalla */
+  :root[data-theme='nova'] .map { height: auto; width: min(100%, calc((100svh - 470px) * 600 / 475)); max-width: none; flex: none; aspect-ratio: 600 / 475; overflow: visible; margin: 0 auto; }
+  :root[data-theme='nova'] .map .zoom { inset: auto 0 0 0; height: calc(100% * 679 / 475); }
+  :root[data-theme='nova'] .card { touch-action: pan-y; }
+  :root[data-theme='nova'] .map-hint-touch { display: block; margin-top: 8px; color: #d5e6df; font-size: .82rem; line-height: 1.35; }
+  :root[data-theme='nova'] .map-wrap { margin-inline: -8px; }
   :root[data-theme='nova'] .traveler svg { width: 64px; }
   :root[data-theme='nova'] .panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(15, 44, 58, .88); }
-  :root[data-theme='nova'] .panel { flex: none; margin: 0; max-width: none; width: 100%; padding: 16px 18px; }
+  :root[data-theme='nova'] .panel { flex: none; margin: 0; max-width: none; width: 100%; padding: 12px 14px 12px; }
   :root[data-theme='nova'] .map-hint { display: none; }
   :root[data-theme='nova'] .postcard { height: 80px; border-radius: 12px; }
   :root[data-theme='nova'] .pin-label { font-size: .72rem; padding: 2px 7px; }
@@ -380,8 +388,10 @@
 @media (max-width: 700px) { :root[data-theme='nova'] .support .hello { margin-top: 0; } }
 :root[data-theme='nova'] .footer { border-top-color: rgba(255, 255, 255, .1); }
 
-/* Fondos alternados: Impacto (gris claro) → Con el apoyo de (blanco) */
-:root[data-theme='nova'] .partners { background: var(--sand); border-top: 1px solid var(--line); }
+/* Fondos alternados: Impacto (gris claro) → Con el apoyo de (blanco); con Testimonios visibles, al revés */
+:root[data-theme='nova'] .partners { background: var(--white, #fff); border-top: 1px solid var(--line); }
+/* Fondos alternados: con Testimonios (blanco) visible, Aliados vuelve a gris */
+:root[data-theme='nova'] .testimonials ~ .partners { background: var(--sand); }
 
 /* Móvil: menos decoración (Robin) — las mascotas de los encabezados y el gran logo del hero se ocultan */
 @media (max-width: 760px) {
@@ -454,16 +464,8 @@ html.has-sheet { overflow: hidden; }
   :root[data-theme='nova'] .ps-banner { aspect-ratio: 16 / 8; }
   :root[data-theme='nova'] .sheet-body { padding: 16px 18px 24px; }
 }
-/* Botón «+» en la unión entre la foto y el texto de cada proyecto */
-:root[data-theme='nova'] .projects .plus {
-  display: inline-flex; position: absolute; left: -28px; top: 50%; margin-top: -28px; z-index: 2; width: 56px; height: 56px; border-radius: 999px;
-  align-items: center; justify-content: center; background: var(--teal); color: #fff; box-shadow: 0 0 0 6px #fff, 0 14px 26px -10px rgba(15, 44, 58, .5);
-  transition: transform .2s ease, background .2s;
-}
-:root[data-theme='nova'] .projects .plus:hover { background: var(--navy); transform: rotate(90deg); }
 :root[data-theme='nova'] .projects .more { margin-top: 18px; }
 @media (max-width: 760px) {
-  :root[data-theme='nova'] .projects .plus { left: auto; right: 22px; top: -28px; margin-top: 0; width: 52px; height: 52px; }
   :root[data-theme='nova'] .projects .more { margin-top: 10px; }
 }
 
@@ -488,11 +490,12 @@ html.has-sheet { overflow: hidden; }
 :root[data-theme='nova'] .city-text p + p { margin-top: 6px; }
 :root[data-theme='nova'] .panel .card .city p.city-lead { margin-top: 0; }
 :root[data-theme='nova'] .team-btn {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 6px 6px 18px; margin-top: 4px;
-  border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); color: #fff; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+  /* Mismo estilo que «Ver más» de los proyectos: enlace con flecha, en menta sobre el fondo oscuro */
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; margin-top: 2px;
+  border: 0; background: none; color: var(--mint); font: inherit; font-weight: 600; cursor: pointer;
 }
-:root[data-theme='nova'] .team-btn:hover { background: rgba(255, 255, 255, .14); border-color: var(--mint); }
-:root[data-theme='nova'] .team-plus { width: 32px; height: 32px; border-radius: 999px; background: var(--mint); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; }
+:root[data-theme='nova'] .team-btn:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:root[data-theme='nova'] .team-btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; border-radius: 6px; }
 :root[data-theme='nova'] .panel .map-hint { margin-top: 14px; font-size: .85rem; }
 :root[data-theme='nova'] .team-sheet { --role: var(--teal); height: fit-content; max-height: calc(100dvh - 48px); width: min(560px, 100vw - 48px); }
 :root[data-theme='nova'] .team-sheet .sheet-scroll { height: auto; max-height: calc(100dvh - 48px); }
@@ -501,13 +504,18 @@ html.has-sheet { overflow: hidden; }
   :root[data-theme='nova'] .postcard { height: clamp(110px, 30vh - 20px, 230px); }
 }
 @media (max-width: 760px) {
-  :root[data-theme='nova'] .postcard { height: 120px; }
+  :root[data-theme='nova'] .postcard { height: 104px; }
   :root[data-theme='nova'] .postcard .city-name { font-size: 1.9rem; }
   :root[data-theme='nova'] .city-cap { left: 14px; bottom: 10px; gap: 4px; }
   :root[data-theme='nova'] .city-num { font-size: .68rem; }
   :root[data-theme='nova'] .face { gap: 8px; }
-  :root[data-theme='nova'] .team-btn { min-height: 40px; font-size: .85rem; padding-left: 14px; margin-top: 0; }
-  :root[data-theme='nova'] .team-plus { width: 28px; height: 28px; }
+  :root[data-theme='nova'] .team-btn { margin-top: 0; }
   :root[data-theme='nova'] .team-sheet { width: 100%; max-height: 85dvh; }
   :root[data-theme='nova'] .team-sheet .sheet-scroll { max-height: 85dvh; }
+}
+/* Móviles bajos (iPhone SE…): postal más baja y sin la ayuda, para que mapa + texto quepan en una pantalla */
+@media (max-width: 760px) and (max-height: 720px) {
+  :root[data-theme='nova'] .postcard { height: 80px; }
+  :root[data-theme='nova'] .postcard .city-name { font-size: 1.6rem; }
+  :root[data-theme='nova'] .map-hint-touch { display: none; }
 }

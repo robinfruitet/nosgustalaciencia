@@ -33,6 +33,8 @@ test('al bajar por el mapa se viaja de ciudad en ciudad', async ({ page }) => {
 test('el botón «volver arriba» aparece y sube al inicio', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, 3000));
+  // en móvil solo aparece al subir
+  await page.evaluate(() => window.scrollTo(0, 2800));
   const top = page.locator('[data-to-top]');
   await expect(top).toHaveClass(/is-shown/);
   await top.click();
@@ -84,4 +86,44 @@ test('mapa: el panel de la ciudad se ve entero en escritorios bajos (zoom 110–
       expect(over, `${w}x${h} ciudad ${i}`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test('móvil: el mapa ocupa una pantalla, sin «viaje» por scroll; se cambia de ciudad tocando o deslizando', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/impacto/');
+  const track = page.locator('[data-map-track]');
+  const h = await track.evaluate((t) => t.offsetHeight);
+  expect(h).toBeLessThan(900);
+  await page.locator('#mapa').scrollIntoViewIfNeeded();
+  const sucre = page.getByRole('button', { name: 'Sucre', exact: true });
+  await sucre.click();
+  await expect(sucre).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#map-card [data-card]:not([hidden]) .city-name')).toHaveText('Sucre');
+  // Deslizar la postal hacia la izquierda: ciudad siguiente de la ruta (Tarija); hacia la derecha: vuelve
+  const swipe = async (dx: number) => {
+    const box = (await page.locator('#map-card').boundingBox())!;
+    const y = box.y + 60, x = box.x + box.width / 2;
+    await page.locator('#map-card').dispatchEvent('pointerdown', { pointerType: 'touch', clientX: x, clientY: y, isPrimary: true });
+    await page.locator('#map-card').dispatchEvent('pointerup', { pointerType: 'touch', clientX: x + dx, clientY: y + 4, isPrimary: true });
+  };
+  await swipe(-120);
+  await expect(page.getByRole('button', { name: 'Tarija', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await swipe(120);
+  await expect(sucre).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('vídeo: en móvil no se lanza solo (foto + botón); en PC se carga solo', async ({ page }) => {
+  await page.route(/youtube/, (r) => r.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/mision/');
+  await page.locator('.video').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await expect(page.locator('.video iframe')).toHaveCount(0);
+  await page.locator('.video [data-play]').click();
+  await expect(page.locator('.video iframe')).toHaveAttribute('src', /mute=0/);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/mision/');
+  await page.locator('.video').scrollIntoViewIfNeeded();
+  await expect(page.locator('.video iframe')).toHaveAttribute('src', /autoplay=1&mute=1/);
 });

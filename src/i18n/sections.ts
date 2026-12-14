@@ -2,9 +2,9 @@
 // /nuestro-equipo muestra la página completa y baja hasta la sección «Nuestro equipo».
 import type { Lang, Tr } from './index';
 
-export type Section = { id: string; slug: Tr; title: Tr; description: Tr };
+export type Section = { id: string; slug: Tr; title: Tr; description: Tr; hidden?: boolean };
 
-export const SECTIONS: Section[] = [
+const ALL_SECTIONS: Section[] = [
   {
     id: 'areas',
     slug: { es: 'areas', en: 'areas', fr: 'domaines' },
@@ -67,6 +67,8 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'testimonios',
+    // Oculta hasta tener testimonios reales (el componente Testimonials.astro sigue listo)
+    hidden: true,
     slug: { es: 'testimonios', en: 'testimonials', fr: 'temoignages' },
     title: { es: 'Testimonios', en: 'Testimonials', fr: 'Témoignages' },
     description: {
@@ -96,6 +98,11 @@ export const SECTIONS: Section[] = [
     },
   },
 ];
+
+/** Secciones visibles (las ocultas no tienen página, ni entrada en el menú ni en el sitemap). */
+export const SECTIONS: Section[] = ALL_SECTIONS.filter((s) => !s.hidden);
+/** ¿La sección se muestra en la página? */
+export const isShown = (id: string) => SECTIONS.some((s) => s.id === id);
 
 const prefix = (lang: Lang) => (lang === 'es' ? '/' : `/${lang}/`);
 /** URL de una sección (o de la portada si id es 'inicio' o no existe). */

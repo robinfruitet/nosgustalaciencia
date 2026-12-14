@@ -9,6 +9,9 @@ const t = ({
     "credit": "Foto:",
     "scroll": "También puedes bajar para recorrer Bolivia.",
     "team": "Equipo en",
+    "seeTeam": "Ver el equipo",
+    "seeTeamOf": "en",
+    "swipe": "Toca una ciudad o desliza la postal.",
     "close": "Cerrar"
   },
   "en": {
@@ -18,6 +21,9 @@ const t = ({
     "credit": "Photo:",
     "scroll": "You can also scroll down to travel across Bolivia.",
     "team": "Team in",
+    "seeTeam": "See the team",
+    "seeTeamOf": "in",
+    "swipe": "Tap a city or swipe the postcard.",
     "close": "Close"
   },
   "fr": {
@@ -27,6 +33,9 @@ const t = ({
     "credit": "Photo :",
     "scroll": "Vous pouvez aussi faire défiler pour parcourir la Bolivie.",
     "team": "Équipe à",
+    "seeTeam": "Voir l’équipe",
+    "seeTeamOf": "à",
+    "swipe": "Touchez une ville ou faites glisser la carte.",
     "close": "Fermer"
   }
 })[lang];
@@ -64,7 +73,7 @@ const route = 'M' + order.map(pt).join(' L');
       <path d={route} fill="none" stroke="#0F2C3A" stroke-opacity=".35" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" />
     </svg>
     {list.map((c, i) => (
-      <button type="button" class="pin" style={`left:${c.x}%;top:${c.y}%;--c:${c.color}`} data-city={i} aria-pressed={i === start ? 'true' : 'false'} aria-controls="map-card">
+      <button type="button" class="pin" style={`left:${c.x}%;top:${c.y}%;--c:${c.color}`} data-city={i} data-step={order.indexOf(c)} aria-pressed={i === start ? 'true' : 'false'} aria-controls="map-card">
         <span class="dot" aria-hidden="true"></span>
         <span class:list={['pin-label', `l-${c.label}`]}>{c.name}</span>
       </button>
@@ -93,7 +102,7 @@ const route = 'M' + order.map(pt).join(' L');
               </div>
               {c.team && (
                 <button type="button" class="team-btn" data-team-open={i} aria-haspopup="dialog" aria-controls={`equipo-${slug(c.name)}`}>
-                  {t.team} {c.name} <span class="team-plus" aria-hidden="true"><Icon name="plus" size={16} /></span>
+                  {t.seeTeam}<span class="visually-hidden"> {t.seeTeamOf} {c.name}</span> <Icon name="arrow" size={16} />
                 </button>
               )}
             </div>
@@ -102,6 +111,7 @@ const route = 'M' + order.map(pt).join(' L');
       ))}
     </div>
     <p class="map-hint">{t.hint}<span class="hint-scroll"> {t.scroll}</span></p>
+    <p class="map-hint-touch">{t.swipe}</p>
   </div>
 </div>
 </div>
@@ -171,10 +181,30 @@ const route = 'M' + order.map(pt).join(' L');
       card.querySelector('[data-team-open]')?.addEventListener('click', () => openSheet(dlg));
     });
 
+    // Móvil (sin «viaje» por scroll): deslizar la postal lleva a la ciudad siguiente o anterior de la ruta
+    const byStep = pins.map((p) => Number(p.dataset.step)).map((_, j, steps) => steps.indexOf(j));
+    const card = root.querySelector<HTMLElement>('#map-card');
+    let sx = 0, sy = 0, swiping = false;
+    card?.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || metrics()) return; sx = e.clientX; sy = e.clientY; swiping = true; });
+    card?.addEventListener('pointercancel', () => (swiping = false));
+    card?.addEventListener('pointerup', (e) => {
+      if (!swiping) return;
+      swiping = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const step = Number(pins[current].dataset.step);
+      go(byStep[(step + (dx < 0 ? 1 : -1) + n) % n]);
+    });
+
     pins.forEach((p, i) => p.addEventListener('click', () => {
       go(i);
       const m = metrics();
-      if (!m) return;
+      if (!m) {
+        // Móvil: si la postal queda fuera de la pantalla, se acerca suavemente
+        const r = card?.getBoundingClientRect();
+        if (r && r.bottom > window.innerHeight) window.scrollBy({ top: r.bottom - window.innerHeight + 16, behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
       const target = m.top - m.stickyTop + m.run * ((i + 0.5) / n);
       lockUntil = performance.now() + 1500;
       window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });

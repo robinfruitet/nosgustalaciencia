@@ -37,7 +37,8 @@ test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y s
   await page.goto('/impacto/');
   await page.locator('#mapa').scrollIntoViewIfNeeded();
   const btn = page.locator('#map-card [data-card]:not([hidden]) [data-team-open]');
-  await expect(btn).toHaveText(/Equipo en/);
+  await expect(btn).toHaveText(/Ver el equipo/);
+  await expect(btn).toHaveAccessibleName(/Ver el equipo en/);
   await btn.click();
   const sheet = page.locator('dialog.team-sheet[open]');
   await expect(sheet).toBeVisible();
@@ -53,18 +54,11 @@ test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y s
   await expect(page.locator('dialog.team-sheet[open]')).toHaveCount(0);
 });
 
-// Testimonios: carrusel con filtros
-test('testimonios: diez tarjetas y filtros por recorrido', async ({ page }) => {
-  await page.goto('/testimonios/');
-  const items = page.locator('#testimonios-lista > li');
-  await expect(items).toHaveCount(10);
-  await page.locator('.testimonials [data-filter="beca"]').click();
-  await expect(page.locator('.testimonials [data-filter="beca"]')).toHaveAttribute('aria-pressed', 'true');
-  const visible = page.locator('#testimonios-lista > li:not([hidden])');
-  const n = await visible.count();
-  expect(n).toBeGreaterThan(0);
-  expect(n).toBeLessThan(10);
-  for (let i = 0; i < n; i++) await expect(visible.nth(i)).toHaveAttribute('data-cat', 'beca');
-  await page.locator('.testimonials [data-filter="all"]').click();
-  await expect(visible).toHaveCount(10);
+// Testimonios: ocultos hasta tener testimonios reales (el componente sigue en el repo)
+test('testimonios ocultos: sin sección, sin página y fuera del sitemap', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('#testimonios')).toHaveCount(0);
+  expect((await request.get('/testimonios/')).status()).toBe(404);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('testimon');
 });
+

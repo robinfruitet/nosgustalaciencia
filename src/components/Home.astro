@@ -13,7 +13,7 @@ import Partners from './Partners.astro';
 import Support from './Support.astro';
 import Testimonials from './Testimonials.astro';
 import projects from '../data/projects.json';
-import { SECTIONS, projectPath } from '../i18n/sections';
+import { SECTIONS, projectPath, isShown } from '../i18n/sections';
 import { getLang, tr, LOCALES, type Lang } from '../i18n';
 import site from '../data/site.json';
 interface Props { section?: string; project?: string }
@@ -38,7 +38,7 @@ const description = p ? `${p.title}: ${tr(p.hook, lang)}` : s ? tr(s.description
   <Projects />
   <Mentors />
   <Impact />
-  <Testimonials />
+  {isShown('testimonios') && <Testimonials />}
   <Partners />
   <Support slot="footer" />
 </Base>
