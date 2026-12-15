@@ -2,6 +2,7 @@
 import { sectionPath } from '../i18n/sections';
 import { getLang, SITE } from '../i18n';
 const lang = getLang(Astro);
+const tagBefore = SITE[lang].tagline.slice(0, -SITE[lang].country.length);
 const t = ({
   "es": {
     "sub": "Una aventura científica",
@@ -59,7 +60,7 @@ const dna = { back: [...strandA.filter((s) => !s.front), ...strandB.filter((s) =
 <section id="inicio" class="hero container">
   <div class="copy">
     <h1>Nos gusta<br />la Ciencia</h1>
-    <p class="tagline">{SITE[lang].tagline}</p>
+    <p class="tagline">{tagBefore}<span class="bo-flag">{SITE[lang].country}</span></p>
     <svg class="swoosh" width="150" height="16" viewBox="0 0 150 16" aria-hidden="true" focusable="false"><path d="M4 11C40 3 100 3 146 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg>
     <p class="sub">{t.sub}</p>
     <p class="intro" set:html={t.intro} />

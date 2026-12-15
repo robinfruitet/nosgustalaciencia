@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 // Versiones en inglés y francés: mismo contenido traducido, accesible y sin desbordes.
 const pages = [
-  { path: '/en/', lang: 'en', title: /Nos gusta la Ciencia · STEM for all/, nav: 'Team', desc: /free biology/ },
-  { path: '/fr/', lang: 'fr', title: /Nos gusta la Ciencia · STEM pour tous/, nav: 'Équipe', desc: /ateliers gratuits/ },
+  { path: '/en/', lang: 'en', title: /Nos gusta la Ciencia · STEM for all in Bolivia/, nav: 'Team', desc: /free biology/ },
+  { path: '/fr/', lang: 'fr', title: /Nos gusta la Ciencia · STEM pour tous en Bolivie/, nav: 'Équipe', desc: /ateliers gratuits/ },
 ];
 
 for (const p of pages) {

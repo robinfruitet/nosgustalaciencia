@@ -28,21 +28,30 @@ export const THOUSANDS: Tr = { es: '.', en: ',', fr: ' ' };
 export const fmtNumber = (n: number, lang: Lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, THOUSANDS[lang]);
 
 /** Textos generales del sitio (metadatos, pie de página, etc.). */
-export const SITE: Tr<{ tagline: string; description: string; skip: string; videoTitle: string }> = {
+export const SITE: Tr<{ tagline: string; country: string; short: string; description: string; skip: string; videoTitle: string }> = {
   es: {
-    tagline: 'STEM para todos',
+    tagline: 'STEM para todos en Bolivia',
+    /** Palabra destacada con los colores de la bandera en el título del inicio. */
+    country: 'Bolivia',
+    short: 'STEM para todos',
     description: 'Desde 2019, acercamos la ciencia y la tecnología a jóvenes de Bolivia con talleres gratuitos de biología, robótica y programación para estudiantes de colegio.',
     skip: 'Saltar al contenido',
     videoTitle: 'Video de Nos gusta la Ciencia',
   },
   en: {
-    tagline: 'STEM for all',
+    tagline: 'STEM for all in Bolivia',
+    /** Palabra destacada con los colores de la bandera en el título del inicio. */
+    country: 'Bolivia',
+    short: 'STEM for all',
     description: 'Since 2019, we have been bringing science and technology closer to young people in Bolivia through free biology, robotics and programming workshops for high school students.',
     skip: 'Skip to content',
     videoTitle: 'Nos gusta la Ciencia video',
   },
   fr: {
-    tagline: 'STEM pour tous',
+    tagline: 'STEM pour tous en Bolivie',
+    /** Palabra destacada con los colores de la bandera en el título del inicio. */
+    country: 'Bolivie',
+    short: 'STEM pour tous',
     description: 'Depuis 2019, nous rapprochons la science et la technologie des jeunes de Bolivie grâce à des ateliers gratuits de biologie, de robotique et de programmation pour les lycéens.',
     skip: 'Aller au contenu',
     videoTitle: 'Vidéo de Nos gusta la Ciencia',
