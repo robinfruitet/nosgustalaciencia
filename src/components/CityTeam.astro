@@ -1,28 +1,32 @@
 ---
-// Directores de una ciudad: burbuja con foto (o gris si falta), nombre, rol, una frase y LinkedIn si existe.
-// Se usa en el reverso de la postal (PC) y en el panel que sube (móvil).
+// Dirección de una ciudad: burbuja con foto (o gris si falta), nombre, rol, una frase y LinkedIn si existe.
+// Se usa en el panel «Ver el equipo» (ventana en PC, panel que sube en móvil).
+// Regla de Robin: nada inventado. Un miembro con name: null es un lugar reservado:
+// burbuja gris + «Nombre por confirmar», sin rol ni frase.
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { getLang, tr, type Tr } from '../i18n';
-type Member = { name: string; role: Tr; text: Tr; photo: string | null; linkedin: string | null };
+export type Member = { name: string | null; role: Tr | null; text: Tr | null; photo: string | null; linkedin: string | null };
 interface Props { team: Member[] }
 const { team } = Astro.props;
 const lang = getLang(Astro);
+const soon = ({ es: 'Nombre por confirmar', en: 'Name to be confirmed', fr: 'Nom à confirmer' })[lang];
 ---
 <ul class="team">
   {team.map((m) => (
-    <li>
+    <li class:list={{ 'is-pending': !m.name }}>
       <span class="bubble">
         {m.photo ? <Photo src={m.photo} alt="" sizes="72px" widths={[144]} /> : <Icon name="user" size={30} />}
       </span>
       <span class="who">
-        <span class="name">{m.name}</span>
-        <span class="role">{tr(m.role, lang)}</span>
-        <span class="line">{tr(m.text, lang)}</span>
+        <span class="name">{m.name ?? soon}</span>
+        {m.role && <span class="role">{tr(m.role, lang)}</span>}
+        {m.text && <span class="line">{tr(m.text, lang)}</span>}
+        {!m.name && <span class="skeleton" aria-hidden="true"><i></i><i></i></span>}
       </span>
-      {m.linkedin
+      {m.name && (m.linkedin
         ? <a class="li" href={m.linkedin} rel="noopener" target="_blank"><Icon name="linkedin" size={18} /><span class="visually-hidden">LinkedIn: {m.name}</span></a>
-        : <span class="li is-empty" aria-hidden="true"><Icon name="linkedin" size={18} /></span>}
+        : <span class="li is-empty" aria-hidden="true"><Icon name="linkedin" size={18} /></span>)}
     </li>
   ))}
 </ul>
@@ -39,6 +43,10 @@ const lang = getLang(Astro);
   .name { font-family: var(--font-head); font-weight: 650; font-size: 1.05rem; }
   .role { font-size: .85rem; font-weight: 600; color: var(--role, var(--teal)); }
   .line { font-size: .9rem; line-height: 1.45; }
+  .is-pending .name { font-family: inherit; font-weight: 500; font-size: .95rem; font-style: italic; color: #5b6b66; }
+  .skeleton { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+  .skeleton i { display: block; height: 9px; border-radius: 999px; background: #e3e9e7; width: 45%; }
+  .skeleton i + i { width: 80%; }
   .li { flex: none; width: 40px; height: 40px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: #0A66C2; color: #fff; }
   .li.is-empty { background: rgba(127, 140, 135, .35); color: rgba(255, 255, 255, .7); }
 </style>

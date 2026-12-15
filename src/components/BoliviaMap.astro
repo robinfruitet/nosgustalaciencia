@@ -41,13 +41,12 @@ const t = ({
 })[lang];
 import Mascot from './Mascot.astro';
 import Icon from './Icon.astro';
-import CityTeam from './CityTeam.astro';
+import CityTeam, { type Member } from './CityTeam.astro';
 import { FEATURES } from '../features';
 import { Picture } from 'astro:assets';
 const cityPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/cities/*.jpg', { eager: true });
 import cities from '../data/cities.json';
 import shape from '../data/bolivia-shape.json';
-type Member = { name: string; role: Tr; text: Tr; photo: string | null; linkedin: string | null };
 type City = { name: string; students: number | null; lead?: Tr; text: Tr; photo: string; photoAlt: Tr; x: number; y: number; label: string; color: string; soft: string; landmark: string; team?: Member[] };
 const slug = (n: string) => n.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-');
 const list = cities as City[];
@@ -57,6 +56,9 @@ const start = list.findIndex((c) => c.name === 'Santa Cruz');
 const order = ['La Paz', 'Cochabamba', 'Santa Cruz', 'Sucre', 'Tarija'].map((n) => list.find((c) => c.name === n)!);
 const pt = (c: City) => `${(c.x / 100 * shape.w).toFixed(1)} ${(c.y / 100 * shape.h).toFixed(1)}`;
 const route = 'M' + order.map(pt).join(' L');
+// «Ver el equipo» solo aparece cuando la ciudad tiene al menos un nombre real
+// (o si FEATURES.cityTeamsPlaceholders = true: entonces se ven también las burbujas grises «por confirmar»).
+const showTeam = (c: City) => FEATURES.cityTeams && !!c.team?.length && (FEATURES.cityTeamsPlaceholders || c.team.some((m) => m.name));
 ---
 <div class="map-track" data-map-track>
 <div class="map-wrap" id="mapa" data-map data-start={start}>
@@ -101,7 +103,7 @@ const route = 'M' + order.map(pt).join(' L');
                 {c.lead && <p class="city-lead">{tr(c.lead, lang)}</p>}
                 <p>{tr(c.text, lang)}</p>
               </div>
-              {FEATURES.cityTeams && c.team && (
+              {showTeam(c) && (
                 <button type="button" class="team-btn" data-team-open={i} aria-haspopup="dialog" aria-controls={`equipo-${slug(c.name)}`}>
                   {t.seeTeam}<span class="visually-hidden"> {t.seeTeamOf} {c.name}</span> <Icon name="arrow" size={16} />
                 </button>
@@ -116,7 +118,7 @@ const route = 'M' + order.map(pt).join(' L');
   </div>
 </div>
 </div>
-{FEATURES.cityTeams && list.map((c, i) => c.team && (
+{list.map((c, i) => showTeam(c) && (
   <dialog class="sheet team-sheet" id={`equipo-${slug(c.name)}`} data-team-sheet={i} aria-labelledby={`equipo-${slug(c.name)}-t`} style={`--c:${c.color}`}>
     <div class="sheet-scroll" data-sheet-scroll>
       <header class="sheet-head" data-sheet-grab>
@@ -124,7 +126,7 @@ const route = 'M' + order.map(pt).join(' L');
         <div class="sheet-titles"><h2 tabindex="-1" autofocus id={`equipo-${slug(c.name)}-t`}>{t.team} {c.name}</h2></div>
         <button type="button" class="sheet-close" data-sheet-close aria-label={t.close}><Icon name="close" size={22} /></button>
       </header>
-      <div class="sheet-body"><CityTeam team={c.team} /></div>
+      <div class="sheet-body"><CityTeam team={c.team!} /></div>
     </div>
   </dialog>
 ))}
