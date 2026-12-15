@@ -58,7 +58,7 @@ test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y s
   await expect(page.locator('dialog.team-sheet[open]')).toHaveCount(0);
 });
 
-// Testimonios: solo testimonios reales (1 por ahora → tarjeta destacada, sin filtros ni flechas, sin lorem ipsum)
+// Testimonios: solo testimonios reales (tarjeta con foto en burbuja y etiqueta; sin filtros ni flechas mientras haya uno solo; sin lorem ipsum)
 test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el sitemap', async ({ page, request }) => {
   await page.goto('/testimonios/');
   const sec = page.locator('#testimonios');
@@ -67,7 +67,8 @@ test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el si
   await expect(sec).not.toContainText(/lorem|ipsum/i);
   await expect(sec.locator('[data-filter]')).toHaveCount(0);
   await expect(sec.locator('.arrow')).toHaveCount(0);
-  await expect(sec.locator('.f-photo img')).toHaveAttribute('alt', /taller de programación/);
+  await expect(sec.locator('.card .badge')).toHaveText('Carrera');
+  await expect(sec.locator('.bubble img')).toHaveAttribute('alt', /taller de programación/);
   await page.goto('/en/testimonials/');
   await expect(page.locator('#testimonios')).toContainText('Digital Innovation and Artificial Intelligence');
   await page.goto('/fr/temoignages/');

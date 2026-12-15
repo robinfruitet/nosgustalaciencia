@@ -1,6 +1,6 @@
 ---
 // Testimonios de exalumnos (src/data/testimonials.json, solo testimonios reales).
-// 1 testimonio → tarjeta destacada con foto grande; varios → carrusel (filtros solo si hay varias categorías).
+// Carrusel de tarjetas (foto en burbuja + etiqueta del perfil). Filtros solo si hay varias categorías; flechas si hay varios.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import { getLang, tr, type Tr } from '../i18n';
@@ -47,7 +47,7 @@ const t = ({
 type Cat = 'mentor' | 'beca' | 'carrera';
 type Item = { name: string | null; category: Cat; role: Tr; detail: Tr; quote: Record<string, string[]>; photo: string | null; alt: Tr };
 const items = testimonials as Item[];
-const featured = items.length === 1;
+const showArrows = items.length > 1;
 const cats = (['mentor', 'beca', 'carrera'] as const).filter((c) => items.some((i) => i.category === c));
 const showFilters = cats.length > 1;
 const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
@@ -59,52 +59,34 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
         <p class="eyebrow" data-reveal>{t.eyebrow}</p>
         <h2 id="testimonios-t" class="section-title" data-reveal set:html={t.title} />
       </div>
-      {!featured && (
+      {showArrows && (
         <div class="arrows" data-reveal>
           <button type="button" class="arrow" data-dir="-1" aria-label={t.prev} aria-controls="testimonios-lista"><Icon name="chevronLeft" size={22} /></button>
           <button type="button" class="arrow" data-dir="1" aria-label={t.next} aria-controls="testimonios-lista"><Icon name="chevronRight" size={22} /></button>
         </div>
       )}
     </div>
-    {featured ? (
-      items.map((it) => (
-        <figure class="feature" data-reveal>
-          <div class="f-photo">
-            {it.photo ? <Photo src={it.photo} alt={tr(it.alt, lang)} pos="50% 35%" sizes="(max-width: 760px) 260px, 360px" widths={[360, 520, 640]} /> : <Icon name="user" size={64} />}
-          </div>
-          <div class="f-body">
-            <span class:list={['badge', `b-${it.category}`]}>{t.badge[it.category]}</span>
-            <Icon name="quote" size={40} class="q" />
-            <blockquote>{quote(it).map((p) => <p>{p}</p>)}</blockquote>
-            <figcaption class="who"><strong>{it.name ?? tr(it.role, lang)}</strong><span>{it.name ? `${tr(it.role, lang)} · ` : ''}{tr(it.detail, lang)}</span></figcaption>
-          </div>
-        </figure>
-      ))
-    ) : (
-      <>
-        {showFilters && (
-          <div class="filters" role="group" aria-label={t.filters} data-reveal>
-            <button type="button" class="chip" data-filter="all" aria-pressed="true">{t.all}</button>
-            {cats.map((c) => <button type="button" class="chip" data-filter={c} aria-pressed="false">{t.cats[c]}</button>)}
-          </div>
-        )}
-        <ul class="track" id="testimonios-lista" aria-label={t.list} tabindex="0" data-track>
-          {items.map((it) => (
-            <li data-cat={it.category}>
-              <figure class="card">
-                <span class:list={['badge', `b-${it.category}`]}>{t.badge[it.category]}</span>
-                <Icon name="quote" size={30} class="q" />
-                <blockquote>{quote(it).map((p) => <p>{p}</p>)}</blockquote>
-                <figcaption>
-                  <span class="bubble">{it.photo ? <Photo src={it.photo} alt={tr(it.alt, lang)} pos="50% 35%" sizes="56px" widths={[112]} /> : <Icon name="user" size={24} />}</span>
-                  <span class="who"><strong>{it.name ?? t.alumna}</strong><span>{tr(it.role, lang)}</span></span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </>
+    {showFilters && (
+      <div class="filters" role="group" aria-label={t.filters} data-reveal>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">{t.all}</button>
+        {cats.map((c) => <button type="button" class="chip" data-filter={c} aria-pressed="false">{t.cats[c]}</button>)}
+      </div>
     )}
+    <ul class:list={['track', { solo: items.length === 1 }]} id="testimonios-lista" aria-label={t.list} tabindex="0" data-track>
+      {items.map((it) => (
+        <li data-cat={it.category}>
+          <figure class="card">
+            <span class:list={['badge', `b-${it.category}`]}>{t.badge[it.category]}</span>
+            <Icon name="quote" size={30} class="q" />
+            <blockquote>{quote(it).map((p) => <p>{p}</p>)}</blockquote>
+            <figcaption>
+              <span class="bubble">{it.photo ? <Photo src={it.photo} alt={tr(it.alt, lang)} pos="50% 32%" sizes="56px" widths={[112, 168]} /> : <Icon name="user" size={24} />}</span>
+              <span class="who"><strong>{it.name ?? t.alumna}</strong><span>{tr(it.detail, lang)}</span></span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -162,21 +144,11 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
   .who strong { font-family: var(--font-head); }
   .who span { font-size: .88rem; color: var(--muted); }
   blockquote p + p { margin-top: .8em; }
-  /* Un solo testimonio: tarjeta destacada con foto grande */
-  .feature { margin: 32px 0 0; display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .f-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #d9e1de; color: #8a9b95; display: flex; align-items: center; justify-content: center; box-shadow: 14px 14px 0 var(--mint); }
-  .f-photo :global(picture), .f-photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .f-body { position: relative; display: flex; flex-direction: column; gap: 16px; padding: clamp(26px, 4vw, 44px); border-radius: 28px; background: var(--sand); border: 1px solid var(--line); }
-  .f-body :global(.q) { color: var(--mint); }
-  .f-body blockquote p { font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.65; }
-  .f-body .who { padding-top: 16px; border-top: 1px solid var(--line); text-align: left; align-items: flex-start; }
-  .f-body .who strong { font-size: 1.05rem; }
   @media (max-width: 1100px) { .track > li { flex-basis: calc((100% - var(--gap)) / 2); } }
   @media (max-width: 760px) {
     .track { --gap: 14px; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; }
     .track > li { flex-basis: 66%; }
+    .track.solo > li { flex-basis: 100%; }
     .arrows { display: none; }
-    .feature { grid-template-columns: 1fr; gap: 32px; margin-top: 24px; }
-    .f-photo { width: min(260px, 78%); justify-self: center; box-shadow: 10px 10px 0 var(--mint); }
   }
 </style>
