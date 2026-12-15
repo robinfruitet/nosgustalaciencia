@@ -7,8 +7,6 @@
 import { validateContact, FIELDS, HONEYPOT } from '../src/lib/contact-core.js';
 import { CONTACT_T, labelOf } from '../src/lib/contact-i18n.js';
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
 export function buildEmail(data) {
   const t = CONTACT_T.es;
   const rows = [];
@@ -20,13 +18,20 @@ export function buildEmail(data) {
     rows.push([labelOf('es', f.name, data.profile), v]);
   }
   rows.push(['Idioma del formulario', data.lang.toUpperCase()]);
-  const who = data.org ? `${data.name} (${data.org})` : data.name;
-  const subject = `[Web · ${t.profiles[data.profile].title}] ${who}`.slice(0, 200);
-  const html = `<h2 style="font-family:sans-serif;color:#0f2c3a">${esc(t.profiles[data.profile].title)}</h2>
-<table style="font-family:sans-serif;border-collapse:collapse">${rows.map(([k, v]) => `<tr><th style="text-align:left;vertical-align:top;padding:6px 12px 6px 0;color:#0e6670">${esc(k)}</th><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join('')}</table>
-<p style="font-family:sans-serif;color:#555">Responde a este correo para contestar directamente a ${esc(data.name)}.</p>`;
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
-  return { subject, html, text };
+  // Correo personal y sobrio (texto simple, sin HTML, enlaces ni imágenes) para que Gmail
+  // lo trate como un mensaje normal y no como «Promociones».
+  const kind = { empresa: 'Empresa', cientifico: 'Científico/a', otro: 'Otro motivo' }[data.profile];
+  const subject = `Nuevo mensaje de ${data.name}${data.org ? ` (${data.org})` : ''} – ${kind}`.replace(/[\r\n]+/g, ' ').slice(0, 200);
+  const text = [
+    `Hola,`,
+    ``,
+    `${data.name} escribió desde el formulario «${t.profiles[data.profile].title}» del sitio web:`,
+    ``,
+    ...rows.map(([k, v]) => `${k}: ${v}`),
+    ``,
+    `Para contestar, responde directamente a este correo: la respuesta le llega a ${data.name}.`,
+  ].join('\n');
+  return { subject, text };
 }
 
 const json = (res, status, body) => { res.statusCode = status; res.setHeader('content-type', 'application/json; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(body)); };
@@ -52,11 +57,11 @@ export default async function handler(req, res) {
   const to = (process.env.CONTACT_TO || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (!key || !to.length) { console.error('contact: falta RESEND_API_KEY o CONTACT_TO'); return json(res, 503, { ok: false, error: 'not_configured' }); }
 
-  const { subject, html, text } = buildEmail(result.data);
+  const { subject, text } = buildEmail(result.data);
   const send = (from) => fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to, reply_to: result.data.email, subject, html, text }),
+    body: JSON.stringify({ from, to, reply_to: result.data.email, subject, text }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
   const fallback = 'Nos gusta la Ciencia <onboarding@resend.dev>';
   const domain = process.env.RESEND_EMAIL_DOMAIN?.trim();

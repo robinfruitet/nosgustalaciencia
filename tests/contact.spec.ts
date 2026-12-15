@@ -84,12 +84,13 @@ test.describe('validación y función /api/contact', () => {
     expect(validateContact({ profile: 'empresa', name: 'A', email: 'a@b.co', org: 'O' })).toMatchObject({ errors: { support: 'required' } });
   });
 
-  test('correo en español, con escape del HTML', () => {
-    const { subject, html } = buildEmail({ profile: 'empresa', name: '<b>Ana</b>', email: 'a@b.co', org: 'Andes', support: ['funding', 'venue'], message: '', lang: 'fr' });
-    expect(subject).toBe('[Web · Soy una empresa] <b>Ana</b> (Andes)');
-    expect(html).toContain('&lt;b&gt;Ana&lt;/b&gt;');
-    expect(html).toContain('Financiar talleres o becas, Prestar un espacio o laboratorio');
-    expect(html).toContain('FR');
+  test('correo en español, en texto simple (sin HTML) y con un asunto personal', () => {
+    const mail: any = buildEmail({ profile: 'empresa', name: 'Ana\nPérez', email: 'a@b.co', org: 'Andes', support: ['funding', 'venue'], message: '', lang: 'fr' });
+    expect(mail.subject).toBe('Nuevo mensaje de Ana Pérez (Andes) – Empresa');
+    expect(mail.html).toBeUndefined();
+    expect(mail.text).toContain('¿Cómo te gustaría apoyar?: Financiar talleres o becas, Prestar un espacio o laboratorio');
+    expect(mail.text).toContain('Idioma del formulario: FR');
+    expect(mail.text).not.toMatch(/https?:/);
   });
 
   const call = async (method: string, body?: unknown) => {
