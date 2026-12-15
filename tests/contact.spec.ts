@@ -24,19 +24,21 @@ test('«Soy una empresa» abre su formulario (no Instagram), valida y se envía'
   await expect(name).toBeFocused();
   await expect(name).toHaveAttribute('aria-invalid', 'true');
   await expect(name).toHaveAccessibleDescription('Este campo es obligatorio.');
+  await expect(dlg.getByRole('group', { name: '¿Cómo te gustaría apoyar?' })).toContainText('Este campo es obligatorio.');
+  await expect(dlg.getByText('Te respondemos en pocos días.')).toBeVisible();
 
   await name.fill('Ana Pérez');
   await dlg.getByLabel('Correo electrónico').fill('ana@');
   await dlg.getByLabel('Empresa o institución').fill('Laboratorios Andes');
   await dlg.getByRole('checkbox', { name: 'Donar materiales o equipos' }).check();
-  await dlg.getByLabel('¿En qué ciudad?').selectOption('cochabamba');
   await dlg.getByRole('button', { name: 'Enviar' }).click();
   await expect(dlg.getByLabel('Correo electrónico')).toHaveAccessibleDescription(/correo válido/);
   await dlg.getByLabel('Correo electrónico').fill('ana@andes.bo');
   await dlg.getByRole('button', { name: 'Enviar' }).click();
 
   await expect(dlg.getByRole('heading', { name: '¡Gracias! Mensaje enviado.' })).toBeVisible();
-  expect(sent).toMatchObject({ profile: 'empresa', lang: 'es', name: 'Ana Pérez', email: 'ana@andes.bo', org: 'Laboratorios Andes', support: ['materials'], city: 'cochabamba' });
+  expect(sent).toMatchObject({ profile: 'empresa', lang: 'es', name: 'Ana Pérez', email: 'ana@andes.bo', org: 'Laboratorios Andes', support: ['materials'] });
+  expect(Object.keys(sent).sort()).toEqual(['email', 'lang', 'message', 'name', 'org', 'profile', 'support', 'website']);
   await dlg.getByRole('button', { name: 'Cerrar' }).first().click();
   await expect(dlg).toBeHidden();
   await expect(page.getByRole('button', { name: 'Soy una empresa' })).toBeFocused();
@@ -75,18 +77,18 @@ test.describe('validación y función /api/contact', () => {
 
   test('validateContact', () => {
     expect(validateContact({ profile: 'x' }).ok).toBe(false);
-    expect(validateContact({ profile: 'otro', name: 'A', email: 'a@b.co', topic: 'press', message: 'Hola' })).toEqual({ ok: true, data: { profile: 'otro', name: 'A', email: 'a@b.co', topic: 'press', city: '', message: 'Hola', lang: 'es' } });
+    expect(validateContact({ profile: 'otro', name: 'A', email: 'a@b.co', topic: 'press', message: 'Hola' })).toEqual({ ok: true, data: { profile: 'otro', name: 'A', email: 'a@b.co', topic: 'press', message: 'Hola', lang: 'es' } });
     const r = validateContact({ profile: 'cientifico', name: 'A', email: 'a@b.co', field: 'x', participation: ['hack'], link: 'www' });
     expect(r).toMatchObject({ ok: false, errors: { participation: 'invalid', link: 'url' } });
-    expect(validateContact({ profile: 'empresa', name: 'x'.repeat(200), email: 'a@b.co', org: 'O' })).toMatchObject({ errors: { name: 'too_long' } });
+    expect(validateContact({ profile: 'empresa', name: 'x'.repeat(200), email: 'a@b.co', org: 'O', support: ['funding'] })).toMatchObject({ errors: { name: 'too_long' } });
+    expect(validateContact({ profile: 'empresa', name: 'A', email: 'a@b.co', org: 'O' })).toMatchObject({ errors: { support: 'required' } });
   });
 
   test('correo en español, con escape del HTML', () => {
-    const { subject, html } = buildEmail({ profile: 'empresa', name: '<b>Ana</b>', email: 'a@b.co', org: 'Andes', support: ['funding', 'venue'], city: 'todas', position: '', phone: '', message: '', lang: 'fr' });
+    const { subject, html } = buildEmail({ profile: 'empresa', name: '<b>Ana</b>', email: 'a@b.co', org: 'Andes', support: ['funding', 'venue'], message: '', lang: 'fr' });
     expect(subject).toBe('[Web · Soy una empresa] <b>Ana</b> (Andes)');
     expect(html).toContain('&lt;b&gt;Ana&lt;/b&gt;');
     expect(html).toContain('Financiar talleres o becas, Prestar un espacio o laboratorio');
-    expect(html).toContain('En todas las ciudades');
     expect(html).toContain('FR');
   });
 
@@ -109,7 +111,13 @@ test.describe('validación y función /api/contact', () => {
     try {
       expect(await call('POST', ok)).toEqual({ status: 200, json: { ok: true } });
       expect(req.url).toBe('https://api.resend.com/emails');
-      expect(req.body).toMatchObject({ to: ['equipo@example.org'], reply_to: 'a@b.co' });
-    } finally { globalThis.fetch = real; delete process.env.RESEND_API_KEY; delete process.env.CONTACT_TO; }
+      expect(req.body).toMatchObject({ to: ['equipo@example.org'], reply_to: 'a@b.co', from: 'Nos gusta la Ciencia <onboarding@resend.dev>' });
+      // Con el dominio de la integración de Resend: remitente propio; si Resend lo rechaza, se reintenta con onboarding@resend.dev
+      process.env.RESEND_EMAIL_DOMAIN = 'example.org';
+      const froms: string[] = [];
+      globalThis.fetch = (async (_u: string, init: any) => { const f = JSON.parse(init.body).from; froms.push(f); return new Response('{}', { status: f.includes('example.org') ? 403 : 200 }); }) as any;
+      expect(await call('POST', ok)).toEqual({ status: 200, json: { ok: true } });
+      expect(froms).toEqual(['Nos gusta la Ciencia <formulario@example.org>', 'Nos gusta la Ciencia <onboarding@resend.dev>']);
+    } finally { globalThis.fetch = real; delete process.env.RESEND_API_KEY; delete process.env.CONTACT_TO; delete process.env.RESEND_EMAIL_DOMAIN; }
   });
 });

@@ -557,6 +557,8 @@ html.has-sheet { overflow: hidden; }
 .cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .cf-privacy { margin-top: 18px; font-size: .88rem; color: var(--muted); }
 .cf-send { margin-top: 16px; }
+.cf-send:hover { transform: none; }
+.cf-reply { margin-top: 10px; font-size: .92rem; font-weight: 600; color: var(--teal); }
 @media (max-width: 560px) { .cf-send { width: 100%; justify-content: center; } }
 .cf-success { padding: 12px 0 8px; }
 .cf-check { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--mint); color: var(--navy); font-size: 2rem; font-weight: 700; }

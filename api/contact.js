@@ -2,7 +2,8 @@
 // Variables de entorno (Vercel → Settings → Environment Variables):
 //   RESEND_API_KEY  clave de Resend (la integración de Resend en Vercel la añade sola)
 //   CONTACT_TO      correo(s) del equipo que recibe los mensajes, separados por comas
-//   CONTACT_FROM    opcional; por defecto «Nos gusta la Ciencia <onboarding@resend.dev>»
+//   CONTACT_FROM    opcional; si no, formulario@RESEND_EMAIL_DOMAIN (dominio que añade la integración de Resend)
+//                   y, si ese dominio aún no está verificado, «onboarding@resend.dev»
 import { validateContact, FIELDS, HONEYPOT } from '../src/lib/contact-core.js';
 import { CONTACT_T, labelOf } from '../src/lib/contact-i18n.js';
 
@@ -52,11 +53,19 @@ export default async function handler(req, res) {
   if (!key || !to.length) { console.error('contact: falta RESEND_API_KEY o CONTACT_TO'); return json(res, 503, { ok: false, error: 'not_configured' }); }
 
   const { subject, html, text } = buildEmail(result.data);
-  const r = await fetch('https://api.resend.com/emails', {
+  const send = (from) => fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: process.env.CONTACT_FROM || 'Nos gusta la Ciencia <onboarding@resend.dev>', to, reply_to: result.data.email, subject, html, text }),
+    body: JSON.stringify({ from, to, reply_to: result.data.email, subject, html, text }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
+  const fallback = 'Nos gusta la Ciencia <onboarding@resend.dev>';
+  const domain = process.env.RESEND_EMAIL_DOMAIN?.trim();
+  const from = process.env.CONTACT_FROM || (domain ? `Nos gusta la Ciencia <formulario@${domain}>` : fallback);
+  let r = await send(from);
+  if (!r.ok && from !== fallback && (r.status === 403 || r.status === 422)) {
+    console.error('contact: remitente rechazado', from, r.status, await r.text());
+    r = await send(fallback);
+  }
   if (!r.ok) { console.error('contact: Resend', r.status, await r.text()); return json(res, 502, { ok: false, error: 'send_failed' }); }
   return json(res, 200, { ok: true });
 }

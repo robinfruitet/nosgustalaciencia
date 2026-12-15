@@ -10,10 +10,7 @@ export const FIELDS = {
     { name: 'name', type: 'text', required: true, max: 120, autocomplete: 'name' },
     { name: 'email', type: 'email', required: true, max: 160, autocomplete: 'email' },
     { name: 'org', type: 'text', required: true, max: 160, autocomplete: 'organization' },
-    { name: 'position', type: 'text', max: 120, autocomplete: 'organization-title' },
-    { name: 'phone', type: 'tel', max: 40, autocomplete: 'tel' },
-    { name: 'support', type: 'checkbox', options: ['funding', 'materials', 'venue', 'volunteering', 'other'] },
-    { name: 'city', type: 'select', options: CITIES },
+    { name: 'support', type: 'checkbox', required: true, options: ['funding', 'materials', 'venue', 'volunteering', 'other'] },
     { name: 'message', type: 'textarea', max: 3000 },
   ],
   cientifico: [
@@ -31,7 +28,6 @@ export const FIELDS = {
     { name: 'name', type: 'text', required: true, max: 120, autocomplete: 'name' },
     { name: 'email', type: 'email', required: true, max: 160, autocomplete: 'email' },
     { name: 'topic', type: 'select', required: true, options: ['school', 'volunteer', 'press', 'student', 'other'] },
-    { name: 'city', type: 'select', options: CITIES },
     { name: 'message', type: 'textarea', required: true, max: 3000 },
   ],
 };

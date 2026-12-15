@@ -8,9 +8,9 @@ const cities = {
 export const CONTACT_T = {
   es: {
     profiles: {
-      empresa: { title: 'Soy una empresa', intro: 'Cuéntanos cómo te gustaría apoyar los talleres gratuitos. Te respondemos en pocos días.' },
+      empresa: { title: 'Soy una empresa', intro: 'Cuéntanos cómo te gustaría apoyar los talleres gratuitos.' },
       cientifico: { title: 'Soy científico/a', intro: 'Comparte tu experiencia con jóvenes que sueñan con la ciencia: una charla, un taller o una mentoría.' },
-      otro: { title: 'Otro motivo', intro: '¿Un colegio, un medio, ganas de ser voluntario/a? Escríbenos y te respondemos.' },
+      otro: { title: 'Otro motivo', intro: '¿Un colegio, un medio, ganas de ser voluntario/a? Escríbenos.' },
     },
     labels: {
       name: 'Nombre y apellido', email: 'Correo electrónico', org: { empresa: 'Empresa o institución', cientifico: 'Universidad, centro o empresa' },
@@ -30,7 +30,7 @@ export const CONTACT_T = {
     },
     choose: 'Elige una opción', optional: 'opcional', requiredNote: 'Los campos con * son obligatorios.',
     privacy: 'Solo usamos tus datos para responderte. No los compartimos con nadie.',
-    send: 'Enviar', sending: 'Enviando…', close: 'Cerrar',
+    send: 'Enviar mensaje', sending: 'Enviando…', replyNote: 'Te respondemos en pocos días.', close: 'Cerrar',
     errors: {
       required: 'Este campo es obligatorio.', email: 'Escribe un correo válido, ej.: nombre@correo.com.', url: 'Escribe un enlace válido que empiece por https://.',
       too_long: 'Este texto es demasiado largo.', invalid: 'Elige una opción de la lista.', summary: 'Revisa los campos marcados para poder enviar el formulario.',
@@ -40,9 +40,9 @@ export const CONTACT_T = {
   },
   en: {
     profiles: {
-      empresa: { title: "I'm a company", intro: "Tell us how you'd like to support our free workshops. We'll get back to you within a few days." },
+      empresa: { title: "I'm a company", intro: "Tell us how you'd like to support our free workshops." },
       cientifico: { title: "I'm a scientist", intro: 'Share your experience with young people who dream of science: a talk, a workshop or mentoring.' },
-      otro: { title: 'Something else', intro: "A school, the press, want to volunteer? Write to us and we'll get back to you." },
+      otro: { title: 'Something else', intro: 'A school, the press, want to volunteer? Write to us.' },
     },
     labels: {
       name: 'Full name', email: 'Email', org: { empresa: 'Company or institution', cientifico: 'University, institute or company' },
@@ -62,7 +62,7 @@ export const CONTACT_T = {
     },
     choose: 'Choose an option', optional: 'optional', requiredNote: 'Fields marked * are required.',
     privacy: 'We only use your details to reply to you. We never share them.',
-    send: 'Send', sending: 'Sending…', close: 'Close',
+    send: 'Send message', sending: 'Sending…', replyNote: "We'll get back to you within a few days.", close: 'Close',
     errors: {
       required: 'This field is required.', email: 'Enter a valid email, e.g. name@example.com.', url: 'Enter a valid link starting with https://.',
       too_long: 'This text is too long.', invalid: 'Choose an option from the list.', summary: 'Please check the highlighted fields to send the form.',
@@ -72,9 +72,9 @@ export const CONTACT_T = {
   },
   fr: {
     profiles: {
-      empresa: { title: 'Je suis une entreprise', intro: 'Dites-nous comment vous aimeriez soutenir nos ateliers gratuits. Nous vous répondons sous quelques jours.' },
+      empresa: { title: 'Je suis une entreprise', intro: 'Dites-nous comment vous aimeriez soutenir nos ateliers gratuits.' },
       cientifico: { title: 'Je suis scientifique', intro: 'Partagez votre expérience avec des jeunes qui rêvent de science : une conférence, un atelier ou du mentorat.' },
-      otro: { title: 'Autre motif', intro: 'Un établissement scolaire, un média, envie de devenir bénévole ? Écrivez-nous, nous vous répondrons.' },
+      otro: { title: 'Autre motif', intro: 'Un établissement scolaire, un média, envie de devenir bénévole ? Écrivez-nous.' },
     },
     labels: {
       name: 'Prénom et nom', email: 'Adresse e-mail', org: { empresa: 'Entreprise ou institution', cientifico: 'Université, centre ou entreprise' },
@@ -94,7 +94,7 @@ export const CONTACT_T = {
     },
     choose: 'Choisissez une option', optional: 'facultatif', requiredNote: 'Les champs marqués * sont obligatoires.',
     privacy: 'Nous utilisons vos données uniquement pour vous répondre. Nous ne les partageons avec personne.',
-    send: 'Envoyer', sending: 'Envoi…', close: 'Fermer',
+    send: 'Envoyer le message', sending: 'Envoi…', replyNote: 'Nous vous répondons sous quelques jours.', close: 'Fermer',
     errors: {
       required: 'Ce champ est obligatoire.', email: 'Saisissez une adresse valide, ex. : nom@exemple.com.', url: 'Saisissez un lien valide commençant par https://.',
       too_long: 'Ce texte est trop long.', invalid: 'Choisissez une option dans la liste.', summary: 'Vérifiez les champs signalés pour envoyer le formulaire.',
