@@ -22,7 +22,7 @@ import Wave from './Wave.astro';
 import Photo from './Photo.astro';
 import founders from '../data/founders.json';
 type F = { name: string; role: Tr; title: Tr; bio: Tr; photo: string | null; hidden?: boolean };
-// «hidden»: tarjeta oculta hasta tener su texto (Emily, 14/12)
+// «hidden»: permite ocultar una tarjeta hasta tener su texto
 const list = (founders as F[]).filter((f) => !f.hidden);
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
@@ -37,7 +37,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
           <article class="card lift">
             <div class:list={['avatar', `a${i}`]}>
               {f.photo
-                ? <Photo src={f.photo} pos="50% 22%" alt={`${t.portrait} ${f.name}`} sizes="(max-width: 640px) 92vw, 280px" widths={[320, 480, 640]} />
+                ? <Photo src={f.photo} pos="50% 22%" alt={lang === 'fr' && /^[AEIOUYÉ]/i.test(f.name) ? `Portrait d’${f.name}` : `${t.portrait} ${f.name}`} sizes="(max-width: 640px) 92vw, 280px" widths={[320, 480, 640]} />
                 : <span aria-hidden="true">{initials(f.name)}</span>}
             </div>
             <div class="body">

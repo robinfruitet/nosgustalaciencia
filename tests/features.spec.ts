@@ -96,10 +96,13 @@ test('equipos: el enlace solo aparece en las ciudades con nombres reales, sin lo
   expect(await page.locator('dialog.team-sheet').allTextContents()).not.toContainEqual(expect.stringMatching(/lorem|ipsum/i));
 });
 
-test('contenido oculto: sin Emily', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#nosotras .cards > li')).toHaveCount(2);
-  await expect(page.locator('#nosotras')).not.toContainText('Emily');
+test('equipo: Emily, directora nacional, con su foto (ES/EN/FR)', async ({ page }) => {
+  for (const [url, role, alt] of [['/', 'Directora nacional', 'Retrato de Emily'], ['/en/', 'National Director', 'Portrait of Emily'], ['/fr/', 'Directrice nationale', 'Portrait d’Emily']]) {
+    await page.goto(url);
+    await expect(page.locator('#nosotras .cards > li')).toHaveCount(3);
+    await expect(page.locator('#nosotras .cards > li').nth(2)).toContainText(role);
+    await expect(page.locator(`#nosotras img[alt="${alt}"]`)).toHaveCount(1);
+  }
 });
 
 test('fichas ocultas: sin «Ver más» ni URLs de fichas', async ({ page, request }) => {
