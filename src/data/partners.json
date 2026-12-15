@@ -44,5 +44,11 @@
     "detail": "",
     "logo": "unicef.png",
     "type": "institution"
+  },
+  {
+    "name": "Universidad Privada Franz Tamayo (UNIFRANZ)",
+    "detail": "",
+    "logo": "unifranz.png",
+    "type": "institution"
   }
 ]
