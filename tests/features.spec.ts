@@ -98,18 +98,19 @@ test('fichas ocultas: sin «Ver más» ni URLs de fichas', async ({ page, reques
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/proyectos/roboweek/');
 });
 
-// Fichas con los textos reales de Robin (15/12): botón «+» en cada tarjeta, sin lorem ni cifras/miniaturas inventadas
+// Fichas con los textos reales de Robin (15/12): «Ver más» en cada tarjeta (el botón «+» se quitó, Robin 15/12), sin lorem ni cifras/miniaturas inventadas
 for (const vp of [{ name: 'PC', width: 1280, height: 800 }, { name: 'móvil', width: 390, height: 844 }]) {
-  test(`botón «+» abre la ficha con el texto real (${vp.name})`, async ({ page }) => {
+  test(`«Ver más» abre la ficha con el texto real (${vp.name})`, async ({ page }) => {
     test.skip(!FEATURES.projectSheets, 'fichas desactivadas en src/features.ts');
     await page.setViewportSize(vp);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/proyectos/');
-    await expect(page.locator('#proyectos a.plus')).toHaveCount(5);
-    const plus = page.locator('a.plus[data-project-open="club-chicas-programadoras"]');
-    await plus.scrollIntoViewIfNeeded();
-    await expect(plus).toBeVisible();
-    await plus.click();
+    await expect(page.locator('#proyectos a.plus')).toHaveCount(0);
+    await expect(page.locator('#proyectos a.more')).toHaveCount(5);
+    const more = page.locator('a.more[data-project-open="club-chicas-programadoras"]');
+    await more.scrollIntoViewIfNeeded();
+    await expect(more).toBeVisible();
+    await more.click();
     const sheet = page.locator('#ficha-club-chicas-programadoras');
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText('chicas de 14 a 18 años');
