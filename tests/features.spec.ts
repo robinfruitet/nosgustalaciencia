@@ -66,7 +66,8 @@ test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el si
   await expect(sec).toContainText('Innovación Digital e Inteligencia Artificial');
   await expect(sec).not.toContainText(/lorem|ipsum/i);
   await expect(sec.locator('[data-filter]')).toHaveCount(0);
-  await expect(sec.locator('.arrow')).toHaveCount(0);
+  await expect(sec.locator('.arrows')).toHaveCount(0);
+  await expect(sec.locator('.dots')).toHaveCount(0);
   await expect(sec.locator('.card .badge')).toHaveText('Carrera');
   await expect(sec.locator('.bubble img')).toHaveAttribute('alt', /taller de programación/);
   await page.goto('/en/testimonials/');

@@ -8,6 +8,7 @@ import testimonials from '../data/testimonials.json';
 const lang = getLang(Astro);
 const t = ({
   "es": {
+    "dot": "Ver testimonio",
     "alumna": "Exalumna",
     "eyebrow": "Testimonios",
     "title": "Sus <span class=\"hl hl--mint\">historias</span>",
@@ -20,6 +21,7 @@ const t = ({
     "list": "Testimonios"
   },
   "en": {
+    "dot": "Show testimonial",
     "alumna": "Former student",
     "eyebrow": "Testimonials",
     "title": "Their <span class=\"hl hl--mint\">stories</span>",
@@ -32,6 +34,7 @@ const t = ({
     "list": "Testimonials"
   },
   "fr": {
+    "dot": "Voir le témoignage",
     "alumna": "Ancienne élève",
     "eyebrow": "Témoignages",
     "title": "Leurs <span class=\"hl hl--mint\">histoires</span>",
@@ -60,7 +63,7 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
         <h2 id="testimonios-t" class="section-title" data-reveal set:html={t.title} />
       </div>
       {showArrows && (
-        <div class="arrows" data-reveal>
+        <div class="arrows" data-reveal data-nav>
           <button type="button" class="arrow" data-dir="-1" aria-label={t.prev} aria-controls="testimonios-lista"><Icon name="chevronLeft" size={22} /></button>
           <button type="button" class="arrow" data-dir="1" aria-label={t.next} aria-controls="testimonios-lista"><Icon name="chevronRight" size={22} /></button>
         </div>
@@ -87,6 +90,11 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
         </li>
       ))}
     </ul>
+    {showArrows && (
+      <div class="dots" data-dots data-nav>
+        {items.map((_, i) => <button type="button" class="dot" aria-label={`${t.dot} ${i + 1}`} aria-controls="testimonios-lista" data-i={i}></button>)}
+      </div>
+    )}
   </div>
 </section>
 
@@ -103,6 +111,31 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
       items.forEach((li) => (li.hidden = f !== 'all' && li.dataset.cat !== f));
       track.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' });
     }));
+    // Deslizar a la izquierda / derecha: flechas y puntos solo si las tarjetas no caben todas a la vez
+    const navs = [...root.querySelectorAll<HTMLElement>('[data-nav]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
+    const update = () => {
+      const overflow = track.scrollWidth > track.clientWidth + 4;
+      navs.forEach((n) => (n.hidden = !overflow));
+      const visible = items.filter((li) => !li.hidden);
+      let cur = 0;
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0');
+      visible.forEach((li, i) => { if (li.getBoundingClientRect().left - pad - 8 <= track.getBoundingClientRect().left) cur = i; });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) cur = visible.length - 1;
+      dots.forEach((d) => {
+        const li = items[Number(d.dataset.i)];
+        d.hidden = li.hidden;
+        d.setAttribute('aria-current', String(visible.indexOf(li) === cur));
+      });
+    };
+    dots.forEach((d) => d.addEventListener('click', () => {
+      const li = items[Number(d.dataset.i)];
+      track.scrollTo({ left: track.scrollLeft + li.getBoundingClientRect().left - track.getBoundingClientRect().left - parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0'), behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('resize', update);
+    chips.forEach((c) => c.addEventListener('click', () => requestAnimationFrame(update)));
+    update();
     root.querySelectorAll<HTMLButtonElement>('.arrow').forEach((b) => b.addEventListener('click', () => {
       const card = items.find((li) => !li.hidden);
       const step = card ? card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;
@@ -118,6 +151,12 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
   .arrows { display: flex; gap: 10px; flex: none; }
   .arrow { width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .arrow:hover { border-color: var(--teal); color: var(--teal); }
+  .arrows[hidden], .dots[hidden], .dot[hidden] { display: none; }
+  .dots { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+  .dot { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ''; width: 10px; height: 10px; border-radius: 999px; background: #c9d6d1; transition: width .25s, background .25s; }
+  .dot[aria-current='true']::before { width: 28px; background: var(--teal); }
+  .dot:focus-visible { outline: 3px solid var(--teal); outline-offset: -6px; border-radius: 999px; }
   .filters { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; }
   .chip:hover { border-color: var(--teal); }
@@ -147,7 +186,7 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
   @media (max-width: 1100px) { .track > li { flex-basis: calc((100% - var(--gap)) / 2); } }
   @media (max-width: 760px) {
     .track { --gap: 14px; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; }
-    .track > li { flex-basis: 66%; }
+    .track > li { flex-basis: 86%; }
     .track.solo > li { flex-basis: 100%; }
     .arrows { display: none; }
   }
