@@ -18,8 +18,12 @@ const { section, project, paths } = Astro.props;
 const pathOf = (l: Lang) => paths?.[l] ?? sectionPath(section ?? '', l);
 const canonical = new URL(pathOf(lang), Astro.site);
 // Imagen al compartir el enlace (WhatsApp, Facebook, X…): logo + nombre centrados, 1200x630, una por idioma
-const ogImage = new URL(`/og/nos-gusta-la-ciencia-${lang}.png`, Astro.site);
-const ogAlt = { es: 'Logo de Nos gusta la ciencia: STEM para todos, talleres gratuitos de ciencia en Bolivia', en: 'Nos gusta la ciencia logo: STEM for all, free science workshops in Bolivia', fr: 'Logo de Nos gusta la ciencia : STEM pour tous, ateliers de sciences gratuits en Bolivie' }[lang];
+const ogImage = new URL(`/og/nos-gusta-la-ciencia-${lang}-v2.png`, Astro.site);
+// (si cambia la imagen, cambiar también el nombre del archivo: WhatsApp y Facebook guardan en caché por URL)
+const shareTag = { es: 'STEM para todos en Bolivia', en: 'STEM for all in Bolivia', fr: 'STEM pour tous en Bolivie' }[lang];
+const ogAlt = `${{ es: 'Logo de', en: 'Logo of', fr: 'Logo de' }[lang]} Nos Gusta La Ciencia: ${shareTag}`;
+// Título al compartir: el nombre con mayúsculas, como en la imagen
+const ogTitle = Astro.props.title ? title.replace(site.name, 'Nos Gusta La Ciencia') : `Nos Gusta La Ciencia · ${shareTag}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
@@ -57,8 +61,8 @@ const jsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={OG_LOCALE[lang]} />
     {LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content="Nos Gusta La Ciencia" />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -68,7 +72,7 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
