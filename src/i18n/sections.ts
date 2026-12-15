@@ -67,8 +67,6 @@ const ALL_SECTIONS: Section[] = [
   },
   {
     id: 'testimonios',
-    // Oculta hasta tener testimonios reales (el componente Testimonials.astro sigue listo)
-    hidden: true,
     slug: { es: 'testimonios', en: 'testimonials', fr: 'temoignages' },
     title: { es: 'Testimonios', en: 'Testimonials', fr: 'Témoignages' },
     description: {

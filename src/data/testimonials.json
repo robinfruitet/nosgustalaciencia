@@ -1,122 +1,36 @@
 [
   {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "mentor",
-    "quote": {
-      "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "beca",
-    "quote": {
-      "es": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "en": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "fr": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-    },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
+    "name": null,
     "category": "carrera",
-    "quote": {
-      "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+    "role": {
+      "es": "Exalumna del taller de programación",
+      "en": "Former programming workshop student",
+      "fr": "Ancienne élève de l’atelier de programmation"
     },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "mentor",
-    "quote": {
-      "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    "detail": {
+      "es": "Estudia Innovación Digital e IA · UNICEN, Cochabamba",
+      "en": "Studies Digital Innovation and AI · UNICEN, Cochabamba",
+      "fr": "Étudie l’innovation numérique et l’IA · UNICEN, Cochabamba"
     },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "beca",
     "quote": {
-      "es": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "en": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "fr": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      "es": [
+        "Actualmente estudio la carrera de Innovación Digital e Inteligencia Artificial en la Universidad Central (UNICEN), en Cochabamba, y he finalizado mi primer año de universidad.",
+        "Mi experiencia en el taller de programación de Nos gusta la Ciencia fue maravillosa. Allí descubrí mi pasión por la programación, aprendí nuevas habilidades y conocí personas increíbles. Esa experiencia despertó mi interés por la tecnología y me motivó a elegir el camino que hoy estoy construyendo. ¡Me llena de orgullo saber que todo comenzó allí!"
+      ],
+      "en": [
+        "I am currently studying Digital Innovation and Artificial Intelligence at Universidad Central (UNICEN) in Cochabamba, and I have just finished my first year of university.",
+        "My experience in the Nos gusta la Ciencia programming workshop was wonderful. There I discovered my passion for programming, learned new skills and met amazing people. That experience sparked my interest in technology and motivated me to choose the path I am building today. It makes me so proud to know that it all started there!"
+      ],
+      "fr": [
+        "J’étudie actuellement l’innovation numérique et l’intelligence artificielle à l’Universidad Central (UNICEN), à Cochabamba, et je viens de terminer ma première année d’université.",
+        "Mon expérience à l’atelier de programmation de Nos gusta la Ciencia a été merveilleuse. J’y ai découvert ma passion pour la programmation, appris de nouvelles compétences et rencontré des personnes incroyables. Cette expérience a éveillé mon intérêt pour la technologie et m’a motivée à choisir le chemin que je construis aujourd’hui. Je suis si fière de savoir que tout a commencé là-bas !"
+      ]
     },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "carrera",
-    "quote": {
-      "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-    },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "mentor",
-    "quote": {
-      "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "beca",
-    "quote": {
-      "es": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "en": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "fr": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-    },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "carrera",
-    "quote": {
-      "es": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "en": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "fr": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-    },
-    "photo": null
-  },
-  {
-    "name": "Lorem",
-    "city": "Ipsum",
-    "year": "20XX",
-    "category": "mentor",
-    "quote": {
-      "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    },
-    "photo": null
+    "photo": "exalumna-programacion.jpg",
+    "alt": {
+      "es": "Exalumna del taller de programación de Nos gusta la Ciencia, sonriente, con lentes y uniforme de camisa blanca y corbata roja",
+      "en": "Former student of the Nos gusta la Ciencia programming workshop, smiling, wearing glasses and a white shirt with a red tie",
+      "fr": "Ancienne élève de l’atelier de programmation de Nos gusta la Ciencia, souriante, avec des lunettes, une chemise blanche et une cravate rouge"
+    }
   }
 ]

@@ -58,12 +58,22 @@ test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y s
   await expect(page.locator('dialog.team-sheet[open]')).toHaveCount(0);
 });
 
-// Testimonios: ocultos hasta tener testimonios reales (el componente sigue en el repo)
-test('testimonios ocultos: sin sección, sin página y fuera del sitemap', async ({ page, request }) => {
-  await page.goto('/');
-  await expect(page.locator('#testimonios')).toHaveCount(0);
-  expect((await request.get('/testimonios/')).status()).toBe(404);
-  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('testimon');
+// Testimonios: solo testimonios reales (1 por ahora → tarjeta destacada, sin filtros ni flechas, sin lorem ipsum)
+test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el sitemap', async ({ page, request }) => {
+  await page.goto('/testimonios/');
+  const sec = page.locator('#testimonios');
+  await expect(sec).toBeVisible();
+  await expect(sec).toContainText('Innovación Digital e Inteligencia Artificial');
+  await expect(sec).not.toContainText(/lorem|ipsum/i);
+  await expect(sec.locator('[data-filter]')).toHaveCount(0);
+  await expect(sec.locator('.arrow')).toHaveCount(0);
+  await expect(sec.locator('.f-photo img')).toHaveAttribute('alt', /taller de programación/);
+  await page.goto('/en/testimonials/');
+  await expect(page.locator('#testimonios')).toContainText('Digital Innovation and Artificial Intelligence');
+  await page.goto('/fr/temoignages/');
+  await expect(page.locator('#testimonios')).toContainText('innovation numérique et l’intelligence artificielle');
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const u of ['/testimonios/', '/en/testimonials/', '/fr/temoignages/']) expect(sitemap).toContain(u);
 });
 
 
