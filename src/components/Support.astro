@@ -40,7 +40,7 @@ const t = ({
 import Mascot from './Mascot.astro';
 import Wave from './Wave.astro';
 import SocialLinks from './SocialLinks.astro';
-import site from '../data/site.json';
+import ContactForms from './ContactForms.astro';
 const year = new Date().getFullYear();
 ---
 <div class="dark on-dark">
@@ -52,13 +52,14 @@ const year = new Date().getFullYear();
       <p class="lead" set:html={t.lead} />
       <p class="lead strong">{t.together}</p>
       <div class="actions">
-        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">{t.company}</a>
-        <a class="btn btn--mint" href={site.contactUrl} target="_blank" rel="noopener">{t.scientist}</a>
-        <a class="btn btn--outline-mint" href={site.contactUrl} target="_blank" rel="noopener">{t.other}</a>
+        <button type="button" class="btn btn--mint" data-contact-open="empresa" aria-haspopup="dialog">{t.company}</button>
+        <button type="button" class="btn btn--mint" data-contact-open="cientifico" aria-haspopup="dialog">{t.scientist}</button>
+        <button type="button" class="btn btn--outline-mint" data-contact-open="otro" aria-haspopup="dialog">{t.other}</button>
       </div>
     </div>
     <div class="hello" data-reveal="zoom"><Mascot variant="wave" size={220} /></div>
   </section>
+  <ContactForms />
   <footer class="footer">
     <div class="container row">
       <div class="follow"><span>{t.follow}</span><SocialLinks /></div>
