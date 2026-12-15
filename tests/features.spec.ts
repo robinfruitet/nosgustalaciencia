@@ -78,15 +78,51 @@ test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el si
 
 
 // Contenido aún no listo (Robin, 14/12): oculto sin borrar los componentes
-test('contenido oculto: sin «Ver más», sin «Ver el equipo», sin Emily, sin URLs de fichas', async ({ page, request }) => {
-  test.skip(FEATURES.projectSheets || FEATURES.cityTeams, 'interruptores activados');
+test('contenido oculto: sin «Ver el equipo», sin Emily', async ({ page }) => {
+  test.skip(FEATURES.cityTeams, 'interruptor activado');
   await page.goto('/');
-  await expect(page.locator('#proyectos a.more')).toHaveCount(0);
-  await expect(page.locator('dialog.project-sheet')).toHaveCount(0);
   await expect(page.locator('[data-team-open]')).toHaveCount(0);
   await expect(page.locator('dialog.team-sheet')).toHaveCount(0);
   await expect(page.locator('#nosotras .cards > li')).toHaveCount(2);
   await expect(page.locator('#nosotras')).not.toContainText('Emily');
+});
+
+test('fichas ocultas: sin «Ver más» ni URLs de fichas', async ({ page, request }) => {
+  test.skip(FEATURES.projectSheets, 'interruptor activado');
+  await page.goto('/');
+  await expect(page.locator('#proyectos a.more')).toHaveCount(0);
+  await expect(page.locator('dialog.project-sheet')).toHaveCount(0);
   expect((await request.get('/proyectos/roboweek/')).status()).toBe(404);
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/proyectos/roboweek/');
+});
+
+// Fichas con los textos reales de Robin (15/12): botón «+» en cada tarjeta, sin lorem ni cifras/miniaturas inventadas
+for (const vp of [{ name: 'PC', width: 1280, height: 800 }, { name: 'móvil', width: 390, height: 844 }]) {
+  test(`botón «+» abre la ficha con el texto real (${vp.name})`, async ({ page }) => {
+    test.skip(!FEATURES.projectSheets, 'fichas desactivadas en src/features.ts');
+    await page.setViewportSize(vp);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/proyectos/');
+    await expect(page.locator('#proyectos a.plus')).toHaveCount(5);
+    const plus = page.locator('a.plus[data-project-open="club-chicas-programadoras"]');
+    await plus.scrollIntoViewIfNeeded();
+    await expect(plus).toBeVisible();
+    await plus.click();
+    const sheet = page.locator('#ficha-club-chicas-programadoras');
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText('chicas de 14 a 18 años');
+    await expect(sheet).toContainText('defienden un proyecto tecnológico');
+    await expect(sheet).not.toContainText(/lorem|ipsum/i);
+    await expect(sheet.locator('.ps-figs, .ps-gallery')).toHaveCount(0);
+  });
+}
+
+test('fichas traducidas en EN y FR y presentes en el sitemap', async ({ page, request }) => {
+  test.skip(!FEATURES.projectSheets, 'fichas desactivadas en src/features.ts');
+  await page.goto('/en/projects/ciencia-en-ciudadela/');
+  await expect(page.locator('#ficha-ciencia-en-ciudadela')).toContainText("very first project");
+  await page.goto('/fr/projets/ciencia-en-casa/');
+  await expect(page.locator('#ficha-ciencia-en-casa')).toContainText('jury en ligne');
+  const xml = await (await request.get('/sitemap.xml')).text();
+  for (const u of ['/proyectos/roboweek/', '/en/projects/bioweek/', '/fr/projets/club-chicas-programadoras/']) expect(xml).toContain(u);
 });

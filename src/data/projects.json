@@ -35,41 +35,15 @@
     "details": {
       "text": [
         {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-        }
-      ],
-      "figures": [
-        {
-          "value": "00",
-          "label": {
-            "es": "Lorem ipsum",
-            "en": "Lorem ipsum",
-            "fr": "Lorem ipsum"
-          }
+          "es": "Durante aproximadamente tres meses, chicas de 14 a 18 años participan en clases presenciales cada sábado por la mañana, aprendiendo programación desde cero. En distintas ediciones, el proyecto llegó a jóvenes de Santa Cruz, Cochabamba, Tarija y Sucre.",
+          "en": "For about three months, girls aged 14 to 18 attend in-person classes every Saturday morning, learning to code from scratch. Across its different editions, the project has reached young people in Santa Cruz, Cochabamba, Tarija and Sucre.",
+          "fr": "Pendant environ trois mois, des filles de 14 à 18 ans suivent des cours en présentiel chaque samedi matin et apprennent à programmer en partant de zéro. Au fil des éditions, le projet a touché des jeunes de Santa Cruz, Cochabamba, Tarija et Sucre."
         },
         {
-          "value": "00",
-          "label": {
-            "es": "Dolor sit amet",
-            "en": "Dolor sit amet",
-            "fr": "Dolor sit amet"
-          }
-        },
-        {
-          "value": "00",
-          "label": {
-            "es": "Consectetur",
-            "en": "Consectetur",
-            "fr": "Consectetur"
-          }
+          "es": "Exploran áreas como inteligencia artificial, desarrollo web y creación de videojuegos. Al finalizar, desarrollan y defienden un proyecto tecnológico que responde a una necesidad de su comunidad.",
+          "en": "They explore areas such as artificial intelligence, web development and video game creation. At the end, they build and present a tech project that responds to a need in their community.",
+          "fr": "Elles explorent des domaines comme l'intelligence artificielle, le développement web et la création de jeux vidéo. À la fin, elles conçoivent et soutiennent un projet technologique qui répond à un besoin de leur communauté."
         }
-      ],
-      "gallery": [
-        null,
-        null,
-        null
       ]
     }
   },
@@ -109,41 +83,15 @@
     "details": {
       "text": [
         {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-        }
-      ],
-      "figures": [
-        {
-          "value": "00",
-          "label": {
-            "es": "Lorem ipsum",
-            "en": "Lorem ipsum",
-            "fr": "Lorem ipsum"
-          }
+          "es": "ROBOweek ofrece a los estudiantes la oportunidad de acercarse al mundo de la robótica y la tecnología mediante talleres prácticos de fin de semana en instalaciones universitarias equipadas. Los participantes aprenden, experimentan y desarrollan habilidades tecnológicas mientras trabajan en sus propios proyectos.",
+          "en": "ROBOweek gives students the chance to get closer to the world of robotics and technology through hands-on weekend workshops at equipped university facilities. Participants learn, experiment and build tech skills while working on their own projects.",
+          "fr": "ROBOweek permet aux élèves de s'initier au monde de la robotique et de la technologie grâce à des ateliers pratiques le week-end dans des locaux universitaires équipés. Les participants apprennent, expérimentent et développent des compétences technologiques en travaillant sur leurs propres projets."
         },
         {
-          "value": "00",
-          "label": {
-            "es": "Dolor sit amet",
-            "en": "Dolor sit amet",
-            "fr": "Dolor sit amet"
-          }
-        },
-        {
-          "value": "00",
-          "label": {
-            "es": "Consectetur",
-            "en": "Consectetur",
-            "fr": "Consectetur"
-          }
+          "es": "Como cierre, presentan y defienden sus creaciones, demostrando los conocimientos adquiridos durante la experiencia.",
+          "en": "To wrap up, they present and defend their creations, showing what they have learned during the experience.",
+          "fr": "Pour conclure, ils présentent et soutiennent leurs créations, en montrant les connaissances acquises pendant l'expérience."
         }
-      ],
-      "gallery": [
-        null,
-        null,
-        null
       ]
     }
   },
@@ -183,41 +131,15 @@
     "details": {
       "text": [
         {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-        }
-      ],
-      "figures": [
-        {
-          "value": "00",
-          "label": {
-            "es": "Lorem ipsum",
-            "en": "Lorem ipsum",
-            "fr": "Lorem ipsum"
-          }
+          "es": "BIOweek es un espacio de formación práctica dedicado al fascinante mundo de la biología. A través de talleres de fin de semana en instalaciones universitarias equipadas con laboratorios, los estudiantes descubren y experimentan diferentes áreas de las ciencias biológicas.",
+          "en": "BIOweek is a hands-on learning space dedicated to the fascinating world of biology. Through weekend workshops at university facilities equipped with laboratories, students discover and experiment with different areas of the biological sciences.",
+          "fr": "BIOweek est un espace de formation pratique consacré au monde fascinant de la biologie. Lors d'ateliers le week-end dans des locaux universitaires équipés de laboratoires, les élèves découvrent et expérimentent différents domaines des sciences biologiques."
         },
         {
-          "value": "00",
-          "label": {
-            "es": "Dolor sit amet",
-            "en": "Dolor sit amet",
-            "fr": "Dolor sit amet"
-          }
-        },
-        {
-          "value": "00",
-          "label": {
-            "es": "Consectetur",
-            "en": "Consectetur",
-            "fr": "Consectetur"
-          }
+          "es": "Al finalizar, aplican sus conocimientos mediante la elaboración y defensa de un proyecto, recibiendo un certificado de participación.",
+          "en": "At the end, they apply what they have learned by developing and presenting a project, and receive a certificate of participation.",
+          "fr": "À la fin, ils mettent leurs connaissances en pratique en élaborant et en soutenant un projet, et reçoivent un certificat de participation."
         }
-      ],
-      "gallery": [
-        null,
-        null,
-        null
       ]
     }
   },
@@ -257,41 +179,15 @@
     "details": {
       "text": [
         {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-        }
-      ],
-      "figures": [
-        {
-          "value": "00",
-          "label": {
-            "es": "Lorem ipsum",
-            "en": "Lorem ipsum",
-            "fr": "Lorem ipsum"
-          }
+          "es": "Fue el primer proyecto de Nos Gusta la Ciencia. Durante tres días, visitamos unidades educativas de ciudadelas para ofrecer talleres intensivos dirigidos a estudiantes de penúltimo y último año.",
+          "en": "This was Nos Gusta la Ciencia's very first project. For three days, we visit schools in ciudadelas (outlying neighbourhoods) to offer intensive workshops for students in their last two years of secondary school.",
+          "fr": "Ce fut le tout premier projet de Nos Gusta la Ciencia. Pendant trois jours, nous nous rendons dans des établissements scolaires de ciudadelas (quartiers périphériques) pour proposer des ateliers intensifs aux élèves des deux dernières années du secondaire."
         },
         {
-          "value": "00",
-          "label": {
-            "es": "Dolor sit amet",
-            "en": "Dolor sit amet",
-            "fr": "Dolor sit amet"
-          }
-        },
-        {
-          "value": "00",
-          "label": {
-            "es": "Consectetur",
-            "en": "Consectetur",
-            "fr": "Consectetur"
-          }
+          "es": "Exploramos áreas como biología de laboratorio, biología de campo, emprendimiento, robótica y programación. Al finalizar, los participantes reciben la visita de un científico que cuenta su experiencia, su historia personal y profesional.",
+          "en": "We explore areas such as lab biology, field biology, entrepreneurship, robotics and programming. At the end, participants receive a visit from a scientist who shares their experience and their personal and professional story.",
+          "fr": "Nous explorons des domaines comme la biologie de laboratoire, la biologie de terrain, l'entrepreneuriat, la robotique et la programmation. À la fin, les participants reçoivent la visite d'un scientifique qui raconte son expérience, son histoire personnelle et professionnelle."
         }
-      ],
-      "gallery": [
-        null,
-        null,
-        null
       ]
     }
   },
@@ -331,41 +227,15 @@
     "details": {
       "text": [
         {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-        }
-      ],
-      "figures": [
-        {
-          "value": "00",
-          "label": {
-            "es": "Lorem ipsum",
-            "en": "Lorem ipsum",
-            "fr": "Lorem ipsum"
-          }
+          "es": "Ciencia en Casa llevó el aprendizaje científico hasta los hogares mediante clases virtuales y materiales enviados directamente a los participantes, permitiéndoles realizar experimentos en paralelo con las explicaciones y demostraciones de los profesores.",
+          "en": "Ciencia en Casa brought science learning into people's homes through online classes and materials sent directly to participants, so they could run experiments alongside the teachers' explanations and demonstrations.",
+          "fr": "Ciencia en Casa a fait entrer l'apprentissage scientifique dans les foyers grâce à des cours en ligne et à du matériel envoyé directement aux participants, qui pouvaient ainsi réaliser des expériences en même temps que les explications et démonstrations des professeurs."
         },
         {
-          "value": "00",
-          "label": {
-            "es": "Dolor sit amet",
-            "en": "Dolor sit amet",
-            "fr": "Dolor sit amet"
-          }
-        },
-        {
-          "value": "00",
-          "label": {
-            "es": "Consectetur",
-            "en": "Consectetur",
-            "fr": "Consectetur"
-          }
+          "es": "Con el acompañamiento de mentores, los estudiantes desarrollaron sus propios proyectos científicos y tecnológicos, que al finalizar presentaron y defendieron ante un jurado virtual integrado por profesionales bolivianos e internacionales.",
+          "en": "With support from mentors, students developed their own science and technology projects, which they presented and defended at the end before an online jury of Bolivian and international professionals.",
+          "fr": "Accompagnés par des mentors, les élèves ont développé leurs propres projets scientifiques et technologiques, qu'ils ont présentés et soutenus à la fin devant un jury en ligne composé de professionnels boliviens et internationaux."
         }
-      ],
-      "gallery": [
-        null,
-        null,
-        null
       ]
     }
   }
