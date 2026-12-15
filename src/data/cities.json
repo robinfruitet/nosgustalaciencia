@@ -26,32 +26,23 @@
     },
     "team": [
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       },
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       }
@@ -84,32 +75,23 @@
     },
     "team": [
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       },
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       }
@@ -142,32 +124,23 @@
     },
     "team": [
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       },
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       }
@@ -200,32 +173,23 @@
     },
     "team": [
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       },
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       }
@@ -258,32 +222,23 @@
     },
     "team": [
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       },
       {
-        "name": "Lorem Ipsum",
-        "role": {
-          "es": "Dolor sit amet",
-          "en": "Dolor sit amet",
-          "fr": "Dolor sit amet"
-        },
-        "text": {
-          "es": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "en": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "fr": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
+        "name": null,
+        "role": null,
+        "text": null,
+        "photo": null,
+        "linkedin": null
+      },
+      {
+        "name": null,
+        "role": null,
+        "text": null,
         "photo": null,
         "linkedin": null
       }

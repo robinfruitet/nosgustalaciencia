@@ -72,7 +72,6 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
                 <p class="hook">{tr(p.hook, lang)}</p>
                 {p.text.map((x) => <p>{tr(x, lang)}</p>)}
                 {FEATURES.projectSheets && <a class="more" href={projectPath(p.id, lang)} data-project-open={p.id} aria-haspopup="dialog">{t.more}<span class="visually-hidden">: {p.title}</span> <Icon name="arrow" size={16} /></a>}
-                {FEATURES.projectSheets && <a class="plus" href={projectPath(p.id, lang)} data-project-open={p.id} tabindex="-1" aria-hidden="true" title={`${t.moreAbout} ${p.title}`}><Icon name="plus" size={26} /></a>}
               </div>
             </article>
           </li>
@@ -169,7 +168,6 @@ const palette: Record<string, { bg: string; soft: string; fg: string }> = {
   .body .hook { font-weight: 600; color: var(--navy); }
   .more { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; min-height: 44px; font-weight: 600; color: var(--teal); text-decoration: none; }
   .more:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .plus { display: none; }
   .closing { margin: 44px auto 0; max-width: 780px; text-align: center; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; }
   .closing strong { color: var(--teal); }
   @media (max-width: 1100px) {

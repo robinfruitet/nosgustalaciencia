@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { FEATURES } from '../src/features';
+import cities from '../src/data/cities.json' with { type: 'json' };
+
+type Team = { name: string | null }[] | undefined;
+const santaCruz = (cities as { name: string; team?: Team }[]).find((c) => c.name === 'Santa Cruz')!;
+const named = (t: Team) => !!t?.some((m) => m.name);
+const teamShown = (t: Team) => FEATURES.cityTeams && !!t?.length && (FEATURES.cityTeamsPlaceholders || named(t));
 
 const axe = (page: import('@playwright/test').Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
@@ -36,7 +42,7 @@ test('URL directa de un proyecto: abre su ficha, con metadatos propios', async (
 
 // Equipo por ciudad: el botón abre un panel (ventana en PC, panel que sube en móvil) que se cierra con ✕ y Escape
 test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y se cierra', async ({ page }) => {
-  test.skip(!FEATURES.cityTeams, 'equipos por ciudad desactivados en src/features.ts');
+  test.skip(!teamShown(santaCruz.team), 'Santa Cruz aún sin equipo con nombre (ver src/features.ts)');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/impacto/');
   await page.locator('#mapa').scrollIntoViewIfNeeded();
@@ -46,7 +52,8 @@ test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y s
   await btn.click();
   const sheet = page.locator('dialog.team-sheet[open]');
   await expect(sheet).toBeVisible();
-  await expect(sheet.locator('.team li')).toHaveCount(2);
+  await expect(sheet.locator('.team li')).toHaveCount(santaCruz.team!.length);
+  await expect(sheet).not.toContainText(/lorem|ipsum/i);
   const results = await axe(page);
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   await sheet.locator('[data-sheet-close]').click();
@@ -80,11 +87,17 @@ test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el si
 
 
 // Contenido aún no listo (Robin, 14/12): oculto sin borrar los componentes
-test('contenido oculto: sin «Ver el equipo», sin Emily', async ({ page }) => {
-  test.skip(FEATURES.cityTeams, 'interruptor activado');
+// Regla de Robin: nada inventado. Una ciudad sin ningún nombre real no muestra «Ver el equipo» (salvo cityTeamsPlaceholders)
+test('equipos: el enlace solo aparece en las ciudades con nombres reales, sin lorem ipsum', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-team-open]')).toHaveCount(0);
-  await expect(page.locator('dialog.team-sheet')).toHaveCount(0);
+  const shown = (cities as { team?: Team }[]).filter((c) => teamShown(c.team)).length;
+  await expect(page.locator('[data-team-open]')).toHaveCount(shown);
+  await expect(page.locator('dialog.team-sheet')).toHaveCount(shown);
+  expect(await page.locator('dialog.team-sheet').allTextContents()).not.toContainEqual(expect.stringMatching(/lorem|ipsum/i));
+});
+
+test('contenido oculto: sin Emily', async ({ page }) => {
+  await page.goto('/');
   await expect(page.locator('#nosotras .cards > li')).toHaveCount(2);
   await expect(page.locator('#nosotras')).not.toContainText('Emily');
 });
@@ -98,18 +111,19 @@ test('fichas ocultas: sin «Ver más» ni URLs de fichas', async ({ page, reques
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/proyectos/roboweek/');
 });
 
-// Fichas con los textos reales de Robin (15/12): botón «+» en cada tarjeta, sin lorem ni cifras/miniaturas inventadas
+// Fichas con los textos reales de Robin (15/12): «Ver más» en cada tarjeta (el botón «+» se quitó, Robin 15/12), sin lorem ni cifras/miniaturas inventadas
 for (const vp of [{ name: 'PC', width: 1280, height: 800 }, { name: 'móvil', width: 390, height: 844 }]) {
-  test(`botón «+» abre la ficha con el texto real (${vp.name})`, async ({ page }) => {
+  test(`«Ver más» abre la ficha con el texto real (${vp.name})`, async ({ page }) => {
     test.skip(!FEATURES.projectSheets, 'fichas desactivadas en src/features.ts');
     await page.setViewportSize(vp);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/proyectos/');
-    await expect(page.locator('#proyectos a.plus')).toHaveCount(5);
-    const plus = page.locator('a.plus[data-project-open="club-chicas-programadoras"]');
-    await plus.scrollIntoViewIfNeeded();
-    await expect(plus).toBeVisible();
-    await plus.click();
+    await expect(page.locator('#proyectos a.plus')).toHaveCount(0);
+    await expect(page.locator('#proyectos a.more')).toHaveCount(5);
+    const more = page.locator('a.more[data-project-open="club-chicas-programadoras"]');
+    await more.scrollIntoViewIfNeeded();
+    await expect(more).toBeVisible();
+    await more.click();
     const sheet = page.locator('#ficha-club-chicas-programadoras');
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText('chicas de 14 a 18 años');

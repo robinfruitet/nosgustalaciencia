@@ -1,0 +1,176 @@
+---
+// Formularios de contacto por perfil (botones de «Súmate»): un panel por perfil,
+// ventana en PC y panel que sube en móvil (mismo estilo que las fichas de proyecto).
+import { getLang } from '../i18n';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import { PROFILES, FIELDS, HONEYPOT } from '../lib/contact-core.js';
+import { CONTACT_T, labelOf } from '../lib/contact-i18n.js';
+const lang = getLang(Astro);
+const t = CONTACT_T[lang];
+const ig = site.socials.find((s) => s.name === 'Instagram')!.url;
+const half = new Set(['name', 'email', 'org', 'position', 'phone', 'field', 'city', 'link']);
+---
+{PROFILES.map((p) => {
+  const id = (n: string) => `cf-${p}-${n}`;
+  return (
+    <dialog class="sheet contact-sheet" id={`contacto-${p}`} data-contact-sheet={p} aria-labelledby={`contacto-${p}-t`}>
+      <div class="sheet-scroll" data-sheet-scroll>
+        <header class="sheet-head" data-sheet-grab>
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <div class="sheet-titles"><h2 id={`contacto-${p}-t`} tabindex="-1">{t.profiles[p].title}</h2></div>
+          <button type="button" class="sheet-close" data-sheet-close aria-label={t.close}><Icon name="close" size={22} /></button>
+        </header>
+        <div class="sheet-body">
+          <form class="cf" novalidate data-contact-form={p} data-lang={lang} action="/api/contact" method="post">
+            <p class="cf-intro">{t.profiles[p].intro}</p>
+            <p class="cf-note">{t.requiredNote}</p>
+            <div class="cf-summary" role="alert" tabindex="-1" data-summary hidden>{t.errors.summary}</div>
+            <div class="cf-grid">
+              {FIELDS[p].map((f) => {
+                const label = labelOf(lang, f.name, p);
+                const hint = (t.hints as Record<string, string>)[f.name];
+                const describedBy = [hint && id(f.name) + '-hint', id(f.name) + '-err'].filter(Boolean).join(' ');
+                const mark = f.required ? <span class="req" aria-hidden="true"> *</span> : <span class="opt"> ({t.optional})</span>;
+                const err = <p class="cf-err" id={id(f.name) + '-err'} data-err={f.name}></p>;
+                if (f.type === 'checkbox' || f.type === 'radio') {
+                  const opts = (t.options as any)[f.name];
+                  return (
+                    <fieldset class="cf-field cf-wide" data-field={f.name} aria-describedby={id(f.name) + '-err'}>
+                      <legend>{label}{mark}</legend>
+                      <div class="cf-choices">
+                        {f.options!.map((o) => (
+                          <label class="cf-choice"><input type={f.type} name={f.name} value={o} /><span>{opts[o]}</span></label>
+                        ))}
+                      </div>
+                      {err}
+                    </fieldset>
+                  );
+                }
+                return (
+                  <div class:list={['cf-field', { 'cf-wide': !half.has(f.name) }]} data-field={f.name}>
+                    <label for={id(f.name)}>{label}{mark}</label>
+                    {hint && <p class="cf-hint" id={id(f.name) + '-hint'}>{hint}</p>}
+                    {f.type === 'textarea' ? (
+                      <textarea id={id(f.name)} name={f.name} rows="5" maxlength={f.max} required={f.required} aria-describedby={describedBy}></textarea>
+                    ) : f.type === 'select' ? (
+                      <select id={id(f.name)} name={f.name} required={f.required} aria-describedby={describedBy}>
+                        <option value="">{t.choose}</option>
+                        {f.options!.map((o) => <option value={o}>{(t.options as any)[f.name][o]}</option>)}
+                      </select>
+                    ) : (
+                      <input id={id(f.name)} name={f.name} type={f.type} maxlength={f.max} required={f.required} autocomplete={f.autocomplete} aria-describedby={describedBy}
+                        inputmode={f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : f.type === 'url' ? 'url' : undefined} spellcheck={f.type === 'email' || f.type === 'url' ? 'false' : undefined} />
+                    )}
+                    {err}
+                  </div>
+                );
+              })}
+            </div>
+            <div class="cf-hp" aria-hidden="true">
+              <label for={id(HONEYPOT)}>Website</label>
+              <input id={id(HONEYPOT)} name={HONEYPOT} type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="cf-privacy">{t.privacy}</p>
+            <div class="cf-failure" role="alert" data-failure hidden>{t.failure} <a href={ig} target="_blank" rel="noopener">Instagram</a>.</div>
+            <button type="submit" class="btn btn--primary cf-send" data-send={t.send} data-sending={t.sending}>{t.send} <Icon name="arrow" size={16} /></button>
+          </form>
+          <div class="cf-success" data-success tabindex="-1" hidden>
+            <span class="cf-check" aria-hidden="true">✓</span>
+            <h3>{t.success.title}</h3>
+            <p>{t.success.text}</p>
+            <button type="button" class="btn btn--primary" data-sheet-close>{t.success.again}</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+})}
+<script>
+  import { openSheet, setupSheet } from '../scripts/sheet';
+  import { validateContact, FIELDS, HONEYPOT } from '../lib/contact-core.js';
+  import { CONTACT_T } from '../lib/contact-i18n.js';
+
+  document.querySelectorAll<HTMLDialogElement>('[data-contact-sheet]').forEach((dlg) => {
+    const profile = dlg.dataset.contactSheet as 'empresa' | 'cientifico' | 'otro';
+    const form = dlg.querySelector<HTMLFormElement>('form')!;
+    const success = dlg.querySelector<HTMLElement>('[data-success]')!;
+    const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+    const failure = form.querySelector<HTMLElement>('[data-failure]')!;
+    const send = form.querySelector<HTMLButtonElement>('.cf-send')!;
+    const lang = (form.dataset.lang ?? 'es') as 'es' | 'en' | 'fr';
+    const t = CONTACT_T[lang];
+    let opener: HTMLElement | null = null;
+
+    setupSheet(dlg, () => {
+      // Tras un envío correcto, el formulario vuelve a estar vacío para la próxima vez
+      if (!success.hidden) { form.reset(); form.hidden = false; success.hidden = true; }
+      opener?.focus();
+    });
+
+    const values = () => {
+      const fd = new FormData(form);
+      const out: Record<string, unknown> = { profile, lang, [HONEYPOT]: fd.get(HONEYPOT) ?? '' };
+      for (const f of FIELDS[profile]) out[f.name] = f.type === 'checkbox' ? fd.getAll(f.name) : fd.get(f.name) ?? '';
+      return out;
+    };
+    const showErrors = (errors: Record<string, string>) => {
+      for (const f of FIELDS[profile]) {
+        const box = form.querySelector<HTMLElement>(`[data-field="${f.name}"]`)!;
+        const msg = box.querySelector<HTMLElement>('[data-err]')!;
+        const code = errors[f.name];
+        msg.textContent = code ? (t.errors as Record<string, string>)[code] : '';
+        box.classList.toggle('has-error', !!code);
+        box.querySelectorAll('input, select, textarea').forEach((el) => code ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'));
+      }
+    };
+    // Al corregir un campo marcado, se vuelve a comprobar en el momento
+    form.addEventListener('input', (e) => {
+      const box = (e.target as HTMLElement).closest<HTMLElement>('[data-field]');
+      if (!box?.classList.contains('has-error')) return;
+      const r = validateContact(values());
+      const name = box.dataset.field!;
+      showErrors(Object.fromEntries(Object.entries(r.ok ? {} : r.errors).filter(([k]) => k === name || form.querySelector(`[data-field="${k}"].has-error`))));
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      failure.hidden = true;
+      const v = values();
+      const r = validateContact(v);
+      if (!r.ok) {
+        showErrors(r.errors);
+        summary.hidden = false;
+        const first = form.querySelector<HTMLElement>('.has-error input, .has-error select, .has-error textarea');
+        first?.focus();
+        return;
+      }
+      showErrors({});
+      summary.hidden = true;
+      send.disabled = true;
+      send.firstChild!.textContent = send.dataset.sending + ' ';
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) });
+        const body = await res.json().catch(() => ({}));
+        if (res.status === 422 && body.fields) { showErrors(body.fields); summary.hidden = false; summary.focus(); return; }
+        if (!res.ok || !body.ok) throw new Error(body.error ?? res.status);
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch {
+        failure.hidden = false;
+        failure.focus?.();
+      } finally {
+        send.disabled = false;
+        send.firstChild!.textContent = send.dataset.send + ' ';
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>(`[data-contact-open="${profile}"]`).forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault();
+      opener = b;
+      openSheet(dlg);
+      dlg.querySelector<HTMLElement>('h2')?.focus();
+    }));
+  });
+</script>
