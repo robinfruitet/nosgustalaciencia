@@ -17,7 +17,9 @@ const { title = `${site.name} · ${SITE[lang].tagline}`, description = SITE[lang
 const { section, project, paths } = Astro.props;
 const pathOf = (l: Lang) => paths?.[l] ?? sectionPath(section ?? '', l);
 const canonical = new URL(pathOf(lang), Astro.site);
-const ogImage = new URL('/og-image.png', Astro.site);
+// Imagen al compartir el enlace (WhatsApp, Facebook, X…): logo + nombre centrados, 1200x630, una por idioma
+const ogImage = new URL(`/og/nos-gusta-la-ciencia-${lang}.png`, Astro.site);
+const ogAlt = { es: 'Logo de Nos gusta la ciencia: STEM para todos, talleres gratuitos de ciencia en Bolivia', en: 'Nos gusta la ciencia logo: STEM for all, free science workshops in Bolivia', fr: 'Logo de Nos gusta la ciencia : STEM pour tous, ateliers de sciences gratuits en Bolivie' }[lang];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
@@ -49,7 +51,7 @@ const jsonLd = {
     {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathOf(l), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(pathOf('es'), Astro.site)} />
     <meta name="theme-color" content="#FFFFFF" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
@@ -60,9 +62,16 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body data-section={section} data-project={project}>

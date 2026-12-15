@@ -40,3 +40,24 @@ test('sitemap.xml lista todas las URLs con sus equivalentes', async ({ request }
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Sitemap: ');
 });
+
+// Vista previa al compartir el enlace (WhatsApp, Facebook, X…): imagen 1200x630 con logo + nombre, por idioma
+for (const lang of ['es', 'en', 'fr'] as const) {
+  test(`vista previa al compartir (${lang}): Open Graph + Twitter con imagen propia`, async ({ page, request }) => {
+    await page.goto(lang === 'es' ? '/' : `/${lang}/`);
+    const meta = (sel: string) => page.locator(`meta[${sel}]`).getAttribute('content');
+    const img = await meta(`property="og:image"`);
+    expect(img).toMatch(new RegExp(`/og/nos-gusta-la-ciencia-${lang}\\.png$`));
+    expect(await meta('name="twitter:image"')).toBe(img);
+    expect(await meta('name="twitter:card"')).toBe('summary_large_image');
+    expect(await meta('property="og:image:width"')).toBe('1200');
+    expect(await meta('property="og:image:height"')).toBe('630');
+    expect(await meta('property="og:image:alt"')).toContain('Nos gusta la ciencia');
+    expect(await meta('property="og:title"')).toContain('Nos gusta la Ciencia');
+    expect(await meta('name="twitter:title"')).toContain('Nos gusta la Ciencia');
+    expect(await meta('property="og:description"')).toBeTruthy();
+    const res = await request.get(new URL(img!).pathname);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('image/png');
+  });
+}
