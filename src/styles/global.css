@@ -44,13 +44,15 @@ section[id] { scroll-margin-top: 16px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid transparent; transition: filter .15s, transform .15s; }
 .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .btn svg { flex: none; }
+button.btn { cursor: pointer; font-family: inherit; line-height: inherit; }
+button.btn:disabled { cursor: progress; opacity: .75; transform: none; }
 .btn--primary { background: var(--teal); color: var(--white); }
 .btn--primary:hover { color: var(--white); }
 .btn--mint { background: var(--mint); color: var(--navy); }
 .btn--mint:hover { color: var(--navy); }
 .btn--outline { border-color: var(--navy); color: var(--navy); }
 .btn--outline:hover { color: var(--navy); background: rgba(15, 44, 58, .05); }
-.btn--outline-mint { border-color: var(--mint); color: var(--white); }
+.btn--outline-mint { border-color: var(--mint); color: var(--white); background: transparent; }
 .btn--outline-mint:hover { color: var(--white); }
 .btn--ghost { color: var(--navy); padding-inline: 12px; }
 
