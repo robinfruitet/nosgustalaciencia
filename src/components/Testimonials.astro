@@ -80,7 +80,7 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
     <ul class:list={['track', { solo: items.length === 1 }]} id="testimonios-lista" aria-label={t.list} tabindex="0" data-track>
       {items.map((it) => (
         <li data-cat={it.category}>
-          <figure class="card">
+          <figure class="t-card">
             <span class:list={['badge', `b-${it.category}`]}>{t.badge[it.category]}</span>
             <Icon name="quote" size={30} class="q" />
             <blockquote>{quote(it).map((p) => <p>{p}</p>)}</blockquote>
@@ -165,17 +165,17 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
   .chip[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: #fff; }
   .track {
     --gap: 20px; list-style: none; margin: 24px 0 0; padding: 6px 2px 18px; display: flex; gap: var(--gap); column-gap: var(--gap);
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; scrollbar-width: thin; scrollbar-color: var(--mint) transparent;
+    overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; scrollbar-width: thin; scrollbar-color: var(--mint) transparent;
   }
   .track:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 22px; }
   .track > li { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; }
   .track > li[hidden] { display: none; }
-  .card { position: relative; height: 100%; margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 24px; border-radius: 22px; background: var(--sand); border: 1px solid var(--line); }
+  .t-card { position: relative; height: 100%; margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 24px; border-radius: 22px; background: var(--sand); border: 1px solid var(--line); }
   .b-alumno { background: #FDE6DF; color: #7A2E17; }
   .b-mentor { background: #DDF0F1; color: #0E4F57; }
   .b-coordinador { background: #FCF0D2; color: #6B4500; }
   .badge { align-self: flex-start; width: fit-content; font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
-  .card :global(.q) { color: var(--mint); }
+  .t-card :global(.q) { color: var(--mint); }
   blockquote { margin: 0; flex: 1; }
   blockquote p { font-size: 1rem; line-height: 1.6; color: var(--navy); }
   figcaption { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }

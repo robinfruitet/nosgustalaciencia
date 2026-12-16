@@ -79,6 +79,9 @@ test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el si
   await expect(sec.locator('.track > li:visible')).toHaveCount(2);
   await expect(sec.locator('.track > li:visible .badge')).toHaveText(['Coordinadora', 'Coordinadora']);
   await sec.locator('[data-filter="all"]').click();
+  // «Todos» muestra los 5 y las tarjetas no bloquean el deslizamiento horizontal (iPhone)
+  await expect(sec.locator('.track > li:visible')).toHaveCount(5);
+  expect(await sec.locator('.t-card').first().evaluate((e) => getComputedStyle(e).touchAction)).toBe('auto');
   await expect(sec.locator('.bubble img').first()).toHaveAttribute('alt', /taller de programación/);
   await page.goto('/en/testimonials/');
   await expect(page.locator('#testimonios')).toContainText('Digital Innovation and Artificial Intelligence');
