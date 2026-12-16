@@ -74,7 +74,7 @@ test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el si
   await expect(sec).not.toContainText(/lorem|ipsum/i);
   await expect(sec).toContainText('Nataly Sami Romero Janco');
   // Dos perfiles → filtros Todos / Carreras / Equipo, y el filtro deja solo el testimonio de esa categoría
-  await expect(sec.locator('[data-filter]')).toHaveText(['Todos', 'Mentores', 'Carreras', 'Equipo']);
+  await expect(sec.locator('[data-filter]')).toHaveText(['Todos', 'Estudiantes', 'Mentores', 'Carreras', 'Equipo']);
   await sec.locator('[data-filter="equipo"]').click();
   await expect(sec.locator('.track > li:visible')).toHaveCount(1);
   await expect(sec.locator('.track > li:visible .badge')).toHaveText('Coordinación');

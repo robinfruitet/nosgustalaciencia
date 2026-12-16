@@ -3,15 +3,16 @@
     "name": null,
     "category": "carrera",
     "role": {
-      "es": "Exalumna del taller de programación",
-      "en": "Former programming workshop student",
-      "fr": "Ancienne élève de l’atelier de programmation"
+      "es": "Exalumna",
+      "en": "Former student",
+      "fr": "Ancienne élève"
     },
-    "detail": {
+    "field": {
       "es": "Taller de programación",
       "en": "Programming workshop",
       "fr": "Atelier de programmation"
     },
+    "city": "Cochabamba",
     "quote": {
       "es": [
         "En el taller de programación de Nos gusta la Ciencia descubrí mi pasión por la programación, junto a profesores que me enseñaron muchísimo. Hoy estudio Innovación Digital e Inteligencia Artificial en la UNICEN, en Cochabamba. ¡Todo comenzó allí!"
@@ -34,15 +35,16 @@
     "name": "Nataly Sami Romero Janco",
     "category": "equipo",
     "role": {
-      "es": "Coordinadora en Tarija",
-      "en": "Coordinator in Tarija",
-      "fr": "Coordinatrice à Tarija"
+      "es": "Coordinadora",
+      "en": "Coordinator",
+      "fr": "Coordinatrice"
     },
-    "detail": {
-      "es": "Coordinadora en Tarija · Ingeniería Biomédica",
-      "en": "Coordinator in Tarija · Biomedical Engineering",
-      "fr": "Coordinatrice à Tarija · Génie biomédical"
+    "field": {
+      "es": "Ingeniería Biomédica",
+      "en": "Biomedical Engineering",
+      "fr": "Génie biomédical"
     },
+    "city": "Tarija",
     "quote": {
       "es": [
         "Acompañar a estudiantes y mentores ha sido una experiencia enriquecedora. Su curiosidad y creatividad me recuerdan que compartir conocimientos también es una forma de aprender. Ver su crecimiento y entusiasmo por la ciencia me motiva a seguir contribuyendo a la formación de nuevas generaciones."
@@ -69,11 +71,12 @@
       "en": "Biology mentor",
       "fr": "Mentore en biologie"
     },
-    "detail": {
-      "es": "Mentora de Biología · Bioquímica · Tarija",
-      "en": "Biology mentor · Biochemistry · Tarija",
-      "fr": "Mentore en biologie · Biochimie · Tarija"
+    "field": {
+      "es": "Bioquímica",
+      "en": "Biochemistry",
+      "fr": "Biochimie"
     },
+    "city": "Tarija",
     "quote": {
       "es": [
         "Ser mentora de Biología en NGC fue una experiencia muy gratificante. Acompañar a los estudiantes en su aprendizaje me permitió motivarlos a explorar, cuestionar y descubrir la ciencia. Más que enseñar, significó inspirarlos a confiar en sus capacidades. Su crecimiento también dejó una huella invaluable en mí."
@@ -90,6 +93,34 @@
       "es": "Luz Ashelen Cirene Herrera Fernández, mentora de Biología de Nos gusta la Ciencia en Tarija, con bata de laboratorio",
       "en": "Luz Ashelen Cirene Herrera Fernández, Nos gusta la Ciencia biology mentor in Tarija, wearing a lab coat",
       "fr": "Luz Ashelen Cirene Herrera Fernández, mentore en biologie de Nos gusta la Ciencia à Tarija, en blouse de laboratoire"
+    }
+  },
+  {
+    "name": "Flor María Calle Saldaña",
+    "category": "estudiante",
+    "role": {
+      "es": "Estudiante",
+      "en": "Student",
+      "fr": "Élève"
+    },
+    "field": null,
+    "city": "Tarija",
+    "quote": {
+      "es": [
+        "Mi experiencia en Nos gusta la Ciencia despertó mi curiosidad y pasión por la investigación. A través de experimentos, actividades dinámicas y proyectos, aprendí a explorar el mundo científico, desde extraer ADN de frutas hasta observar microorganismos. Cada actividad me motivó a aprender, reflexionar y buscar soluciones a nuestro entorno."
+      ],
+      "en": [
+        "My experience at Nos gusta la Ciencia sparked my curiosity and passion for research. Through experiments, hands-on activities and projects, I learned to explore the world of science, from extracting DNA from fruit to observing microorganisms. Every activity motivated me to learn, reflect and look for solutions for the world around us."
+      ],
+      "fr": [
+        "Mon expérience à Nos gusta la Ciencia a éveillé ma curiosité et ma passion pour la recherche. Grâce à des expériences, des activités dynamiques et des projets, j’ai appris à explorer le monde scientifique, de l’extraction de l’ADN de fruits à l’observation de micro-organismes. Chaque activité m’a motivée à apprendre, à réfléchir et à chercher des solutions pour notre environnement."
+      ]
+    },
+    "photo": "flor-calle.jpg",
+    "alt": {
+      "es": "Flor María Calle Saldaña, estudiante de Nos gusta la Ciencia en Tarija, con bata y dos tubos de ensayo en el laboratorio",
+      "en": "Flor María Calle Saldaña, Nos gusta la Ciencia student in Tarija, in a lab coat holding two test tubes",
+      "fr": "Flor María Calle Saldaña, élève de Nos gusta la Ciencia à Tarija, en blouse avec deux tubes à essai au laboratoire"
     }
   }
 ]

@@ -14,8 +14,8 @@ const t = ({
     "title": "Sus <span class=\"hl hl--mint\">historias</span>",
     "filters": "Filtrar testimonios",
     "all": "Todos",
-    "cats": { "mentor": "Mentores", "beca": "Becas", "carrera": "Carreras", "equipo": "Equipo" },
-    "badge": { "mentor": "Mentoría", "beca": "Beca", "carrera": "Carrera", "equipo": "Coordinación" },
+    "cats": { "mentor": "Mentores", "beca": "Becas", "carrera": "Carreras", "equipo": "Equipo", "estudiante": "Estudiantes" },
+    "badge": { "mentor": "Mentoría", "beca": "Beca", "carrera": "Carrera", "equipo": "Coordinación", "estudiante": "Estudiante" },
     "prev": "Anteriores",
     "next": "Siguientes",
     "list": "Testimonios"
@@ -27,8 +27,8 @@ const t = ({
     "title": "Their <span class=\"hl hl--mint\">stories</span>",
     "filters": "Filter testimonials",
     "all": "All",
-    "cats": { "mentor": "Mentors", "beca": "Scholarships", "carrera": "Careers", "equipo": "Team" },
-    "badge": { "mentor": "Mentoring", "beca": "Scholarship", "carrera": "Career", "equipo": "Coordination" },
+    "cats": { "mentor": "Mentors", "beca": "Scholarships", "carrera": "Careers", "equipo": "Team", "estudiante": "Students" },
+    "badge": { "mentor": "Mentoring", "beca": "Scholarship", "carrera": "Career", "equipo": "Coordination", "estudiante": "Student" },
     "prev": "Previous",
     "next": "Next",
     "list": "Testimonials"
@@ -40,19 +40,21 @@ const t = ({
     "title": "Leurs <span class=\"hl hl--mint\">histoires</span>",
     "filters": "Filtrer les témoignages",
     "all": "Tous",
-    "cats": { "mentor": "Mentors", "beca": "Bourses", "carrera": "Carrières", "equipo": "Équipe" },
-    "badge": { "mentor": "Mentorat", "beca": "Bourse", "carrera": "Carrière", "equipo": "Coordination" },
+    "cats": { "mentor": "Mentors", "beca": "Bourses", "carrera": "Carrières", "equipo": "Équipe", "estudiante": "Élèves" },
+    "badge": { "mentor": "Mentorat", "beca": "Bourse", "carrera": "Carrière", "equipo": "Coordination", "estudiante": "Élève" },
     "prev": "Précédents",
     "next": "Suivants",
     "list": "Témoignages"
   }
 })[lang];
-type Cat = 'mentor' | 'beca' | 'carrera' | 'equipo';
-type Item = { name: string | null; category: Cat; role: Tr; detail: Tr; quote: Record<string, string[]>; photo: string | null; alt: Tr };
+type Cat = 'mentor' | 'beca' | 'carrera' | 'equipo' | 'estudiante';
+type Item = { name: string | null; category: Cat; role: Tr; field: Tr | null; city: string; quote: Record<string, string[]>; photo: string | null; alt: Tr };
 const items = testimonials as Item[];
 const showArrows = items.length > 1;
-const cats = (['mentor', 'beca', 'carrera', 'equipo'] as const).filter((c) => items.some((i) => i.category === c));
+const cats = (['estudiante', 'mentor', 'beca', 'carrera', 'equipo'] as const).filter((c) => items.some((i) => i.category === c));
 const showFilters = cats.length > 1;
+// Mismo formato para todos: rol · área · ciudad
+const meta = (it: Item) => [tr(it.role, lang), it.field && tr(it.field, lang), it.city].filter(Boolean).join(' · ');
 const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
 ---
 <section id="testimonios" class="testimonials" aria-labelledby="testimonios-t">
@@ -84,7 +86,7 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
             <blockquote>{quote(it).map((p) => <p>{p}</p>)}</blockquote>
             <figcaption>
               <span class="bubble">{it.photo ? <Photo src={it.photo} alt={tr(it.alt, lang)} pos="50% 32%" sizes="56px" widths={[112, 168]} /> : <Icon name="user" size={24} />}</span>
-              <span class="who"><strong>{it.name ?? t.alumna}</strong><span>{tr(it.detail, lang)}</span></span>
+              <span class="who"><strong>{it.name ?? t.alumna}</strong><span>{it.name ? meta(it) : [it.field && tr(it.field, lang), it.city].filter(Boolean).join(' · ')}</span></span>
             </figcaption>
           </figure>
         </li>
@@ -173,6 +175,7 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
   .b-mentor { background: #DDF0F1; color: #0E4F57; }
   .b-beca { background: #FCF0D2; color: #6B4500; }
   .b-carrera { background: #E3F6EA; color: #1E5A44; }
+  .b-estudiante { background: #FDE6DF; color: #7A2E17; }
   .b-equipo { background: #EDE7F6; color: #4A2F7A; }
   .card :global(.q) { color: var(--mint); }
   blockquote { margin: 0; flex: 1; }
