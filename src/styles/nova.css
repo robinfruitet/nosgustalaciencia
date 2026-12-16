@@ -175,7 +175,7 @@
 :root[data-theme='nova'] .mission .blob-accent,
 :root[data-theme='nova'] .mission .bulb { display: none; }
 :root[data-theme='nova'] .mission .video { border-radius: var(--radius); box-shadow: 0 30px 60px -24px rgba(15, 44, 58, .45); }
-:root[data-theme='nova'] .mission .play-ico { background: #fff; color: var(--teal); box-shadow: 0 0 0 10px rgba(255, 255, 255, .25); }
+:root[data-theme='nova'] .mission .play-ico { background: #fff; color: var(--teal); box-shadow: 0 0 0 6px rgba(255, 255, 255, .25); }
 :root[data-theme='nova'] .mission .node { background: #fff; color: var(--teal); border: 1px solid var(--line); box-shadow: 0 0 0 8px #fff, var(--shadow); }
 :root[data-theme='nova'] .mission .path li:last-child .node { background: var(--teal); color: var(--amber); border-color: transparent; }
 :root[data-theme='nova'] .mission .num { font-family: var(--font-head); }
