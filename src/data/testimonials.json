@@ -160,6 +160,38 @@
     }
   },
   {
+    "name": "Vianca Callata Ticona",
+    "category": "alumno",
+    "role": {
+      "es": "Estudiante",
+      "en": "Student",
+      "fr": "Élève"
+    },
+    "field": {
+      "es": "16 años",
+      "en": "16 years old",
+      "fr": "16 ans"
+    },
+    "city": "El Alto",
+    "quote": {
+      "es": [
+        "Una de mis mejores experiencias en NGC fue presentar mi proyecto y conocer las propuestas de mis compañeros. Aprendí de sus diferentes soluciones y descubrí que la ciencia nos permite transformar nuestros conocimientos e ideas en proyectos prácticos capaces de responder a necesidades reales."
+      ],
+      "en": [
+        "One of my best experiences at NGC was presenting my project and getting to know my classmates’ proposals. I learned from their different solutions and discovered that science lets us turn our knowledge and ideas into practical projects that can meet real needs."
+      ],
+      "fr": [
+        "L’une de mes meilleures expériences à NGC a été de présenter mon projet et de découvrir les propositions de mes camarades. J’ai appris de leurs différentes solutions et j’ai découvert que la science nous permet de transformer nos connaissances et nos idées en projets concrets capables de répondre à de vrais besoins."
+      ]
+    },
+    "photo": "vianca-callata.jpg",
+    "alt": {
+      "es": "Vianca Callata Ticona, estudiante de Nos gusta la Ciencia en El Alto",
+      "en": "Vianca Callata Ticona, Nos gusta la Ciencia student in El Alto",
+      "fr": "Vianca Callata Ticona, élève de Nos gusta la Ciencia à El Alto"
+    }
+  },
+  {
     "name": "Lucia Montes",
     "category": "coordinador",
     "role": {
