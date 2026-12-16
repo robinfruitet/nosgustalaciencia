@@ -72,7 +72,7 @@ const steps = [
         <div class="blob-accent morph" aria-hidden="true"></div>
         <div class="video" data-yt={site.video.youtubeId} data-start={site.video.start} data-title={SITE[lang].videoTitle}>
           <a class="play" href={`https://www.youtube.com/watch?v=${site.video.youtubeId}&t=${site.video.start}s`} data-play>
-            <Photo src="club.jpg" alt="" sizes="(max-width: 760px) 92vw, 540px" widths={[480, 720, 1080]} />
+            <Photo src="portada-video.jpg" alt="" pos="40% 40%" sizes="(max-width: 760px) 92vw, 540px" widths={[480, 720, 1080]} />
             <span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
             <span class="play-label">{t.watch}<span class="visually-hidden">: {SITE[lang].videoTitle}</span></span>
           </a>
