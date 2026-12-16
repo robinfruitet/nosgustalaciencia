@@ -50,7 +50,6 @@ const t = ({
 })[lang];
 import Icon from './Icon.astro';
 import Wave from './Wave.astro';
-import Photo from './Photo.astro';
 import site from '../data/site.json';
 const steps = [
   { t: t.s1, icon: 'microscope', d: t.s1d },
@@ -72,7 +71,8 @@ const steps = [
         <div class="blob-accent morph" aria-hidden="true"></div>
         <div class="video" data-yt={site.video.youtubeId} data-start={site.video.start} data-title={SITE[lang].videoTitle}>
           <a class="play" href={`https://www.youtube.com/watch?v=${site.video.youtubeId}&t=${site.video.start}s`} data-play>
-            <Photo src="portada-video.jpg" alt="" pos="50% 35%" sizes="(max-width: 760px) 92vw, 540px" widths={[480, 720, 1080]} />
+            {/* Portada = la miniatura oficial del video en YouTube (Robin), servida por YouTube */}
+            <img class="yt-thumb" src={`https://i.ytimg.com/vi/${site.video.youtubeId}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback={`https://i.ytimg.com/vi/${site.video.youtubeId}/hqdefault.jpg`} />
             <span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
             <span class="play-label">{t.watch}<span class="visually-hidden">: {SITE[lang].videoTitle}</span></span>
           </a>
@@ -141,6 +141,12 @@ const steps = [
   // en que una de las chicas empieza a hablar. Se carga cuando la sección se acerca a la pantalla.
   // En PC: se carga cuando la sección se acerca a la pantalla. En móvil (Robin): no se lanza sola,
   // para no gastar datos; una foto con botón de lectura carga el video al tocarla.
+  // Si YouTube no tiene la miniatura grande, devuelve una imagen gris de 120 px: se usa la mediana.
+  document.querySelectorAll<HTMLImageElement>('.yt-thumb').forEach((img) => {
+    const check = () => { if (img.naturalWidth > 0 && img.naturalWidth <= 120 && img.dataset.fallback) { img.src = img.dataset.fallback; delete img.dataset.fallback; } };
+    if (img.complete) check(); else img.addEventListener('load', check);
+    img.addEventListener('error', () => { if (img.dataset.fallback) { img.src = img.dataset.fallback; delete img.dataset.fallback; } });
+  });
   document.querySelectorAll<HTMLElement>('.video[data-yt]').forEach((box) => {
     const load = (withSound: boolean) => {
       const f = document.createElement('iframe');

@@ -31,7 +31,8 @@ test('todas las imágenes tienen alt y cargan', async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForLoadState('networkidle');
   const broken = await page.$$eval('img', (imgs) =>
-    imgs.filter((i) => !i.hasAttribute('alt') || (i.complete && i.naturalWidth === 0)).map((i) => i.currentSrc || i.src));
+    // Las imágenes externas (miniatura de YouTube) no se exigen: dependen de la red
+    imgs.filter((i) => !i.hasAttribute('alt') || (i.complete && i.naturalWidth === 0 && new URL(i.currentSrc || i.src).origin === location.origin)).map((i) => i.currentSrc || i.src));
   expect(broken).toEqual([]);
 });
 
