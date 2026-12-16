@@ -100,7 +100,7 @@ test('equipos: el enlace solo aparece en las ciudades con nombres reales, sin lo
 });
 
 test('equipo: Emily, directora nacional, con su foto (ES/EN/FR)', async ({ page }) => {
-  for (const [url, role, alt] of [['/', 'Directora nacional', 'Retrato de Emily'], ['/en/', 'National Director', 'Portrait of Emily'], ['/fr/', 'Directrice nationale', 'Portrait d’Emily']]) {
+  for (const [url, role, alt] of [['/', 'Directora nacional', 'Retrato de Emily Clarisa Zabaleta Paco'], ['/en/', 'National Director', 'Portrait of Emily Clarisa Zabaleta Paco'], ['/fr/', 'Directrice nationale', 'Portrait d’Emily Clarisa Zabaleta Paco']]) {
     await page.goto(url);
     await expect(page.locator('#nosotras .cards > li')).toHaveCount(3);
     await expect(page.locator('#nosotras .cards > li').nth(2)).toContainText(role);
