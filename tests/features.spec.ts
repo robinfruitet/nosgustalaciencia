@@ -65,18 +65,21 @@ test('equipo de la ciudad: botón «Equipo en …» muestra a los directores y s
   await expect(page.locator('dialog.team-sheet[open]')).toHaveCount(0);
 });
 
-// Testimonios: solo testimonios reales (tarjeta con foto en burbuja y etiqueta; sin filtros ni flechas mientras haya uno solo; sin lorem ipsum)
+// Testimonios: solo testimonios reales (tarjetas con foto en burbuja y etiqueta de perfil; sin lorem ipsum)
 test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el sitemap', async ({ page, request }) => {
   await page.goto('/testimonios/');
   const sec = page.locator('#testimonios');
   await expect(sec).toBeVisible();
   await expect(sec).toContainText('Innovación Digital e Inteligencia Artificial');
   await expect(sec).not.toContainText(/lorem|ipsum/i);
-  await expect(sec.locator('[data-filter]')).toHaveCount(0);
-  await expect(sec.locator('.arrows')).toHaveCount(0);
-  await expect(sec.locator('.dots')).toHaveCount(0);
-  await expect(sec.locator('.card .badge')).toHaveText('Carrera');
-  await expect(sec.locator('.bubble img')).toHaveAttribute('alt', /taller de programación/);
+  await expect(sec).toContainText('Nataly Sami Romero Janco');
+  // Dos perfiles → filtros Todos / Carreras / Equipo, y el filtro deja solo el testimonio de esa categoría
+  await expect(sec.locator('[data-filter]')).toHaveText(['Todos', 'Carreras', 'Equipo']);
+  await sec.locator('[data-filter="equipo"]').click();
+  await expect(sec.locator('.track > li:visible')).toHaveCount(1);
+  await expect(sec.locator('.track > li:visible .badge')).toHaveText('Coordinación');
+  await sec.locator('[data-filter="all"]').click();
+  await expect(sec.locator('.bubble img').first()).toHaveAttribute('alt', /taller de programación/);
   await page.goto('/en/testimonials/');
   await expect(page.locator('#testimonios')).toContainText('Digital Innovation and Artificial Intelligence');
   await page.goto('/fr/temoignages/');

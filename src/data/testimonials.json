@@ -29,5 +29,36 @@
       "en": "Former student of the Nos gusta la Ciencia programming workshop, smiling, wearing glasses and a white shirt with a red tie",
       "fr": "Ancienne élève de l’atelier de programmation de Nos gusta la Ciencia, souriante, avec des lunettes, une chemise blanche et une cravate rouge"
     }
+  },
+  {
+    "name": "Nataly Sami Romero Janco",
+    "category": "equipo",
+    "role": {
+      "es": "Coordinadora en Tarija",
+      "en": "Coordinator in Tarija",
+      "fr": "Coordinatrice à Tarija"
+    },
+    "detail": {
+      "es": "Coordinadora en Tarija · Ingeniería Biomédica",
+      "en": "Coordinator in Tarija · Biomedical Engineering",
+      "fr": "Coordinatrice à Tarija · Génie biomédical"
+    },
+    "quote": {
+      "es": [
+        "Acompañar a estudiantes y mentores ha sido una experiencia enriquecedora. Su curiosidad y creatividad me recuerdan que compartir conocimientos también es una forma de aprender. Ver su crecimiento y entusiasmo por la ciencia me motiva a seguir contribuyendo a la formación de nuevas generaciones."
+      ],
+      "en": [
+        "Supporting students and mentors has been an enriching experience. Their curiosity and creativity remind me that sharing knowledge is also a way of learning. Seeing them grow and their enthusiasm for science motivates me to keep contributing to the education of new generations."
+      ],
+      "fr": [
+        "Accompagner des élèves et des mentors a été une expérience enrichissante. Leur curiosité et leur créativité me rappellent que partager ses connaissances est aussi une façon d’apprendre. Voir leur progression et leur enthousiasme pour la science me motive à continuer de contribuer à la formation des nouvelles générations."
+      ]
+    },
+    "photo": "nataly-romero.jpg",
+    "alt": {
+      "es": "Nataly Sami Romero Janco, coordinadora de Nos gusta la Ciencia en Tarija, sonriente, con lentes",
+      "en": "Nataly Sami Romero Janco, Nos gusta la Ciencia coordinator in Tarija, smiling, wearing glasses",
+      "fr": "Nataly Sami Romero Janco, coordinatrice de Nos gusta la Ciencia à Tarija, souriante, avec des lunettes"
+    }
   }
 ]
