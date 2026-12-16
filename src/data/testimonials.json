@@ -148,7 +148,11 @@
         "NGC a été le point de départ de mon histoire avec la science. Depuis Tupiza, il m’a ouvert les portes d’un monde de possibilités, a renforcé ma vocation STEAM et a cultivé en moi l’engagement au service des autres. Aujourd’hui, à travers les projets que je mène et l’impact que je cherche à avoir, je porte en moi les apprentissages et les valeurs que NGC a semés en moi."
       ]
     },
-    "photo": null,
-    "alt": null
+    "photo": "lucia-montes.jpg",
+    "alt": {
+      "es": "Lucia Montes, coordinadora de Nos gusta la Ciencia en La Paz en 2024, sonriente, con lentes y blazer rosado",
+      "en": "Lucia Montes, Nos gusta la Ciencia coordinator in La Paz in 2024, smiling, wearing glasses and a pink blazer",
+      "fr": "Lucia Montes, coordinatrice de Nos gusta la Ciencia à La Paz en 2024, souriante, avec des lunettes et un blazer rose"
+    }
   }
 ]
