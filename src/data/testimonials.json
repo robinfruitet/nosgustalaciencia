@@ -1,37 +1,5 @@
 [
   {
-    "name": "Angeles Centellas",
-    "category": "alumno",
-    "role": {
-      "es": "Exalumna",
-      "en": "Former student",
-      "fr": "Ancienne élève"
-    },
-    "field": {
-      "es": "Taller de programación",
-      "en": "Programming workshop",
-      "fr": "Atelier de programmation"
-    },
-    "city": "Cochabamba",
-    "quote": {
-      "es": [
-        "En el taller de programación de Nos gusta la Ciencia descubrí mi pasión por la programación, junto a profesores que me enseñaron muchísimo. Hoy estudio Innovación Digital e Inteligencia Artificial en la UNICEN, en Cochabamba. ¡Todo comenzó allí!"
-      ],
-      "en": [
-        "In the Nos gusta la Ciencia programming workshop, I discovered my passion for programming, alongside teachers who taught me so much. Today I study Digital Innovation and Artificial Intelligence at UNICEN in Cochabamba. It all started there!"
-      ],
-      "fr": [
-        "C’est à l’atelier de programmation de Nos gusta la Ciencia que j’ai découvert ma passion pour la programmation, aux côtés de professeurs qui m’ont énormément appris. Aujourd’hui, j’étudie l’innovation numérique et l’intelligence artificielle à l’UNICEN, à Cochabamba. Tout a commencé là-bas !"
-      ]
-    },
-    "photo": "exalumna-programacion.jpg",
-    "alt": {
-      "es": "Angeles Centellas, exalumna del taller de programación de Nos gusta la Ciencia, sonriente, con lentes y uniforme de camisa blanca y corbata roja",
-      "en": "Angeles Centellas, former student of the Nos gusta la Ciencia programming workshop, smiling, wearing glasses and a white shirt with a red tie",
-      "fr": "Angeles Centellas, ancienne élève de l’atelier de programmation de Nos gusta la Ciencia, souriante, avec des lunettes, une chemise blanche et une cravate rouge"
-    }
-  },
-  {
     "name": "Nataly Sami Romero Janco",
     "category": "coordinador",
     "role": {
@@ -61,6 +29,38 @@
       "es": "Nataly Sami Romero Janco, coordinadora de Nos gusta la Ciencia en Tarija, sonriente, con lentes",
       "en": "Nataly Sami Romero Janco, Nos gusta la Ciencia coordinator in Tarija, smiling, wearing glasses",
       "fr": "Nataly Sami Romero Janco, coordinatrice de Nos gusta la Ciencia à Tarija, souriante, avec des lunettes"
+    }
+  },
+  {
+    "name": "Angeles Centellas",
+    "category": "alumno",
+    "role": {
+      "es": "Exalumna",
+      "en": "Former student",
+      "fr": "Ancienne élève"
+    },
+    "field": {
+      "es": "Taller de programación",
+      "en": "Programming workshop",
+      "fr": "Atelier de programmation"
+    },
+    "city": "Cochabamba",
+    "quote": {
+      "es": [
+        "En el taller de programación de Nos gusta la Ciencia descubrí mi pasión por la programación, junto a profesores que me enseñaron muchísimo. Hoy estudio Innovación Digital e Inteligencia Artificial en la UNICEN, en Cochabamba. ¡Todo comenzó allí!"
+      ],
+      "en": [
+        "In the Nos gusta la Ciencia programming workshop, I discovered my passion for programming, alongside teachers who taught me so much. Today I study Digital Innovation and Artificial Intelligence at UNICEN in Cochabamba. It all started there!"
+      ],
+      "fr": [
+        "C’est à l’atelier de programmation de Nos gusta la Ciencia que j’ai découvert ma passion pour la programmation, aux côtés de professeurs qui m’ont énormément appris. Aujourd’hui, j’étudie l’innovation numérique et l’intelligence artificielle à l’UNICEN, à Cochabamba. Tout a commencé là-bas !"
+      ]
+    },
+    "photo": "exalumna-programacion.jpg",
+    "alt": {
+      "es": "Angeles Centellas, exalumna del taller de programación de Nos gusta la Ciencia, sonriente, con lentes y uniforme de camisa blanca y corbata roja",
+      "en": "Angeles Centellas, former student of the Nos gusta la Ciencia programming workshop, smiling, wearing glasses and a white shirt with a red tie",
+      "fr": "Angeles Centellas, ancienne élève de l’atelier de programmation de Nos gusta la Ciencia, souriante, avec des lunettes, une chemise blanche et une cravate rouge"
     }
   },
   {
