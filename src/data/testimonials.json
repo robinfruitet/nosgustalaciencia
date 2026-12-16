@@ -104,9 +104,9 @@
       "fr": "Mentore en biologie"
     },
     "field": {
-      "es": "Entomología, Botánica y Educación Científica",
-      "en": "Entomology, Botany and Science Education",
-      "fr": "Entomologie, botanique et éducation scientifique"
+      "es": "Bióloga",
+      "en": "Biologist",
+      "fr": "Biologiste"
     },
     "city": "La Paz",
     "quote": {
@@ -163,9 +163,9 @@
     "name": "Vianca Callata Ticona",
     "category": "alumno",
     "role": {
-      "es": "Estudiante",
-      "en": "Student",
-      "fr": "Élève"
+      "es": "Estudiante de robótica",
+      "en": "Robotics student",
+      "fr": "Élève en robotique"
     },
     "field": {
       "es": "16 años",
