@@ -163,14 +163,14 @@
     "name": "Vianca Callata Ticona",
     "category": "alumno",
     "role": {
-      "es": "Estudiante de robótica",
-      "en": "Robotics student",
-      "fr": "Élève en robotique"
+      "es": "Estudiante",
+      "en": "Student",
+      "fr": "Élève"
     },
     "field": {
-      "es": "16 años",
-      "en": "16 years old",
-      "fr": "16 ans"
+      "es": "Taller de robótica",
+      "en": "Robotics workshop",
+      "fr": "Atelier de robotique"
     },
     "city": "El Alto",
     "quote": {
