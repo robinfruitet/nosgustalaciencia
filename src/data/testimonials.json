@@ -60,5 +60,36 @@
       "en": "Nataly Sami Romero Janco, Nos gusta la Ciencia coordinator in Tarija, smiling, wearing glasses",
       "fr": "Nataly Sami Romero Janco, coordinatrice de Nos gusta la Ciencia à Tarija, souriante, avec des lunettes"
     }
+  },
+  {
+    "name": "Luz Ashelen Cirene Herrera Fernández",
+    "category": "mentor",
+    "role": {
+      "es": "Mentora de Biología",
+      "en": "Biology mentor",
+      "fr": "Mentore en biologie"
+    },
+    "detail": {
+      "es": "Mentora de Biología · Bioquímica · Tarija",
+      "en": "Biology mentor · Biochemistry · Tarija",
+      "fr": "Mentore en biologie · Biochimie · Tarija"
+    },
+    "quote": {
+      "es": [
+        "Ser mentora de Biología en NGC fue una experiencia muy gratificante. Acompañar a los estudiantes en su aprendizaje me permitió motivarlos a explorar, cuestionar y descubrir la ciencia. Más que enseñar, significó inspirarlos a confiar en sus capacidades. Su crecimiento también dejó una huella invaluable en mí."
+      ],
+      "en": [
+        "Being a Biology mentor at NGC was a very rewarding experience. Supporting students in their learning allowed me to encourage them to explore, question and discover science. More than teaching, it meant inspiring them to trust in their abilities. Their growth also left an invaluable mark on me."
+      ],
+      "fr": [
+        "Être mentore en biologie à NGC a été une expérience très gratifiante. Accompagner les élèves dans leur apprentissage m’a permis de les encourager à explorer, questionner et découvrir la science. Plus qu’enseigner, il s’agissait de les inciter à croire en leurs capacités. Leur progression a aussi laissé une empreinte inestimable en moi."
+      ]
+    },
+    "photo": "luz-herrera.jpg",
+    "alt": {
+      "es": "Luz Ashelen Cirene Herrera Fernández, mentora de Biología de Nos gusta la Ciencia en Tarija, con bata de laboratorio",
+      "en": "Luz Ashelen Cirene Herrera Fernández, Nos gusta la Ciencia biology mentor in Tarija, wearing a lab coat",
+      "fr": "Luz Ashelen Cirene Herrera Fernández, mentore en biologie de Nos gusta la Ciencia à Tarija, en blouse de laboratoire"
+    }
   }
 ]
