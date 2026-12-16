@@ -85,7 +85,7 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
             <Icon name="quote" size={30} class="q" />
             <blockquote>{quote(it).map((p) => <p>{p}</p>)}</blockquote>
             <figcaption>
-              <span class="bubble">{it.photo ? <Photo src={it.photo} alt={tr(it.alt, lang)} pos="50% 32%" sizes="56px" widths={[112, 168]} /> : <Icon name="user" size={24} />}</span>
+              <span class="bubble">{it.photo ? <Photo src={it.photo} alt={tr(it.alt, lang)} sizes="72px" widths={[144, 216]} /> : <Icon name="user" size={24} />}</span>
               <span class="who"><strong>{it.name ?? t.alumna}</strong><span>{it.name ? meta(it) : [it.field && tr(it.field, lang), it.city].filter(Boolean).join(' · ')}</span></span>
             </figcaption>
           </figure>
@@ -179,7 +179,7 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
   blockquote { margin: 0; flex: 1; }
   blockquote p { font-size: 1rem; line-height: 1.6; color: var(--navy); }
   figcaption { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .bubble { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #d9e1de; color: #8a9b95; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #fff; }
+  .bubble { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: #d9e1de; color: #8a9b95; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #fff; }
   .bubble :global(picture), .bubble :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .who { display: flex; flex-direction: column; line-height: 1.3; }
   .who strong { font-family: var(--font-head); }
