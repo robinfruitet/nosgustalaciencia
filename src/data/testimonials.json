@@ -1,7 +1,7 @@
 [
   {
-    "name": null,
-    "category": "carrera",
+    "name": "Angeles Centellas",
+    "category": "alumno",
     "role": {
       "es": "Exalumna",
       "en": "Former student",
@@ -26,14 +26,14 @@
     },
     "photo": "exalumna-programacion.jpg",
     "alt": {
-      "es": "Exalumna del taller de programación de Nos gusta la Ciencia, sonriente, con lentes y uniforme de camisa blanca y corbata roja",
-      "en": "Former student of the Nos gusta la Ciencia programming workshop, smiling, wearing glasses and a white shirt with a red tie",
-      "fr": "Ancienne élève de l’atelier de programmation de Nos gusta la Ciencia, souriante, avec des lunettes, une chemise blanche et une cravate rouge"
+      "es": "Angeles Centellas, exalumna del taller de programación de Nos gusta la Ciencia, sonriente, con lentes y uniforme de camisa blanca y corbata roja",
+      "en": "Angeles Centellas, former student of the Nos gusta la Ciencia programming workshop, smiling, wearing glasses and a white shirt with a red tie",
+      "fr": "Angeles Centellas, ancienne élève de l’atelier de programmation de Nos gusta la Ciencia, souriante, avec des lunettes, une chemise blanche et une cravate rouge"
     }
   },
   {
     "name": "Nataly Sami Romero Janco",
-    "category": "equipo",
+    "category": "coordinador",
     "role": {
       "es": "Coordinadora",
       "en": "Coordinator",
@@ -97,7 +97,7 @@
   },
   {
     "name": "Flor María Calle Saldaña",
-    "category": "estudiante",
+    "category": "alumno",
     "role": {
       "es": "Estudiante",
       "en": "Student",
@@ -122,5 +122,33 @@
       "en": "Flor María Calle Saldaña, Nos gusta la Ciencia student in Tarija, in a lab coat holding two test tubes",
       "fr": "Flor María Calle Saldaña, élève de Nos gusta la Ciencia à Tarija, en blouse avec deux tubes à essai au laboratoire"
     }
+  },
+  {
+    "name": "Lucia Montes",
+    "category": "coordinador",
+    "role": {
+      "es": "Coordinadora en La Paz (2024)",
+      "en": "Coordinator in La Paz (2024)",
+      "fr": "Coordinatrice à La Paz (2024)"
+    },
+    "field": {
+      "es": "Ingeniería Civil",
+      "en": "Civil Engineering",
+      "fr": "Génie civil"
+    },
+    "city": "Tupiza",
+    "quote": {
+      "es": [
+        "NGC fue el punto de partida de mi historia con la ciencia. Desde Tupiza, me abrió las puertas a un mundo de posibilidades, fortaleció mi vocación STEAM y cultivó en mí el compromiso con el servicio. Hoy, a través de los proyectos que desarrollo y el impacto que busco generar, llevo conmigo los aprendizajes y valores que NGC sembró en mí."
+      ],
+      "en": [
+        "NGC was the starting point of my story with science. From Tupiza, it opened the door to a world of possibilities, strengthened my STEAM vocation and nurtured my commitment to service. Today, through the projects I develop and the impact I seek to make, I carry with me the lessons and values that NGC planted in me."
+      ],
+      "fr": [
+        "NGC a été le point de départ de mon histoire avec la science. Depuis Tupiza, il m’a ouvert les portes d’un monde de possibilités, a renforcé ma vocation STEAM et a cultivé en moi l’engagement au service des autres. Aujourd’hui, à travers les projets que je mène et l’impact que je cherche à avoir, je porte en moi les apprentissages et les valeurs que NGC a semés en moi."
+      ]
+    },
+    "photo": null,
+    "alt": null
   }
 ]

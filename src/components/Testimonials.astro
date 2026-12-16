@@ -14,8 +14,8 @@ const t = ({
     "title": "Sus <span class=\"hl hl--mint\">historias</span>",
     "filters": "Filtrar testimonios",
     "all": "Todos",
-    "cats": { "mentor": "Mentores", "beca": "Becas", "carrera": "Carreras", "equipo": "Equipo", "estudiante": "Estudiantes" },
-    "badge": { "mentor": "Mentoría", "beca": "Beca", "carrera": "Carrera", "equipo": "Coordinación", "estudiante": "Estudiante" },
+    "cats": { "alumno": "Alumnos", "mentor": "Mentores", "coordinador": "Coordinadores" },
+    "badge": { "alumno": "Alumna", "mentor": "Mentora", "coordinador": "Coordinadora" },
     "prev": "Anteriores",
     "next": "Siguientes",
     "list": "Testimonios"
@@ -27,8 +27,8 @@ const t = ({
     "title": "Their <span class=\"hl hl--mint\">stories</span>",
     "filters": "Filter testimonials",
     "all": "All",
-    "cats": { "mentor": "Mentors", "beca": "Scholarships", "carrera": "Careers", "equipo": "Team", "estudiante": "Students" },
-    "badge": { "mentor": "Mentoring", "beca": "Scholarship", "carrera": "Career", "equipo": "Coordination", "estudiante": "Student" },
+    "cats": { "alumno": "Students", "mentor": "Mentors", "coordinador": "Coordinators" },
+    "badge": { "alumno": "Student", "mentor": "Mentor", "coordinador": "Coordinator" },
     "prev": "Previous",
     "next": "Next",
     "list": "Testimonials"
@@ -40,18 +40,18 @@ const t = ({
     "title": "Leurs <span class=\"hl hl--mint\">histoires</span>",
     "filters": "Filtrer les témoignages",
     "all": "Tous",
-    "cats": { "mentor": "Mentors", "beca": "Bourses", "carrera": "Carrières", "equipo": "Équipe", "estudiante": "Élèves" },
-    "badge": { "mentor": "Mentorat", "beca": "Bourse", "carrera": "Carrière", "equipo": "Coordination", "estudiante": "Élève" },
+    "cats": { "alumno": "Élèves", "mentor": "Mentors", "coordinador": "Coordinateurs" },
+    "badge": { "alumno": "Élève", "mentor": "Mentore", "coordinador": "Coordinatrice" },
     "prev": "Précédents",
     "next": "Suivants",
     "list": "Témoignages"
   }
 })[lang];
-type Cat = 'mentor' | 'beca' | 'carrera' | 'equipo' | 'estudiante';
+type Cat = 'alumno' | 'mentor' | 'coordinador';
 type Item = { name: string | null; category: Cat; role: Tr; field: Tr | null; city: string; quote: Record<string, string[]>; photo: string | null; alt: Tr };
 const items = testimonials as Item[];
 const showArrows = items.length > 1;
-const cats = (['estudiante', 'mentor', 'beca', 'carrera', 'equipo'] as const).filter((c) => items.some((i) => i.category === c));
+const cats = (['alumno', 'mentor', 'coordinador'] as const).filter((c) => items.some((i) => i.category === c));
 const showFilters = cats.length > 1;
 // Mismo formato para todos: rol · área · ciudad
 const meta = (it: Item) => [tr(it.role, lang), it.field && tr(it.field, lang), it.city].filter(Boolean).join(' · ');
@@ -171,12 +171,10 @@ const quote = (it: Item) => it.quote[lang] ?? it.quote.es;
   .track > li { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; }
   .track > li[hidden] { display: none; }
   .card { position: relative; height: 100%; margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 24px; border-radius: 22px; background: var(--sand); border: 1px solid var(--line); }
-  .badge { align-self: flex-start; width: fit-content; font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .b-alumno { background: #FDE6DF; color: #7A2E17; }
   .b-mentor { background: #DDF0F1; color: #0E4F57; }
-  .b-beca { background: #FCF0D2; color: #6B4500; }
-  .b-carrera { background: #E3F6EA; color: #1E5A44; }
-  .b-estudiante { background: #FDE6DF; color: #7A2E17; }
-  .b-equipo { background: #EDE7F6; color: #4A2F7A; }
+  .b-coordinador { background: #EDE7F6; color: #4A2F7A; }
+  .badge { align-self: flex-start; width: fit-content; font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
   .card :global(.q) { color: var(--mint); }
   blockquote { margin: 0; flex: 1; }
   blockquote p { font-size: 1rem; line-height: 1.6; color: var(--navy); }
