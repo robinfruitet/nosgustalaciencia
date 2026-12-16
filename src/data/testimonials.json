@@ -96,6 +96,38 @@
     }
   },
   {
+    "name": "Miroslava Ariana Cundir Arratia",
+    "category": "mentor",
+    "role": {
+      "es": "Mentora de Biología",
+      "en": "Biology mentor",
+      "fr": "Mentore en biologie"
+    },
+    "field": {
+      "es": "Entomología, Botánica y Educación Científica",
+      "en": "Entomology, Botany and Science Education",
+      "fr": "Entomologie, botanique et éducation scientifique"
+    },
+    "city": "La Paz",
+    "quote": {
+      "es": [
+        "Acompañar a los estudiantes en su aventura científica y tecnológica me permitió descubrir cómo la curiosidad se transforma en confianza y las preguntas en nuevas ideas. Me llevo grandes aprendizajes y amistades, además de la convicción de que la ciencia crece cuando se construye y comparte en comunidad."
+      ],
+      "en": [
+        "Supporting students on their scientific and technological adventure showed me how curiosity turns into confidence and questions into new ideas. I take away great lessons and friendships, along with the conviction that science grows when it is built and shared as a community."
+      ],
+      "fr": [
+        "Accompagner les élèves dans leur aventure scientifique et technologique m’a permis de découvrir comment la curiosité se transforme en confiance et les questions en nouvelles idées. J’en retire de grands apprentissages et de belles amitiés, ainsi que la conviction que la science grandit quand elle se construit et se partage en communauté."
+      ]
+    },
+    "photo": "miroslava-cundir.jpg",
+    "alt": {
+      "es": "Miroslava Ariana Cundir Arratia, mentora de Biología de Nos gusta la Ciencia en La Paz, sonriente, con lentes",
+      "en": "Miroslava Ariana Cundir Arratia, Nos gusta la Ciencia biology mentor in La Paz, smiling, wearing glasses",
+      "fr": "Miroslava Ariana Cundir Arratia, mentore en biologie de Nos gusta la Ciencia à La Paz, souriante, avec des lunettes"
+    }
+  },
+  {
     "name": "Flor María Calle Saldaña",
     "category": "alumno",
     "role": {

@@ -80,7 +80,7 @@ test('testimonios: testimonio real con foto, en ES/EN/FR, con página y en el si
   await expect(sec.locator('.track > li:visible .badge')).toHaveText(['Coordinadora', 'Coordinadora']);
   await sec.locator('[data-filter="all"]').click();
   // «Todos» muestra los 5 y las tarjetas no bloquean el deslizamiento horizontal (iPhone)
-  await expect(sec.locator('.track > li:visible')).toHaveCount(5);
+  await expect(sec.locator('.track > li:visible')).toHaveCount(6);
   expect(await sec.locator('.t-card').first().evaluate((e) => getComputedStyle(e).touchAction)).toBe('auto');
   await expect(sec.locator('.bubble img[alt*="taller de programación"]')).toHaveCount(1);
   await expect(sec.locator('.track > li').first()).toContainText('Nataly Sami Romero Janco');
